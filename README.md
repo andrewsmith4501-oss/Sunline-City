@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.3 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
+**Version 0.4 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
 
 ## Play
 Serve this folder with any static HTTPS host (e.g. GitHub Pages), or run locally:
@@ -20,6 +20,11 @@ Open http://localhost:8080. On a phone use landscape for the largest view; portr
 - `game.js`: 3D city, arcade movement, vehicles, mission state, collisions, pedestrians, police chase and combat.
 - `vendor/`: pinned Three.js 0.170.0 distribution and MIT license.
 - `sw.js` / `manifest.webmanifest`: lightweight web app/offline support.
+
+### Changes in 0.4
+- Alternating traffic signals, lane traffic that slows and stops, boundary U-turns and vehicle overlap checks.
+- Parked cars remain freely available. In free roam, approaching a stopped civilian car shows TAKE CAR with a wanted warning. Taking traffic cars or hard impacts outside jobs can trigger or increase patrol heat. Clear it by evading patrols or reaching the safehouse (no additional payout).
+- Existing courier/street circuit/exploration rewards and local save format remain intact.
 
 ### Changes in 0.3
 - Bayview Pier is now walkable, with rails and a harbor view. The vehicle boundary remains on the road.
@@ -42,3 +47,5 @@ Run `npm run check` for syntax checks. The optional browser smoke test uses Pyth
 Run `python tests/circuit_smoke.py` for the touch brake and driving circuit test (same Playwright requirements).
 
 Run `python tests/exploration_smoke.py` to verify the five district discoveries, 0.2 save migration, and that rewards cannot be collected twice. The test uses the player controls on the walkable map; no position teleport is used.
+
+Run `python tests/traffic_smoke.py` to check stopping and resuming at a signal, entering a stopped traffic car, clearing a free-roam wanted level, and vehicle collision response. It uses the same browser inputs and local Playwright requirements as the other smoke tests.
