@@ -1,8 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#152c39"><meta name="description" content="Sunline City: an original coastal open-world mobile game."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"><title>Sunline City</title></head>
-<body><main id="game" aria-label="Sunline City game"><div id="canvas"></div>
-<header class="hud"><div class="identity"><small>OPEN-WORLD PROTOTYPE / 0.5</small><b>SUNLINE <span>CITY</span></b><div id="district">BAYVIEW • 17:42</div></div><div class="stats"><div id="money">$0</div><div id="wanted" aria-label="Wanted level">☆☆☆☆☆</div><div class="health"><i id="hp"></i></div><small id="mode">ON FOOT</small></div></header>
-<aside id="mission"><span>FREE ROAM</span><b>Meet the courier at the marina</b><small>Follow the gold marker</small></aside>
-<div id="sidejobs"><button id="challenge">BRAWLER CHALLENGE</button><button id="circuit">STREET CIRCUIT</button><button id="explore">EXPLORE CITY · 0/5</button><button id="services">CITY SERVICES</button></div><canvas id="minimap" width="180" height="180" aria-label="Map of the city"></canvas><div id="toast" role="status"></div>
-<button id="pause" aria-label="Pause game">Ⅱ</button><button id="snackQuick" hidden>SNACK 0</button>
-<div class="controls" aria-label="Game controls"><div id="joystick" aria-label="Move or steer"><div id="knob"></div><small>MOVE</small></div><div id="lookHint">DRAG TO LOOK</div><div class="actions"><button class="action" id="interact">ENTER<small>CAR / TALK</small></button><button class="action secondary" id="attack">FIGHT<small>TAP</small></button><button class="action" id="sprint">RUN<small>HOLD</small></button></div></div>
-<div id="services-panel" class="hidden" role="dialog" aria-label="City services" aria-modal="true"><section class="service-sheet"><header><div><small>SUNLINE CITY / GAME ECONOMY</small><h2>City Services</h2></div><button id="service-close" aria-label="Close services">×</button></header><div class="service-wallet"><span>GAME CASH <b id="service-cash">$0</b></span><span>SNACK BAG <b id="service-snacks">0/5</b></span></div><div id="service-note" role="status"></div><div id="service-list"></div><button id="service-use">USE SNACK</button></section></div><div id="overlay"><div class="panel"><div class="eyebrow">A COASTAL OPEN WORLD</div><h1>SUNLINE<br><em>CITY</em></h1><p>Earn a living in Sunline City. Buy snacks, customize your car, and purchase your first safehouse. Explore, race and take on jobs.</p><button id="start">START EXPLORING <span>→</span></button><div class="help">Touch: left stick to move/steer · drag to look · tap action buttons<br>PC: WASD / arrows · E enter/exit · F strike · Shift sprint/boost</div><small>ORIGINAL GAME • EARLY PLAYABLE BUILD</small></div></div><div id="error" hidden></div></main><script type="module" src="./game.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#152c39">
+  <meta name="description" content="Sunline City, an original coastal open-world game. Drive, explore and follow the last ferry in Third Bell.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./story.css">
+  <title>Sunline City</title>
+</head>
+<body>
+<main id="game" aria-label="Sunline City game">
+  <div id="canvas"></div>
+  <header class="hud">
+    <div class="identity"><small>OPEN-WORLD PROTOTYPE / 0.6</small><b>SUNLINE <span>CITY</span></b><div id="district">BAYVIEW • 17:42</div></div>
+    <div class="stats">
+      <div id="money">$0</div><div id="wanted" aria-label="Wanted level">☆☆☆☆☆</div>
+      <div class="health"><i id="hp"></i></div><small id="mode">ON FOOT</small>
+    </div>
+  </header>
+  <aside id="mission"><span>FREE ROAM</span><b>Meet the courier at the marina</b><small>Follow the gold marker</small></aside>
+  <div id="sidejobs">
+    <button id="challenge">BRAWLER CHALLENGE</button>
+    <button id="circuit">STREET CIRCUIT</button>
+    <button id="explore">EXPLORE CITY · 0/5</button>
+    <button id="services">CITY SERVICES</button>
+  </div>
+  <div id="game-tools">
+    <button id="story" aria-label="Story journal" aria-keyshortcuts="J">
+      <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 7v4m4-7v10m5-12v14m5-11v8m4-6v4"/>
+      </svg>
+      <span>STORY</span><kbd>J</kbd>
+    </button>
+    <button id="pause" aria-label="Pause game">Ⅱ</button>
+  </div>
+  <canvas id="minimap" width="180" height="180" aria-label="Map of the city"></canvas>
+  <div id="toast" role="status"></div>
+  <button id="snackQuick" hidden>SNACK 0</button>
+  <div class="controls" aria-label="Game controls">
+    <div id="joystick" aria-label="Move or steer"><div id="knob"></div><small>MOVE</small></div>
+    <div id="lookHint">DRAG TO LOOK</div>
+    <div class="actions">
+      <button class="action" id="interact">ENTER<small>CAR / TALK</small></button>
+      <button class="action secondary" id="attack">FIGHT<small>TAP</small></button>
+      <button class="action" id="sprint">RUN<small>HOLD</small></button>
+    </div>
+  </div>
+  <div id="services-panel" class="hidden" role="dialog" aria-label="City services" aria-modal="true">
+    <section class="service-sheet">
+      <header><div><small>SUNLINE CITY / GAME ECONOMY</small><h2>City Services</h2></div>
+        <button id="service-close" aria-label="Close services">×</button></header>
+      <div class="service-wallet"><span>GAME CASH <b id="service-cash">$0</b></span><span>SNACK BAG <b id="service-snacks">0/5</b></span></div>
+      <div id="service-note" role="status"></div><div id="service-list"></div><button id="service-use">USE SNACK</button>
+    </section>
+  </div>
+  <dialog id="story-panel" aria-labelledby="story-title"></dialog>
+  <div id="overlay">
+    <div class="panel">
+      <div class="eyebrow">A COASTAL OPEN WORLD</div>
+      <h1>SUNLINE<br><em>CITY</em></h1>
+      <p>Catch the last ferry broadcast in <strong>Third Bell</strong>. Open Story to meet Inez, or drive, race and earn a home of your own.</p>
+      <button id="start">START EXPLORING <span>→</span></button>
+      <div class="help">Touch · Move with the left stick, drag to look and tap actions<br>PC · WASD move · E interact · Shift run · J story</div>
+      <small>ORIGINAL GAME • EARLY PLAYABLE BUILD</small>
+    </div>
+  </div>
+  <div id="error" hidden></div>
+</main>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 test-results/
+__pycache__/
+test-*.png
+traffic-*.png

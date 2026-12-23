@@ -39,5 +39,22 @@ try:
   page.keyboard.down('w');page.keyboard.down('Shift');page.wait_for_function('sunlineState().impactCount>0',timeout=30000);page.keyboard.up('w');page.keyboard.up('Shift')
   s=state(page);assert s['impactCount']>=1 and s['lastImpact']=='vehicle' and s['position']['z']<-57,s
   print('car collision stopped forward travel', {k:s[k] for k in ['position','speed','impactCount','wanted','phase','lastImpact']},flush=True);assert not errors,errors;page.close()
-  page,errors=play();page.wait_for_function("sunlineState().traffic.some(c=>c.taxi&&c.stop==='signal'&&c.speed<1.2)",timeout=30000);stopped=next(c for c in state(page)['traffic'] if c['taxi'])['x'];page.wait_for_function("!sunlineState().signalNS&&sunlineState().traffic.some(c=>c.taxi&&c.speed>2.4)",timeout=30000);print('red to green movement verified',stopped,flush=True);assert not errors,errors;b.close()
+  # Slow software renderers can spend several wall seconds on one second of simulation.
+  # Enforce the 12-second signal phase itself and check displacement, not just speed.
+  page,errors=play()
+  page.wait_for_function("sunlineState().traffic.some(c=>c.taxi&&c.stop==='signal'&&c.speed<1.2)",timeout=30000)
+  stopped=next(c for c in state(page)['traffic'] if c['taxi'])['x']
+  start=time.monotonic()
+  page.wait_for_function("""x => {
+    const s=sunlineState();
+    return !s.signalNS && s.traffic.some(c=>c.taxi && c.speed>2.4 && c.x>x+0.25);
+  }""",arg=stopped,timeout=120000)
+  s=state(page)
+  taxi=next(c for c in s['traffic'] if c['taxi'])
+  assert 12 <= s['gameSeconds'] < 14.5 and not s['signalNS'],s
+  assert taxi['speed']>2.4 and taxi['x']>stopped+.25,taxi
+  print('red to green movement verified',{'from':stopped,'to':taxi['x'],'speed':taxi['speed'],
+        'gameSeconds':s['gameSeconds'],'wallSecondsAfterStop':time.monotonic()-start},flush=True)
+  assert not errors,errors
+  b.close()
 finally:server.terminate()

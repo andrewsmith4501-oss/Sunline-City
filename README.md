@@ -1,59 +1,106 @@
 # Sunline City
 
-**Version 0.5 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
+**Version 0.6 · Third Bell**
+
+An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
 ## Play
-Serve this folder with any static HTTPS host (e.g. GitHub Pages), or run locally:
+
+[Open Sunline City](https://andrewsmith4501-oss.github.io/Sunline-City/) on a WebGL 2 browser. Landscape gives you a wider view. Portrait also works. To run a local copy, serve the folder over HTTP.
+
 ```sh
-python -m http.server 8080
+python -m http.server 8080 --bind 127.0.0.1
 ```
-Open http://localhost:8080. On a phone use landscape for the largest view; portrait also works. The web app is installable from supported mobile browsers after serving via HTTPS. The first visit needs a network connection; the service worker caches game assets for subsequent offline visits.
 
-### Controls
-- Touch: left joystick moves you or steers/accelerates the car; drag the scene to look; ENTER/TALK/EXIT interacts; FIGHT strikes (BRAKE while driving); hold RUN/BOOST.
-- Desktop: WASD or arrows; drag to look; E interact; F strike; Shift run/boost; F/Space brake in vehicle; Escape pause.
-- Follow the gold marker at the marina, accept the courier job, deliver the package downtown, and reach the safehouse. To try the optional non-graphic brawler challenge, tap BRAWLER CHALLENGE or press B while free roaming.
-- Progress (cash and completed jobs) is stored locally on the device; position and active mission are not saved in this prototype.
+Open [localhost](http://localhost:8080/) in your browser. The game runs directly from the included files. A secure connection or localhost lets the service worker store the game for offline play after the first visit. Supported mobile browsers can add the game to the home screen.
 
-### Project structure
-- `index.html` / `style.css`: responsive game HUD and touch UI.
-- `game.js`: 3D city, arcade movement, vehicles, mission state, collisions, pedestrians, police chase and combat.
-- `vendor/`: pinned Three.js 0.170.0 distribution and MIT license.
-- `sw.js` / `manifest.webmanifest`: lightweight web app/offline support.
+## Third Bell
 
-### Changes in 0.5
-- City Services: track three businesses with purple map waypoints. Buy snacks for $20 (up to five; restore 35 HP with H/quick snack), unlock garage paint for $100 (free paint changes thereafter), or buy the safehouse for $300 to restore health and launch there.
-- All prices are fictional game cash. Home spawn can be changed at the safehouse, and ownership, snacks and paint preferences save locally. The previous cash, completed jobs, and discoveries are preserved. Open City Services with M or the touch button.
+Tap **Start Exploring → Story → Start story**. Follow the coral arrows on the street and the line on the minimap. The arrow in the objective card turns with the camera. Park near a marker and finish each interaction on foot. Use **Journal** or **J** to review the route, pause, or return to free roam. The story can wait while you run another job.
 
-### Changes in 0.4
-- Alternating traffic signals, lane traffic that slows and stops, boundary U-turns and vehicle overlap checks.
-- Parked cars remain freely available. In free roam, approaching a stopped civilian car shows TAKE CAR with a wanted warning. Taking traffic cars or hard impacts outside jobs can trigger or increase patrol heat. Clear it by evading patrols or reaching the safehouse (no additional payout).
-- Existing courier/street circuit/exploration rewards and local save format remain intact.
+1. **Salt on the tape** — Meet ferry captain Inez Mora on Bayview Pier. Take a recording to Sol Venn at Palm Market for $100.
+2. **Open frequency** — Use the Sunspire Tower console. Play the three notes in the order shown to earn $125. The light sequence and numbered controls work with the bells muted. A missed note allows an immediate retry.
+3. **Last crossing** — Pick up the receiver at Skyline Gardens. You have 55 seconds of game time to reach Northline Park on foot. Sprint along the street grid or drive and get out at the court. If the signal drops, retry at the Gardens or continue later. Choose a broadcast for the crowd to earn $175.
 
-### Changes in 0.3
-- Bayview Pier is now walkable, with rails and a harbor view. The vehicle boundary remains on the road.
-- Five distinct landmarks: waterfront, open-air Palm Market, stepped Sunspire Tower, Skyline Gardens, and Northline Park.
-- Tap EXPLORE CITY (or G) in free roam to follow a teal marker and receive $75 per new discovery; discovery IDs persist locally and existing cash/progress remain intact. Tap again to close the guide.
+The first complete run pays **$400** in all and counts as one completed job. You can replay the whole story and collect both endings. Replays keep your wallet and job count unchanged. Return to the court after the broadcast to see the crowd.
 
-### Changes in 0.2
-- Original procedural asphalt and pavement detail, individualized coastal buildings and signage, fan-shaped palm foliage, contact shadows, rounded riders and stylized sedans.
-- Brake control for touch and keyboard, pursuit cars pick open road waypoints around buildings. Added a five-checkpoint, 90-second street circuit ($400 reward). Start while in a parked car with STREET CIRCUIT or R. Existing local cash/progress keys remain unchanged.
+### Saves
 
-### Prototype limits
-A compact procedural district, not a full commercial title. No multiplayer, detailed character animation, real-world map, interiors, vehicle damage, or native Android/iOS app-store package. AI uses simple local steering. Performance depends on the device's WebGL/GPU support. No external art is required.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings and bell setting. Existing 0.5 saves load directly. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
-Third-party software: Three.js is MIT-licensed; see vendor/THREE-LICENSE.txt. Original game code and art are independent of that license; no trademarked GTA identity or content is included.
+## Controls
+
+| Action | Touch | Keyboard or mouse |
+| --- | --- | --- |
+| Walk, steer or accelerate | Left stick | WASD or arrow keys |
+| Look around | Drag the scene | Drag the scene |
+| Talk, use console, enter or exit | Context button | E |
+| Strike or brake | Fight or Brake | F, or Space to brake |
+| Sprint or boost | Hold Run or Boost | Hold Shift |
+| Story and journal | Story or Journal | J |
+| Play a tower note | Tap a labeled pad | 1, 2 or 3 |
+| Brawler challenge | Brawler Challenge | B |
+| Street circuit | Street Circuit in a parked car | R |
+| Discovery guide | Explore City | G |
+| City services | City Services | M |
+| Eat a snack when hurt | Snack | H |
+| Pause or close menu | Pause or × | Escape |
+
+For the courier job, meet the gold marker near the marina, deliver the package downtown and hold at the safehouse to clear the pursuit. Parked cars are free to use. Taking a stopped traffic car can raise your wanted level. Escape the patrol or reach the safehouse.
+
+## Project structure
+
+- `index.html`, `style.css` and `story.css` contain the touch controls, HUD and story sheets.
+- `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
+- `story.js` contains the script, checkpoint rules and Web Audio bells. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
+- `sw.js` and `manifest.webmanifest` support browser installation and offline play.
+- `vendor/` contains the pinned Three.js 0.170.0 build and [MIT license](vendor/THREE-LICENSE.txt). The game uses original procedural art, vector illustrations and synthesized tones. No paid assets or backend are required.
 
 ## Checks
 
-Run `npm run check` for syntax checks. The optional browser smoke test uses Python Playwright and Chromium: install Playwright and its Chromium browser, then from the project root run `python tests/mission_smoke.py`. Set `CHROMIUM_PATH` if using a custom Chromium executable. It drives the courier mission through touch and keyboard input and checks local persistence and offline reload.
+Use Node 20 or newer to run the syntax checks and local tests. The browser checks require Python with Playwright and its Chromium browser. Set `CHROMIUM_PATH` to use an existing Chromium executable.
 
-Run `python tests/circuit_smoke.py` for the touch brake and driving circuit test (same Playwright requirements).
+```sh
+npm run check
+npm test
+python tests/story_smoke.py
+python tests/relay_smoke.py
+python tests/resume_smoke.py
+python tests/layout_smoke.py
+python tests/mission_smoke.py
+python tests/circuit_smoke.py
+python tests/brawler_smoke.py
+python tests/exploration_smoke.py
+python tests/traffic_smoke.py
+python tests/economy_smoke.py
+python tests/snack_smoke.py
+```
 
-Run `python tests/exploration_smoke.py` to verify the five district discoveries, 0.2 save migration, and that rewards cannot be collected twice. The test uses the player controls on the walkable map; no position teleport is used.
+The story test drives both endings with actual player controls. It checks a 0.5 save, a bad note, the full timeout and retry, pausing, reloading, the first reward and an offline touch-only replay. Older tests cover the courier and offline reload, five circuit checkpoints, combat, discoveries, traffic, the economy and healing. They open disposable browser profiles and local loopback servers. Slow software rendering can make these runs take several minutes.
 
-Run `python tests/traffic_smoke.py` to check stopping and resuming at a signal, entering a stopped traffic car, clearing a free-roam wanted level, and vehicle collision response. It uses the same browser inputs and local Playwright requirements as the other smoke tests.
+Run `python tests/upgrade_smoke.py /path/to/previous/release` to check the service worker replacement on one disposable local origin. The previous release stays read-only. Run `python tests/scene_profile.py --label baseline` to capture five control-driven scenes and a timing report under `test-results/`. The bundled test configuration uses Chromium software rendering. Hardware measurements require a physical device.
 
-See [ROADMAP.md](ROADMAP.md) for the long-term development priorities and the release quality gate.
+## Earlier releases
 
-Run `python tests/economy_smoke.py` for fictional cash purchases, garage paint, safehouse ownership, legacy-save migration and spawn selection; `python tests/snack_smoke.py` checks healing during arcade combat and consumable persistence.
+### 0.5 · City economy
+- Track three businesses with purple waypoints. A $20 snack restores 35 health. Carry up to five. A $100 paint unlock allows free color changes. The $300 safehouse restores health and offers a choice of launch point.
+- Local saves preserve previous cash, completed jobs and discoveries.
+
+### 0.4 · Living streets
+- Traffic slows and stops at alternating signals, turns around at the edge of the district and reacts to vehicle collisions.
+- Hard impacts and taking a stopped civilian car can trigger free-roam pursuits. Evading a patrol outside a job has no payout.
+
+### 0.3 · Explorer
+- Walk the pier and visit Palm Market, Sunspire Tower, Skyline Gardens and Northline Park.
+- The teal guide pays $75 per new landmark and remembers completed discoveries.
+
+### 0.2 · Street circuit
+- Procedural asphalt and pavement, coastal building detail and signage, palm fronds, contact shadows, stylized sedans and a brake control.
+- Reach five checkpoints within 90 seconds for $400.
+
+### 0.1 · Foundation
+- A walkable and drivable coastal district, touch controls, courier job, brawler challenge, patrols, local progress and offline play.
+
+## Limits and development
+
+This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. There are no detailed interiors, multiplayer, real-world map, native store packages or cloud saves. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.
