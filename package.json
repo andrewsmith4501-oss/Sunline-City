@@ -1,0 +1,15 @@
+{
+  "name": "sunline-city",
+  "version": "0.1.0",
+  "description": "Original mobile coastal open-world game",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "check": "node --check game.js && node --check sw.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "private": true
+}
