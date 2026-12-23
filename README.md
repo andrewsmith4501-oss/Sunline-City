@@ -1,0 +1,31 @@
+# Sunline City
+
+**Version 0.1 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
+
+## Play
+Serve this folder with any static HTTPS host (e.g. GitHub Pages), or run locally:
+```sh
+python -m http.server 8080
+```
+Open http://localhost:8080. On a phone use landscape for the largest view; portrait also works. The web app is installable from supported mobile browsers after serving via HTTPS. The first visit needs a network connection; the service worker caches game assets for subsequent offline visits.
+
+### Controls
+- Touch: left joystick moves you or steers/accelerates the car; drag the scene to look; ENTER/TALK/EXIT interacts; FIGHT strikes; hold RUN/BOOST.
+- Desktop: WASD or arrows; drag to look; E interact; F strike; Shift run/boost; Escape pause.
+- Follow the gold marker at the marina, accept the courier job, deliver the package downtown, and reach the safehouse. To try the optional non-graphic brawler challenge, tap BRAWLER CHALLENGE or press B while free roaming.
+- Progress (cash and completed jobs) is stored locally on the device; position and active mission are not saved in this prototype.
+
+### Project structure
+- `index.html` / `style.css`: responsive game HUD and touch UI.
+- `game.js`: 3D city, arcade movement, vehicles, mission state, collisions, pedestrians, police chase and combat.
+- `vendor/`: pinned Three.js 0.170.0 distribution and MIT license.
+- `sw.js` / `manifest.webmanifest`: lightweight web app/offline support.
+
+### Prototype limits
+A compact procedural district, not a full commercial title. No multiplayer, detailed character animation, real-world map, interiors, vehicle damage, or native Android/iOS app-store package. AI uses simple local steering. Performance depends on the device's WebGL/GPU support. No external art is required.
+
+Third-party software: Three.js is MIT-licensed; see vendor/THREE-LICENSE.txt. Original game code and art are independent of that license; no trademarked GTA identity or content is included.
+
+## Checks
+
+Run `npm run check` for syntax checks. The optional browser smoke test uses Python Playwright and Chromium: install Playwright and its Chromium browser, then from the project root run `python tests/mission_smoke.py`. Set `CHROMIUM_PATH` if using a custom Chromium executable. It drives the courier mission through touch and keyboard input and checks local persistence and offline reload.
