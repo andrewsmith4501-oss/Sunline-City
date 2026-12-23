@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.2 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
+**Version 0.3 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
 
 ## Play
 Serve this folder with any static HTTPS host (e.g. GitHub Pages), or run locally:
@@ -21,6 +21,11 @@ Open http://localhost:8080. On a phone use landscape for the largest view; portr
 - `vendor/`: pinned Three.js 0.170.0 distribution and MIT license.
 - `sw.js` / `manifest.webmanifest`: lightweight web app/offline support.
 
+### Changes in 0.3
+- Bayview Pier is now walkable, with rails and a harbor view. The vehicle boundary remains on the road.
+- Five distinct landmarks: waterfront, open-air Palm Market, stepped Sunspire Tower, Skyline Gardens, and Northline Park.
+- Tap EXPLORE CITY (or G) in free roam to follow a teal marker and receive $75 per new discovery; discovery IDs persist locally and existing cash/progress remain intact. Tap again to close the guide.
+
 ### Changes in 0.2
 - Original procedural asphalt and pavement detail, individualized coastal buildings and signage, fan-shaped palm foliage, contact shadows, rounded riders and stylized sedans.
 - Brake control for touch and keyboard, pursuit cars pick open road waypoints around buildings. Added a five-checkpoint, 90-second street circuit ($400 reward). Start while in a parked car with STREET CIRCUIT or R. Existing local cash/progress keys remain unchanged.
@@ -35,3 +40,5 @@ Third-party software: Three.js is MIT-licensed; see vendor/THREE-LICENSE.txt. Or
 Run `npm run check` for syntax checks. The optional browser smoke test uses Python Playwright and Chromium: install Playwright and its Chromium browser, then from the project root run `python tests/mission_smoke.py`. Set `CHROMIUM_PATH` if using a custom Chromium executable. It drives the courier mission through touch and keyboard input and checks local persistence and offline reload.
 
 Run `python tests/circuit_smoke.py` for the touch brake and driving circuit test (same Playwright requirements).
+
+Run `python tests/exploration_smoke.py` to verify the five district discoveries, 0.2 save migration, and that rewards cannot be collected twice. The test uses the player controls on the walkable map; no position teleport is used.

@@ -1,4 +1,4 @@
-const CACHE='sunline-city-v2';
+const CACHE='sunline-city-v3';
 const FILES=['./','./index.html','./style.css','./game.js','./vendor/three.module.min.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sunline-city-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
