@@ -91,6 +91,23 @@ try:
         check_progress()
         player.reload(offline=True)
         check_progress()
+        page.wait_for_function("document.getElementById('cache-label')?.classList.contains('ready')")
+        assert page.locator('#cache-label').inner_text()=='Offline ready'
+        # Fresh navigation in a new tab while offline, over the same persistent origin.
+        fresh=page.context.new_page()
+        failures=[]
+        fresh.on('pageerror',lambda exc:failures.append(str(exc)))
+        fresh.on('console',lambda msg:failures.append(msg.text) if
+                 msg.type=='error' or 'WebGL: INVALID' in msg.text else None)
+        fresh.goto(page.url+'?installed=1',wait_until='load')
+        fresh.wait_for_function("""()=>typeof sunlineState==='function'&&
+               document.getElementById('cache-label')?.classList.contains('ready')""",timeout=90000)
+        assert fresh.evaluate("JSON.parse(localStorage.getItem('sunline-v1'))")==save
+        assert fresh.evaluate("sunlineState().position")==dict(x=-72,z=69)
+        assert fresh.evaluate("sunlineState().story.checkpoint")==save.get('story',{}).get('checkpoint','marina')
+        assert not failures,failures
+        fresh.close()
+        print('PASS Offline-ready indicator and fresh offline navigation with the exact saved profile.',flush=True)
         player.tap('#start')
         player.tap('#story')
         assert page.locator('#story-title').inner_text()=='Third Bell'

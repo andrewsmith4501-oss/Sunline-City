@@ -23,12 +23,20 @@ Sunline City is an original mobile-first open-world game. Each release keeps the
 - [x] Visual and audible tuning puzzle, timed receiver run and explicit failure recovery
 - [x] Two broadcast endings, replay and first-run rewards kept separate from discovery cash
 
-## Next priority · Mobile visual quality
+## Harbor Light · 0.7
 
-1. Capture consistent in-game benchmarks on the waterfront, in traffic and downtown. Record the browser, resolution, rendering backend, frame cost and geometry. Label software and emulation results accurately.
-2. Improve coastal light, sky and water, materials, building silhouettes and street details. Give vehicles, the player and pedestrians clearer forms at normal playing distances.
-3. Manage mobile cost with local instancing, merged geometry, distance culling and quality controls. Protect touch responsiveness and provide a conservative fallback.
-4. Check portrait and landscape layouts, all previous jobs, offline support and existing saves. Compare scenes with the baseline before publishing. Actual phone testing is still needed for hardware-specific frame rates.
+- [x] Five matched viewpoints and two warmed mobile-resolution routes with interval, stall, draw and triangle reports
+- [x] Original sky, harbor, boats, headlands, storefronts, plants, moving character details and vehicle finishes
+- [x] Local instancing, merged parts, view and distance culling, quality presets and automatic resolution changes
+- [x] Separate settings and player saves, versioned offline resources, recovery from lost graphics and held-input cancellation
+- [ ] Validate device-specific frame pacing and thermal behavior on representative physical phones when available
+
+## Next priority · Places to visit
+
+- Build walkable destinations with visible entrances and practical reasons to return.
+- Connect the market, garage and owned safehouse to the existing service, customization and save systems.
+- Preserve a clear route back to the street and keep paid actions explicit, using game cash only.
+- Test touch entry, movement, object interaction, leaving, background recovery, repeated visits, save migration and offline access.
 
 ## Further priorities
 

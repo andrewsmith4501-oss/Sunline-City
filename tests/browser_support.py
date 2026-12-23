@@ -35,14 +35,19 @@ def game_page(width=480, height=320, *, base=None, directory=ROOT, scale=1):
             browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),
                                          headless=True, args=LAUNCH_ARGS)
             try:
-                page = browser.new_page(viewport={'width': width, 'height': height}, device_scale_factor=scale,
-                                        is_mobile=True, has_touch=True)
+                context = browser.new_context(viewport={'width': width, 'height': height},
+                                              device_scale_factor=scale, is_mobile=True, has_touch=True)
+                page = context.new_page()
                 page.set_default_timeout(45000)
                 errors = []
-                page.on('pageerror', lambda exc: errors.append(str(exc)))
-                page.on('console', lambda msg: errors.append(msg.text) if
+                def record(exc):
+                    errors.append(str(exc))
+                    print(getattr(exc, 'stack', '') or str(exc),flush=True)
+                page.on('pageerror', record)
+                page.on('console', lambda msg: record(msg.text) if
                         msg.type == 'error' or 'WebGL: INVALID' in msg.text else None)
                 page.goto(base, wait_until='networkidle')
+                assert not errors, errors
                 page.wait_for_function('typeof sunlineState === "function"')
                 assert not errors, errors
                 yield page

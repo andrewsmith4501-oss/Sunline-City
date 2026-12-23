@@ -65,14 +65,26 @@ test('guide supplies a connected route across the grid and an entrance to the wa
   }
 });
 
-test('offline cache contains every local module and control stylesheet', () => {
-  const cache=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+test('all runtime imports, icons and stylesheets are versioned and available offline', () => {
+  const content=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const version=JSON.parse(content('package.json')).version;
+  const cache=content('sw.js');
   const files=new Set([...cache.matchAll(/'([.][/]([^']*))'/g)].map(m=>m[1]));
-  for(const root of ['./index.html','./game.js','./story-ui.js','./story.js','./story-world.js','./story-guide.js']) {
-    assert.ok(files.has(root),root);
-    const source=readFileSync(new URL('../'+root,import.meta.url),'utf8');
-    for (const m of source.matchAll(/(?:from |src=|href=)['"]([.][/]([^'"]*))['"]/g)) {
-      assert.ok(files.has(m[1]),m[1]);
+  assert.ok(files.has('./')&&files.has('./index.html'));
+  const paths=[...files].filter(p=>p!=='./'&&p!=='./index.html');
+  const runtime=new Set(['./index.html']);
+  for (const full of paths) {
+    assert.equal(full.split('?')[1], 'v='+version,full);
+    const path=full.split('?')[0];
+    assert.ok(content(path).length>0,path);
+    if(path.endsWith('.js')&&!path.startsWith('./vendor/'))runtime.add(path);
+  }
+  for(const name of runtime){
+    for(const m of content(name).matchAll(/(?:from |src=|href=)['"]([.][/]([^'"]*))['"]/g)){
+      assert.ok(files.has(m[1]),`${name} references uncached URL ${m[1]}`);
     }
+  }
+  for(const icon of JSON.parse(content('manifest.webmanifest')).icons) {
+    assert.ok(files.has('./'+icon.src),icon.src);
   }
 });

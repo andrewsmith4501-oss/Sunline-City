@@ -86,7 +86,7 @@ export function makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, ro
   mergeFixed(stage);
   mergeFixed(lampRow);
   const listeners = [coral,brass,teal,cream].map((color,i) => {
-    const g = human(color);
+    const g = human(color,null,i);
     g.position.set(-90+[-3.65,-1.72,1.76,3.65][i],0.4,81.1-i%2*0.55);
     g.rotation.y=(1.5-i)*0.34;
     return g;
@@ -101,7 +101,7 @@ export function makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, ro
     sol.visible = stop==='market' || stop==='gardens';
     if (sol.visible) {
       const location = landmarks.find(l=>l.id===stop).position;
-      sol.position.set(location.x+0.94,0.4,location.z+0.85);
+      sol.position.set(location.x+0.94,stop==='gardens'?0.475:0.4,location.z+0.85);
       sol.visible = near(p,sol,45);
     }
     for (const npc of [captain,sol]) if (npc.visible) {

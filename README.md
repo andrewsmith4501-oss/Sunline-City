@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.6 · Third Bell**
+**Version 0.7 · Harbor Light**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -12,7 +12,23 @@ An original mobile-first open world built with JavaScript and Three.js. Follow t
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [localhost](http://localhost:8080/) in your browser. The game runs directly from the included files. A secure connection or localhost lets the service worker store the game for offline play after the first visit. Supported mobile browsers can add the game to the home screen.
+Open [localhost](http://localhost:8080/) in your browser. The game runs directly from the included files. On a secure connection or localhost, wait for **Offline ready** before disconnecting. The game checks that its active service worker has the matching build. Supported mobile browsers can add the game to the home screen.
+
+## Harbor Light
+
+Open **Graphics** from the title or pause screen. The view behind the panel previews your choices. Use **Auto** to start at Balanced, reduce resolution and detail during sustained slow frames and step back up when there is room. Choose a fixed preset for predictable image quality.
+
+| Setting | Maximum drawing pixels | Maximum scale | Scenery range |
+| --- | ---: | ---: | ---: |
+| Battery | 510,000 | 1× | 100 m |
+| Balanced | 1,090,000 | 1.5× | 145 m |
+| High | 2,016,000 | 2× | 180 m |
+
+The actual drawing buffer depends on screen dimensions and pixel density. The controls and text keep their own resolution. Traffic, collisions, character movement, the day clock and mission rules run independently of the quality setting.
+
+**Live** follows the city clock from 17:42 through a day in 30 minutes of play. **Day**, **Sunset** and **Night** hold the light at a chosen hour. Reflections and boat movement continue. The lights in windows, shops and vehicles follow the sky. The lighting presets leave job timers alone. The game saves display choices under `sunline-video-v1` locally, separately from progress.
+
+Switching away from active play clears held inputs and pauses the game. Tap **Resume** when you return. An open journal stays open. A lost WebGL context pauses the game until your browser restores the view. If the browser closes the tab, the rules under [Saves](#saves) apply.
 
 ## Third Bell
 
@@ -26,7 +42,7 @@ The first complete run pays **$400** in all and counts as one completed job. You
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings and bell setting. Existing 0.5 saves load directly. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings and bell setting. Existing 0.5 and 0.6 saves load directly. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -50,9 +66,11 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 
 ## Project structure
 
-- `index.html`, `style.css` and `story.css` contain the touch controls, HUD and story sheets.
+- `index.html`, `style.css`, `story.css` and `graphics.css` contain the touch controls, HUD and story sheets.
 - `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
 - `story.js` contains the script, checkpoint rules and Web Audio bells. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
+- `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
+- `actors.js`, `vehicles.js` and `paint-kit.js` generate the people, vehicles and painted geometry. `render-batches.js` groups and culls scenery. `graphics.js` controls picture quality and display settings.
 - `sw.js` and `manifest.webmanifest` support browser installation and offline play.
 - `vendor/` contains the pinned Three.js 0.170.0 build and [MIT license](vendor/THREE-LICENSE.txt). The game uses original procedural art, vector illustrations and synthesized tones. No paid assets or backend are required.
 
@@ -74,13 +92,37 @@ python tests/exploration_smoke.py
 python tests/traffic_smoke.py
 python tests/economy_smoke.py
 python tests/snack_smoke.py
+python tests/graphics_smoke.py
+python tests/touch_smoke.py
+python tests/lifecycle_smoke.py
+python tests/context_smoke.py
+python tests/parity_smoke.py
 ```
 
 The story test drives both endings with actual player controls. It checks a 0.5 save, a bad note, the full timeout and retry, pausing, reloading, the first reward and an offline touch-only replay. Older tests cover the courier and offline reload, five circuit checkpoints, combat, discoveries, traffic, the economy and healing. They open disposable browser profiles and local loopback servers. Slow software rendering can make these runs take several minutes.
 
-Run `python tests/upgrade_smoke.py /path/to/previous/release` to check the service worker replacement on one disposable local origin. The previous release stays read-only. Run `python tests/scene_profile.py --label baseline` to capture five control-driven scenes and a timing report under `test-results/`. The bundled test configuration uses Chromium software rendering. Hardware measurements require a physical device.
+Run `python tests/upgrade_smoke.py /path/to/previous/release` to verify the worker update on one disposable origin. The test checks all cache entries, reloads offline, opens a fresh offline tab and continues the saved story. The older source directory stays read-only.
+
+### Profiling
+
+Run the following separately to keep each sample free of other browser-test load.
+
+```sh
+python tests/scene_profile.py --label high --quality high --light sunset
+python tests/city_profile.py --label prior --source /path/to/release-0.6
+python tests/city_profile.py --label high --quality high --light sunset
+python tests/city_profile.py --label auto --quality auto --light sunset
+```
+
+The scene check visits five viewpoints on foot and by car. Each city run records a warmed 60-second walk and drive at 640 × 360 by default. The route ends downtown and the view stays there for the remaining time. Screenshots, frame traces, draw calls and triangle counts go to `test-results/`. The browser checks use Chromium software rendering. Actual device speed, heat and battery use need physical phone testing.
+
+Run `python tests/stamp_release.py` after changing the package version or adding runtime modules to stamp local imports, the manifest icon and precache entries. Keep the worker registration URL stable. See [the 0.7 checks](VERIFICATION-0.7.md) and [art and dependency notes](ASSETS.md).
 
 ## Earlier releases
+
+### 0.6 · Third Bell
+
+The [three-chapter campaign](#third-bell) introduced Inez Mora, Sol Venn, a journal, street arrows, a tuning puzzle, a timed relay and two broadcast endings. See [the original playthrough checks](VERIFICATION-0.6.md).
 
 ### 0.5 · City economy
 - Track three businesses with purple waypoints. A $20 snack restores 35 health. Carry up to five. A $100 paint unlock allows free color changes. The $300 safehouse restores health and offers a choice of launch point.

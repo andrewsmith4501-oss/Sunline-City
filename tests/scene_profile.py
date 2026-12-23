@@ -13,10 +13,13 @@ parser.add_argument('--height', type=int, default=360)
 parser.add_argument('--scale', type=float, default=1)
 parser.add_argument('--samples', type=int, default=18)
 parser.add_argument('--label', default='scene')
+parser.add_argument('--quality',choices=['battery','balanced','high','auto'],default='high')
+parser.add_argument('--light',choices=['day','sunset','night','live'],default='sunset')
 args = parser.parse_args()
 assert re.fullmatch(r'[A-Za-z0-9._-]+',args.label) and args.samples >= 4
 profile={'build':json.loads((ROOT/'package.json').read_text())['version'],
-         'viewport':[args.width,args.height],'deviceScaleFactor':args.scale,'scenes':{}}
+         'viewport':[args.width,args.height],'deviceScaleFactor':args.scale,
+         'quality':args.quality,'light':args.light,'scenes':{}}
 
 
 def look_at(player, goal):
@@ -54,6 +57,8 @@ def measure(player, label):
     s=player.state()
     elapsed, draws, triangles, ratios=zip(*raw)
     assert 0 < min(draws) and 0 < min(triangles)
+    assert s['graphics']['mode']==args.quality
+    assert player.page.evaluate("document.querySelector('#canvas canvas').getContext('webgl2').getError()")==0
     readings=dict(position=s['position'], yaw=s['cameraYaw'], vehicle=s['vehicle'],
                   viewportScale=round(statistics.median(ratios),3),
                   medianFrameMs=round(statistics.median(elapsed),2),
@@ -75,6 +80,10 @@ with game_page(args.width,args.height,scale=args.scale) as page:
         return gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
     }""")
     print(profile,flush=True)
+    player.tap('#graphics-open')
+    player.tap(f'[data-quality="{args.quality}"]')
+    player.tap(f'[data-time="{args.light}"]')
+    player.tap('#graphics-done')
     player.tap('#start')
     page.wait_for_function("!document.querySelector('#toast').classList.contains('show')",timeout=90000)
     measure(player,'marina')
