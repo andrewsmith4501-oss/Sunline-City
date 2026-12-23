@@ -28,7 +28,7 @@ try:
   print('accepted',state(),flush=True)
   travel('x',0);travel('z',-36);travel('x',72)
   assert state()['phase']=='escape' and state()['wanted']==2,state();print('pursuit',state(),flush=True)
-  travel('z',0);travel('x',-72);travel('z',72);page.wait_for_timeout(3000)
+  travel('z',0);travel('x',-72);travel('z',72);page.wait_for_function('sunlineState().completed===1 && sunlineState().cash===250',timeout=15000)
   assert state()['completed']==1 and state()['cash']==250,state();print('mission passed',state(),flush=True)
   page.reload(wait_until='networkidle');page.wait_for_function('typeof sunlineState==="function"');assert state()['cash']==250,state()
   print('save passed',state(),flush=True)

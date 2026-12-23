@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.4 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
+**Version 0.5 — original mobile-first coastal open-world prototype.** Built with JavaScript and Three.js, no paid game assets, no backend, no Rockstar content.
 
 ## Play
 Serve this folder with any static HTTPS host (e.g. GitHub Pages), or run locally:
@@ -20,6 +20,10 @@ Open http://localhost:8080. On a phone use landscape for the largest view; portr
 - `game.js`: 3D city, arcade movement, vehicles, mission state, collisions, pedestrians, police chase and combat.
 - `vendor/`: pinned Three.js 0.170.0 distribution and MIT license.
 - `sw.js` / `manifest.webmanifest`: lightweight web app/offline support.
+
+### Changes in 0.5
+- City Services: track three businesses with purple map waypoints. Buy snacks for $20 (up to five; restore 35 HP with H/quick snack), unlock garage paint for $100 (free paint changes thereafter), or buy the safehouse for $300 to restore health and launch there.
+- All prices are fictional game cash. Home spawn can be changed at the safehouse, and ownership, snacks and paint preferences save locally. The previous cash, completed jobs, and discoveries are preserved. Open City Services with M or the touch button.
 
 ### Changes in 0.4
 - Alternating traffic signals, lane traffic that slows and stops, boundary U-turns and vehicle overlap checks.
@@ -49,3 +53,7 @@ Run `python tests/circuit_smoke.py` for the touch brake and driving circuit test
 Run `python tests/exploration_smoke.py` to verify the five district discoveries, 0.2 save migration, and that rewards cannot be collected twice. The test uses the player controls on the walkable map; no position teleport is used.
 
 Run `python tests/traffic_smoke.py` to check stopping and resuming at a signal, entering a stopped traffic car, clearing a free-roam wanted level, and vehicle collision response. It uses the same browser inputs and local Playwright requirements as the other smoke tests.
+
+See [ROADMAP.md](ROADMAP.md) for the long-term development priorities and the release quality gate.
+
+Run `python tests/economy_smoke.py` for fictional cash purchases, garage paint, safehouse ownership, legacy-save migration and spawn selection; `python tests/snack_smoke.py` checks healing during arcade combat and consumable persistence.

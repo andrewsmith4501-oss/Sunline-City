@@ -6,3 +6,19 @@
 #explore{background:#205963e9;border-color:#7dded8aa;color:#c9fff7}#sidejobs{width:min(260px,60vw)}@media(max-height:360px){#sidejobs{width:auto;max-width:125px}#explore{font-size:8px}}
 
 @media(max-height:360px){#sidejobs{left:55.5%}}
+
+#services{background:#4e4169e9;border:1px solid #bf9aea99;border-radius:8px;color:#e9d1ff;font-size:10px;font-weight:800;letter-spacing:.07em;padding:8px 10px;pointer-events:auto}
+#services[hidden],#snackQuick[hidden]{display:none}#snackQuick{position:absolute;right:13px;top:47%;border:1px solid #9dddb8;background:#1f553fcf;color:#d9ffe7;border-radius:9px;font-weight:800;font-size:11px;padding:7px 9px}
+#services-panel{position:absolute;inset:0;z-index:6;padding:12px;display:grid;place-items:center;background:#0c1d28c9;backdrop-filter:blur(4px);touch-action:pan-y}#services-panel.hidden{display:none}
+.service-sheet{width:min(540px,95vw);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px;border:1px solid #bcaddc5c;border-radius:18px;background:linear-gradient(145deg,#142b39,#25354a);box-shadow:0 12px 50px #09141eab}
+.service-sheet header{display:flex;align-items:center;justify-content:space-between}.service-sheet header small{font-size:9px;letter-spacing:.13em;color:#c8b4f6;font-weight:800}.service-sheet h2{margin:3px 0 8px;font-size:27px}.service-sheet #service-close{border:1px solid #dde8ed5f;border-radius:50%;width:36px;height:36px;background:#293c4a;color:white;font-size:24px}
+.service-wallet{display:flex;gap:10px;margin:5px 0 9px}.service-wallet span{flex:1;padding:8px 10px;border-radius:9px;background:#172d3bcc;color:#c7d8e2;font-size:10px;letter-spacing:.14em;font-weight:bold}.service-wallet b{display:block;color:#c4f9d7;font-size:20px;letter-spacing:0}
+#service-note{font-size:12px;color:#dccdf9;margin:7px 0;min-height:18px;line-height:1.3}.service-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px;margin-bottom:7px;background:#ffffff0c;border:1px solid #a9b2dc35;border-radius:11px}.service-card b{display:block;font-size:15px;margin:2px 0}.service-card span{font-size:9px;letter-spacing:.09em;color:#b9a1eb;font-weight:800}.service-card p{font-size:11px;color:#c9dbdf;margin:3px 0;line-height:1.35}.service-actions{display:grid;gap:5px;min-width:125px}.service-actions button,#service-use{padding:8px 10px;border-radius:8px;background:#5d567b;font-size:11px;font-weight:800;color:#f7f2ff}.service-actions button.buy{background:#cbab77;color:#1f2931}.service-actions button:disabled,#service-use:disabled{opacity:.4;cursor:default}#service-use{display:block;width:100%;background:#356650;color:#dffae8}
+@media(max-height:360px){#services{font-size:8px;padding:4px 6px}.service-sheet{padding:10px;max-height:95vh}.service-sheet h2{font-size:20px;margin:2px 0}.service-card{padding:6px;margin-bottom:5px}.service-wallet span{padding:4px 7px}.service-wallet b{font-size:15px}.service-card p{font-size:10px}.service-actions button{padding:5px 7px}.service-sheet #service-close{width:28px;height:28px;font-size:18px}#snackQuick{font-size:9px;top:44%}}
+
+html,body{touch-action:pan-y}.service-sheet button{touch-action:pan-y}#snackQuick{top:50%;right:59px}
+/* Keep balance, transaction feedback and close control visible while the business cards scroll. */
+.service-sheet{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.service-sheet header,.service-wallet,#service-note,#service-use{flex-shrink:0}
+#service-list{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:76px;flex:1;padding-right:3px;scrollbar-width:thin;scrollbar-color:#705f98 #1c2c3a}
+#service-list .service-card:last-child{margin-bottom:4px}
