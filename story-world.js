@@ -95,12 +95,12 @@ export function makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, ro
   for (const g of [captain,sol,tower,stage,lampRow,...listeners]) g.visible=false;
   const near = (p, g, limit) => Math.hypot(p.x-g.position.x,p.z-g.position.z) < limit;
   return function animate({p, stop, ending, time}) {
-    captain.visible = stop==='marina' && near(p,captain,45);
+    captain.visible = (stop==='marina' || Boolean(ending)) && near(p,captain,45);
     sol.rotation.z = 0;
     sol.userData.limbs[1][0].rotation.x = 0;
-    sol.visible = stop==='market' || stop==='gardens';
+    sol.visible = stop==='market' || stop==='gardens' || Boolean(ending);
     if (sol.visible) {
-      const location = landmarks.find(l=>l.id===stop).position;
+      const location = landmarks.find(l=>l.id===(stop==='gardens'?'gardens':'market')).position;
       sol.position.set(location.x+0.94,stop==='gardens'?0.475:0.4,location.z+0.85);
       sol.visible = near(p,sol,45);
     }

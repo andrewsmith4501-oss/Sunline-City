@@ -1,4 +1,4 @@
-import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.8.0';
+import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.9.0';
 
 // Original cut-paper portraits and a harbor vignette, drawn in the client.
 function picture(subject) {
@@ -41,7 +41,7 @@ function button(action, label, style='primary') {
   return `<button class="story-${style}" data-action="${action}">${label}</button>`;
 }
 
-export function renderJournal({story, screen, active, live, remaining, noteIndex, memoryOnly, landmarks, reward}) {
+export function renderJournal({story, screen, active, live, remaining, noteIndex, memoryOnly, landmarks, reward, night}) {
   const done = story.checkpoint === 'complete';
   const stop = currentStop(story);
   const progress = STOPS.indexOf(stop);
@@ -70,6 +70,7 @@ export function renderJournal({story, screen, active, live, remaining, noteIndex
           <span>${current && live?'Deliver the receiver':entry.objective}</span></div>
           <small>${current?'NEXT':!repeat && entry.reward?'+$'+entry.reward:''}</small></li>`;
       }).join('')}</ol>`;
+    if (night) body += `<p class="story-aside">City standing · <b>${night.rank}</b> (${night.points} pts) · Lost postcards ${night.cards}/${night.total}</p>`;
     if (repeat) body += `<div class="ending-log">${Object.entries(ENDINGS).map(([id,e]) => `<span>${story.endings.includes(id)?'✓ '+e.title:'○ Ending unheard'}</span>`).join('')}</div>`;
     if (repeat && !live && !memoryOnly) status='Rewards already earned';
     buttons = active ? button('suspend','Free roam','subtle')+button('close','Keep going') :
