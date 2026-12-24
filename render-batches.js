@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.10.0';
+import * as T from './vendor/three.module.min.js?v=0.11.0';
 
 // Keep the palette on the vertex stream instead of drawing each shoe, nose,
 // jacket seam and door handle as a separate material.

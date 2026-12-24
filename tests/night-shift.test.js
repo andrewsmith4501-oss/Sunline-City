@@ -5,11 +5,11 @@ import {
   farePay, fareSeconds, deliveryPay, deliverySeconds, postStoryLines,
 } from '../night-shift.js';
 
-test('twelve unique postcards, all inside the walkable district', () => {
-  assert.equal(POSTCARDS.length, 12);
-  assert.equal(new Set(POSTCARD_IDS).size, 12);
+test('sixteen unique postcards, all inside the walkable island', () => {
+  assert.equal(POSTCARDS.length, 16);
+  assert.equal(new Set(POSTCARD_IDS).size, 16);
   for (const card of POSTCARDS) {
-    assert.ok(Math.abs(card.x) <= 116 && card.z <= 116 && card.z >= -138, card.id);
+    assert.ok(card.x >= -330 && card.x <= 390 && card.z <= 246 && card.z >= -142, card.id);
     assert.ok(card.line.length > 20 && card.place.length > 2, card.id);
   }
 });

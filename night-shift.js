@@ -2,7 +2,7 @@
 // and street life. Pure data and math live here so node tests can cover
 // them; game.js owns markers, timers and toasts.
 
-// Twelve cards left around the district by people who meant to mail them.
+// Sixteen cards left around the island by people who meant to mail them.
 // Every spot is reachable on foot (pier, boardwalk, plazas, parks, streets).
 export const POSTCARDS = [
   {id:'pier', x:-25, z:-136, place:'Bayview Pier',
@@ -29,6 +29,14 @@ export const POSTCARDS = [
    line:'“The courier knows every shortcut and pretends not to.”'},
   {id:'stage', x:-90, z:79.5, place:'the broadcast stage',
    line:'“Whoever you are: the night shift heard you. Thank you.”'},
+  {id:'eastport', x:300, z:-121, place:'Eastport Marina',
+   line:'“Fishing fleet leaves at four. The gulls clock in earlier.”'},
+  {id:'lighthouse', x:374, z:-106, place:'Lighthouse Point',
+   line:'“A light is just a bell you can see from farther away.”'},
+  {id:'farm', x:180, z:152, place:'Larkspur Farm',
+   line:'“Night shift ends, field shift begins. Same sky, different coffee.”'},
+  {id:'airfield', x:-186, z:200, place:'Sunline Field',
+   line:'“One runway, no tower radio. We wave planes in like ferries.”'},
 ];
 export const POSTCARD_IDS = POSTCARDS.map(card => card.id);
 
