@@ -1,11 +1,19 @@
-import * as T from './vendor/three.module.min.js?v=0.13.0';
-import {onBridge,onRoad,RUNWAY,EASTPORT_BLOCKS} from './island.js?v=0.13.0';
+import * as T from './vendor/three.module.min.js?v=0.14.0';
+import {onBridge,onRoad,RUNWAY,EASTPORT_BLOCKS,DOCKS} from './island.js?v=0.14.0';
 
 export function floorAt(x,z) {
-  if (onBridge(x,z)) return .35;
+  if (onBridge(x,z)) {
+    // The canal bridge arches (0.14) so a jet ski fits underneath;
+    // the south bridge stays a flat deck over the canal strip.
+    if (z > -115 && z < -101) {
+      const f = Math.max(0, Math.min(1, (x - 166) / 28));
+      return .03 + 1.18 * Math.sin(Math.PI * f);
+    }
+    return .35;
+  }
   if (x>=RUNWAY[0]&&x<=RUNWAY[2]&&z>=RUNWAY[1]&&z<=RUNWAY[3]) return .06;
   if (z < -119 && x > -32.5 && x < -17.5) return .407;
-  if (z < -118 && x > 282 && x < 318) return .38;
+  if (DOCKS.some(([x0,z0,x1,z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1)) return .38;
   if (Math.abs(x)>122 || z>122) {
     if (z < -113.5) return z > -118.5 ? .3 : 0;
     if (EASTPORT_BLOCKS.some(([x0,z0,x1,z1])=>x>x0&&x<x1&&z>z0&&z<z1)) return .11;

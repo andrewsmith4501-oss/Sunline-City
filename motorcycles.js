@@ -5,7 +5,7 @@
 // there is no traffic-bike theft; taking one is always free, like a
 // parked car. Crashing one hard throws the rider (see game.js).
 
-import {paintKit, pigment} from './paint-kit.js?v=0.13.0';
+import {paintKit, pigment} from './paint-kit.js?v=0.14.0';
 
 // Handling vs cars (game.js): car accel 15, top 17/24 boost, reverse -7,
 // turn 1.65 rad/s flat, brake exp(-8dt), collision radius .8.
