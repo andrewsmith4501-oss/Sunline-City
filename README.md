@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.12 · Open Doors**
+**Version 0.13 · Two Wheels**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -70,6 +70,16 @@ Glowing doorways around the island now open. Walk up and tap the context button 
 
 First visits earn City Standing. The minimap switches to a room plan indoors, and your save never strands you inside — reloading always starts you back on the street.
 
+## Two Wheels
+
+Motorcycles are parked all over the island — the marina, Palm Market, downtown, the safehouse, Eastport, the farm, the airstrip and more (orange dots on the minimap). Walk up and tap **Ride** (or press **E**); you stay visible on the bike, leaning into turns. Bikes are quicker off the line and faster flat out than cars, brake harder, turn tighter in town, and slip through gaps and onto docks that stop a car — but reverse is slow, and hitting something hard throws you off with a health cost and leaves the bike on its side to pick up. Hold **Boost** from a rolling start for a small wheelie. Parked bikes are free to take, like parked cars; there is no traffic-bike theft.
+
+Three stunt ramps (yellow triangles on the minimap) launch you airborne: the **Pier Ramp** on Bayview Pier, the **Eastport Dock Ramp**, and the **Farm Hill Ramp** east of Larkspur Farm. Clean long jumps earn City Standing (and $40 past 20 m); land leaned over or come down too hard and you will be thrown. Your best jump distance is saved.
+
+The whole island is traversable: district seams, beaches, canal banks, fields and block alleys no longer hide invisible walls — only visible buildings and props, deep water and the island edge stop you (a reachability test guards this).
+
+Delivery Rush and the Street Circuit both run on a bike — the circuit clock does not care how many wheels you bring. Taxi passengers still need a car. The garage repaint works on bikes too, and the patrol chases two wheels exactly like four.
+
 ## Night Shift
 
 The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
@@ -82,7 +92,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher and visited interiors. Existing 0.5–0.11 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors and best bike jump. Existing 0.5–0.12 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -99,12 +109,12 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | Street circuit | Street Circuit in a parked car | R |
 | Discovery guide | Explore City | G |
 | City services | City Services | M |
-| Taxi fare (in a car) | Taxi Fare | T |
+| Taxi fare (in a car, not on a bike) | Taxi Fare | T |
 | Delivery Rush | Delivery Rush | P |
 | Eat a snack when hurt | Snack | H |
 | Pause or close menu | Pause or × | Escape |
 
-For the courier job, meet the gold marker near the marina, deliver the package downtown and hold at the safehouse to clear the pursuit. Parked cars are free to use. Taking a stopped traffic car can raise your wanted level. Escape the patrol or reach the safehouse.
+For the courier job, meet the gold marker near the marina, deliver the package downtown and hold at the safehouse to clear the pursuit. Parked cars and bikes are free to use. Taking a stopped traffic car can raise your wanted level. Escape the patrol or reach the safehouse.
 
 ## Project structure
 
@@ -112,6 +122,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
 - `island.js` holds the Big Island geography (land, roads, bridges, districts, minimap projection) as pure data for tests.
 - `interiors.js` holds the Open Doors registry, room building, purchase logic and save parsing.
+- `motorcycles.js` holds the Two Wheels handling/jump math, bike and ramp placement, and the primitive bike art.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.

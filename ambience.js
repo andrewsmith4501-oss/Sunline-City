@@ -116,6 +116,8 @@ export function createAmbience() {
     if (name === 'door') { burst(180, 0.16, 0.24, 'lowpass'); chirp(96, 58, 0.14, 0.1); }
     else if (name === 'chime') { chirp(880, 880, 0.5, 0.045); chirp(1318, 1318, 0.7, 0.035, 0.12); }
     else if (name === 'thud') burst(120, 0.22, 0.3, 'lowpass');
+    else if (name === 'crash') { burst(300, 0.3, 0.32); chirp(420, 90, 0.35, 0.12); }
+    else if (name === 'jump') { chirp(500, 1100, 0.4, 0.03); burst(900, 0.5, 0.02, 'highpass'); }
   }
   // state: {playing, speed (vehicle m/s or null), moving, running, dark, beach (0..1 nearness)}
   function update(dt, s) {
@@ -135,10 +137,16 @@ export function createAmbience() {
     const driving = s.speed !== null;
     set(engineGain.gain, on && driving ? 0.05 + Math.min(0.075, Math.abs(s.speed) * 0.0032) : 0);
     if (driving) {
-      const rpm = 56 + Math.abs(s.speed) * 8.5;
+      // Bikes rev higher and buzzier than cars.
+      const type = s.bike ? 'square' : 'sawtooth';
+      if (engineOsc.type !== type) engineOsc.type = type;
+      const rpm = s.bike ? 92 + Math.abs(s.speed) * 13
+        : 56 + Math.abs(s.speed) * 8.5;
       engineOsc.frequency.setTargetAtTime(rpm, ctx.currentTime, 0.08);
       engineSub.frequency.setTargetAtTime(rpm / 2, ctx.currentTime, 0.08);
-      engineFilter.frequency.setTargetAtTime(360 + Math.abs(s.speed) * 46, ctx.currentTime, 0.1);
+      engineFilter.frequency.setTargetAtTime(
+        (s.bike ? 520 : 360) + Math.abs(s.speed) * (s.bike ? 72 : 46),
+        ctx.currentTime, 0.1);
     }
     if (s.playing && !driving && s.moving) {
       stepTimer -= dt;

@@ -1,5 +1,5 @@
-import * as T from './vendor/three.module.min.js?v=0.12.0';
-import {onBridge,onRoad,RUNWAY,EASTPORT_BLOCKS} from './island.js?v=0.12.0';
+import * as T from './vendor/three.module.min.js?v=0.13.0';
+import {onBridge,onRoad,RUNWAY,EASTPORT_BLOCKS} from './island.js?v=0.13.0';
 
 export function floorAt(x,z) {
   if (onBridge(x,z)) return .35;
