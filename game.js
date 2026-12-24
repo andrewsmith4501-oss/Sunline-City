@@ -17,11 +17,11 @@ import {makeStoryWorld} from './story-world.js?v=0.7.0';
 const $=id=>document.getElementById(id);
 let renderer;
 try {renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});} catch(e){$('error').hidden=false;$('error').textContent='This game requires WebGL. Try a recent Chrome or Safari browser.';throw e;}
-renderer.setSize(innerWidth,innerHeight,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;$('canvas').appendChild(renderer.domElement);
+renderer.setSize(innerWidth,innerHeight,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;$('canvas').appendChild(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0xf3ae8e);scene.fog=new T.FogExp2(0xe7ae99,.006);
 const camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.15,650);
 const hemi=new T.HemisphereLight(0xffefde,0x507d85,2.15);scene.add(hemi);
-const sun=new T.DirectionalLight(0xffc39b,2.8);sun.position.set(-52,40,-65);scene.add(sun);
+const sun=new T.DirectionalLight(0xffc39b,2.8);sun.position.set(-52,40,-65);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=sun.shadow.camera.bottom=-62;sun.shadow.camera.right=sun.shadow.camera.top=62;sun.shadow.camera.near=20;sun.shadow.camera.far=300;sun.shadow.bias=-0.0004;sun.shadow.normalBias=.55;const sunOffset=new T.Vector3();let shadowTier=0,shadowReady=false;
 const rim=new T.DirectionalLight(0x69b6ff,.55);rim.position.set(55,18,35);scene.add(rim);
 const coast=createCoast({scene,sun,hemi,rim});
 const facades=makeFacades(scene), streetLight=makeStreetLight();
@@ -146,11 +146,13 @@ for(let i=0;i<6;i++)for(let j=0;j<6;j++){
  else {const downtown=j>=3&&i>=2&&i<=4;let h=downtown?range(21,43):range(7,17);let idx=i*7+j;building(x-5.9,z,11,range(16,22),h,idx);building(x+6.2,z+range(-2,2),10.5,range(15,21),h*range(.48,.85),idx+3);}
  for(let k=0;k<2;k++){let xx=x+(k?11.8:-11.8),zz=z-11.8;palm(xx,zz,range(5.1,6.6));avenueLight(xx,z+11.6);}
 }
-const nsLight=new T.MeshBasicMaterial({color:0x63ef9d}),ewLight=new T.MeshBasicMaterial({color:0xff5368}),signalHousing=mat(0x202c32);
+const nsRed=new T.MeshBasicMaterial({color:0x571e28}),nsGreen=new T.MeshBasicMaterial({color:0x63ef9d}),ewRed=new T.MeshBasicMaterial({color:0xff5368}),ewGreen=new T.MeshBasicMaterial({color:0x1d4a34}),signalAmber=new T.MeshBasicMaterial({color:0x4a3a1c}),signalHousing=mat(0x202c32);
 for(const x of grid)for(const z of grid){for(const [dx,dz] of [[-4.65,-4.65],[4.65,4.65]]){
  box(.13,3.75,.13,x+dx,1.88,z+dz,palette.dark);
- box(.35,.72,.30,x+dx,3.54,z+dz,signalHousing);box(.22,.23,.035,x+dx,3.57,z+dz-.17,nsLight);box(.22,.23,.035,x+dx,3.57,z+dz+.17,nsLight);
- box(.035,.23,.22,x+dx-.19,3.57,z+dz,ewLight);box(.035,.23,.22,x+dx+.19,3.57,z+dz,ewLight);
+ box(.34,1.02,.30,x+dx,3.62,z+dz,signalHousing);
+ for(const [dy,ns,ew] of [[.32,nsRed,ewRed],[0,signalAmber,signalAmber],[-.32,nsGreen,ewGreen]]){
+  box(.19,.19,.035,x+dx,3.62+dy,z+dz-.17,ns);box(.19,.19,.035,x+dx,3.62+dy,z+dz+.17,ns);
+  box(.035,.19,.19,x+dx-.19,3.62+dy,z+dz,ew);box(.035,.19,.19,x+dx+.19,3.62+dy,z+dz,ew);}
  }}
 for(const g of grid){for(let k=-106;k<=106;k+=6){if(grid.some(v=>Math.abs(v-k)<6))continue;ib('dash',unit,palette.stripe,g,.025,k,.14,.026,2.5);ib('dash',unit,palette.stripe,k,.025,g,2.5,.026,.14);}for(const h of grid){for(let n=-3;n<=3;n++){ib('cross',unit,palette.white,g+n*1.1,.033,h+5.2,.6,.035,1.25);ib('cross',unit,palette.white,g+5.2,.033,h+n*1.1,1.25,.035,.6);
    if(h>-108)ib('detailCross',unit,palette.white,g+n*1.1,.033,h-5.2,.6,.035,1.25);
@@ -588,7 +590,7 @@ function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);if
  else {let n=Math.hypot(sx,sy);if(n>1){sx/=n;sy/=n;n=1;}let speed=fast?8.2:4.7,dx=(Math.sin(yaw)*sy-Math.cos(yaw)*sx)*speed,dz=(Math.cos(yaw)*sy+Math.sin(yaw)*sx)*speed;
  // right is local camera +X: with a camera behind +Z-facing player, +X screen-right is negative world X.
  if(n>.07){move(player.position,dx*dt,dz*dt,.38);player.rotation.y+=angle(player.rotation.y,Math.atan2(dx,dz))*Math.min(1,dt*14);}anim(player,n*speed,gameTime,hit);player.position.y=floorAt(player.position.x,player.position.z);}
- let nsGo=Math.floor(gameTime/12)%2===0;nsLight.color.setHex(nsGo?0x63ef9d:0xff5368);ewLight.color.setHex(nsGo?0xff5368:0x63ef9d);
+ let nsGo=Math.floor(gameTime/12)%2===0;nsGreen.color.setHex(nsGo?0x63ef9d:0x1d4a34);nsRed.color.setHex(nsGo?0x571e28:0xff5368);ewGreen.color.setHex(nsGo?0x1d4a34:0x63ef9d);ewRed.color.setHex(nsGo?0xff5368:0x571e28);
  for(const c of cars){if(!c.ai||c===vehicle)continue;
   let p=c.g.position,along=c.axis==='x'?p.x:p.z,lateral=c.axis==='x'?p.z:p.x,sgn=c.axis==='x'?Math.sign(Math.sin(c.yaw))||1:Math.sign(Math.cos(c.yaw))||1;
   if(c.turnLeft>0){let step=Math.min(dt,c.turnLeft);c.yaw-=Math.PI/1.32*step;let x=Math.sin(c.yaw)*6.4*step,z=Math.cos(c.yaw)*6.4*step;let block=vehicleStep(c,x,z,c.yaw);if(!block){c.turnLeft-=step;}else{c.yaw+=Math.PI/1.32*step;c.speed=0;c.stopReason='traffic';}if(c.turnLeft<=0.0001){c.turnLeft=0;c.yaw=c.turnFinish;c.speed=5.5;let l=c.axis==='x'?-Math.sign(Math.sin(c.yaw))*2.7:Math.sign(Math.cos(c.yaw))*2.7;if(c.axis==='x')p.z=c.lane+l;else p.x=c.lane+l;}c.g.rotation.y=c.yaw;continue;}
@@ -614,10 +616,21 @@ const visibleFrom=(object,point,range)=>dist(object.position,point)<range;
 function visual(dt){
   const tier=graphics.tier;
   const dark=coast.update(gameTime,graphics.time,tier.water);
+  if(!shadowReady){shadowReady=true;scene.traverse(m=>{if(!m.isMesh)return;const mt=m.material;
+    if(!mt||mt.isShaderMaterial||mt.isMeshBasicMaterial||mt.transparent||mt.userData.shadow)return;
+    m.receiveShadow=true;m.castShadow=!mt.userData.ground;});}
+  sunOffset.copy(sun.position).normalize().multiplyScalar(150);
+  const realShadow=tier.shadow>0?1:0;
+  if(tier.shadow!==shadowTier){shadowTier=tier.shadow;sun.castShadow=realShadow>0;
+    if(realShadow){sun.shadow.mapSize.set(tier.shadow,tier.shadow);
+      if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}}
+  {const p=pos(),tx=Math.round(p.x/2)*2,tz=Math.round(p.z/2)*2;
+   sun.target.position.set(tx,0,tz);sun.position.set(tx+sunOffset.x,sunOffset.y,tz+sunOffset.z);
+   sun.target.updateMatrixWorld();}
   fleet.light(dark,hemi.color,scene.fog.color);
   facades.light(dark);
   shops.light(dark);
-  streetLight.light(dark);
+  streetLight.light(dark,realShadow);
   lampMat.emissiveIntensity=.28+dark*2.65;
   const p=pos(),d=vehicle?9.6:6.4,h=vehicle?4.1:3.15,desired=new T.Vector3(p.x-Math.sin(yaw)*d,p.y+h+pitch*4,p.z-Math.cos(yaw)*d);
  // Shorten camera when a building is between the desired point and the avatar.
@@ -668,7 +681,7 @@ function visual(dt){
   renderRadioWorld({p,stop:phase==='story'?stopId():null,ending:story.endings.at(-1),
     time:onAir?performance.now()/1000:gameTime});
 
-  aimShadows(sun,dark);
+  aimShadows({position:sunOffset},dark,realShadow);
   ring.visible=beacon.visible=diamond.visible=started&&!onAir;
   const mark=visualTarget(),y=phase==='story'?.51:floorAt(mark.x,mark.z)+.08;
   const markColor=phase==='story'?0xff725c:exploreMode&&phase==='meet'?0x52dfd6:serviceTarget&&phase==='meet'?0xbe92ef:0xffca65;ring.material.color.setHex(markColor);beacon.material.color.setHex(markColor);diamond.material.color.setHex(markColor);ring.position.set(mark.x,y,mark.z);ring.scale.setScalar(1+.12*Math.sin(gameTime*3));beacon.position.set(mark.x,2+y,mark.z);diamond.position.set(mark.x,4.2+y+.3*Math.sin(gameTime*2),mark.z);diamond.rotation.y+=dt;renderer.render(scene,camera);}
