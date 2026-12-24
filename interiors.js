@@ -282,6 +282,14 @@ export function createInteriors({T, scene, human, animatePerson, mat, matte, pal
       B(g, 2.05, .1, .12, x, 2.95, z, darkWood, ry);
       B(g, 2.05, .1, .12, x, 1.35, z, darkWood, ry);
     }
+    // Ceiling (Harbor Heat): a real lid instead of open sky, with
+    // recessed panels; beams and lamps hang below it. Camera clamps
+    // under it, so it reads as a room from every angle.
+    B(g, ROOM.w + .6, .22, ROOM.d + .6, 0, 4.12, 0,
+      imat(new T.Color(def.wall).multiplyScalar(.72).getHex()));
+    for (const x of [-5.3, 0, 5.3]) for (const z of [-2.8, 2.8])
+      B(g, 4.4, .1, 4.6, x, 3.99, z, cream);
+    B(g, ROOM.w + .6, .3, .3, 0, 3.9, -ROOM.d / 2, accent);
     // Ceiling beams + hanging lamps.
     for (const x of [-5.3, 0, 5.3]) B(g, .28, .3, ROOM.d, x, 3.85, 0, darkWood);
     for (const x of [-4, 0, 4]) {

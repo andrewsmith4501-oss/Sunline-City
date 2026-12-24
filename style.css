@@ -51,3 +51,30 @@ html,body{touch-action:pan-y}.service-sheet button{touch-action:pan-y}#snackQuic
 #horizon i{position:absolute;left:-30%;right:-30%;top:50%;height:2px;background:#fff;box-shadow:0 14px 0 #ffffff55,0 -14px 0 #ffffff55}
 #horizon b{position:absolute;left:50%;top:50%;width:26px;height:3px;margin:-1px 0 0 -13px;background:#ffca65;border-radius:2px}
 @media(max-height:520px){#pitch{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 118px)}#pitch button{min-height:44px}#horizon{bottom:27%;width:76px;height:38px}}
+
+/* Harbor Heat (0.16): JOBS menu, vehicle tools, damage/money feedback. */
+#jobsToggle{position:absolute;top:171px;left:max(14px,env(safe-area-inset-left));z-index:4;background:#172b38e6;border:1px solid #ffca6588;border-radius:9px;color:#ffe1a8;font-size:11px;font-weight:900;letter-spacing:.1em;padding:9px 13px;pointer-events:auto;box-shadow:0 3px 12px #081a2740}
+#jobsToggle[hidden]{display:none}
+#sidejobs{top:211px;display:none;background:#0b2135d9;border:1px solid #ffffff2e;border-radius:12px;padding:7px;z-index:4}
+#sidejobs.open{display:flex}
+#vehicle-tools{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(23px,env(safe-area-inset-bottom)) + 150px);display:grid;gap:8px;z-index:3}
+#vehicle-tools[hidden]{display:none}
+#vehicle-tools button{border:1px solid #ffffff70;border-radius:16px;min-width:74px;min-height:48px;padding:6px;background:linear-gradient(160deg,#273b4dd9,#172732c4);font-size:11px;font-weight:900;letter-spacing:.05em}
+#vehicle-tools button small{display:block;font-size:8px;color:#b6d0d4;margin-top:2px}
+#vehicle-tools button:active{background:#d99744;color:#0e222c}
+#damageFlash{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 52%,rgba(190,30,30,.55) 100%)}
+#damageFlash.low{animation:lowhp 1.15s ease-in-out infinite}
+@keyframes lowhp{0%,100%{opacity:.14}50%{opacity:.4}}
+.stats{position:relative}
+#moneyPop{position:absolute;right:0;top:26px;color:#baffd4;font-weight:900;font-size:16px;text-shadow:0 2px 6px #001521;pointer-events:none;animation:moneypop 1.5s ease-out forwards}
+#moneyPop.neg{color:#ff9a8a}
+@keyframes moneypop{0%{opacity:0;transform:translateY(6px)}18%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+#wanted .on{color:#ffd23f;text-shadow:0 0 9px #ff9f43}
+#wanted .off{color:#ffffff38}
+#wanted.hot{animation:wantedpulse .8s ease-in-out infinite}
+@keyframes wantedpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.health i.low{background:#ff6b57}
+#minimap{top:126px}
+@media(max-height:540px){#jobsToggle{top:148px;padding:7px 11px}#sidejobs{top:184px}#minimap{top:104px}#vehicle-tools{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 118px)}#vehicle-tools button{min-height:42px}}
+@media(max-height:360px){#jobsToggle{top:118px;font-size:9px;padding:6px 9px}#sidejobs{top:148px;left:max(14px,env(safe-area-inset-left));transform:none}#minimap{top:92px}}
+@media(orientation:portrait){#jobsToggle{top:171px}#sidejobs{top:211px}#minimap{top:126px}}

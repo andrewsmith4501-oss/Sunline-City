@@ -1,5 +1,5 @@
-import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.15.1';
-import {CHAPTER4_OBJECTIVES, CHAPTER4_ENDINGS} from './chapter4.js?v=0.15.1';
+import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.16.0';
+import {CHAPTER4_OBJECTIVES, CHAPTER4_ENDINGS} from './chapter4.js?v=0.16.0';
 
 // Original cut-paper portraits and a harbor vignette, drawn in the client.
 function picture(subject) {

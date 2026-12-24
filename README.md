@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.15 · First Flight**
+**Version 0.16 · Harbor Heat**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -102,6 +102,10 @@ The Sunline Field prop plane flies. Walk up on the apron and tap **Fly** (or pre
 - **Sky Tour** (job button, or **K**, in the plane) — six glowing rings over Sunline Field, Bayview Pier, Sunspire Tower, Eastport Marina, Lighthouse Point and Larkspur Farm, against the clock. Pay scales with time to spare and your streak; your best time is saved. Cloud puffs drift at flying height and gulls scatter below — fly straight through both.
 - **Wanted** — there is no air police. The road patrol drives to Sunline Field and waits; land and the chase resumes. The harbor patrol still owns the water.
 
+## Harbor Heat
+
+A GTA-feel polish pass over the whole island. Cars now drive on a velocity-vector model: steering lock eases off with speed, the body rolls into corners, and holding **Space** / the **DRIFT** button breaks the rear loose into a proper handbrake drift with skid marks, tire smoke and skid noise. Hard crashes shake the camera, bend the car (engine smoke until the garage repairs it) and can hurt. **X** / **HORN** scatters pedestrians — they also dive away from fast traffic on their own — and blocked drivers honk back. **Q** / **RADIO** cycles Harbor Light FM, Sunset Drive, Night Shift Radio and off. The minimap rotates heading-up under a fixed arrow, the eight job buttons fold into a **JOBS** menu, wanted stars pulse with a distant siren, money changes pop beside the cash, damage flashes the screen edges, and speed widens the FOV and pulls the chase camera back in every vehicle. Interiors gained ceilings, the barn and hangar gained faces, and the streets carry more parked cars, traffic and pedestrians.
+
 ## Night Shift
 
 The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
@@ -123,7 +127,8 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | Walk, steer or accelerate | Left stick | WASD or arrow keys |
 | Look around | Drag the scene | Drag the scene |
 | Talk, use console, enter doors, buy, exit | Context button | E |
-| Strike or brake | Fight or Brake | F, or Space to brake |
+| Strike, brake or handbrake drift | Fight, Brake or Drift | F brake · Space handbrake drift |
+| Horn / radio (in a vehicle) | Horn / Radio | X / Q |
 | Sprint or boost | Hold Run or Boost | Hold Shift |
 | Story and journal | Story or Journal | J |
 | Play a tower note | Tap a labeled pad | 1, 2 or 3 |
@@ -150,6 +155,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `motorcycles.js` holds the Two Wheels handling/jump math, bike and ramp placement, and the primitive bike art.
 - `watercraft.js` holds the High Water water/physics math, craft and buoy placement, Harbor Run courses and the primitive boat/jet-ski art.
 - `airplane.js` holds the First Flight flight model, landing grades, Sky Tour rings and the primitive plane/ring/cloud art.
+- `polish.js` holds the Harbor Heat car drift physics, pedestrian flee, camera/FOV response and radio stations.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.

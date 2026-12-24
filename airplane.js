@@ -5,7 +5,7 @@
 // motorcycles.js / watercraft.js). The plane is free to fly — Kit's
 // $150 lesson voucher only buys the tutorial, never the keys.
 
-import {paintKit, pigment} from './paint-kit.js?v=0.15.1';
+import {paintKit, pigment} from './paint-kit.js?v=0.16.0';
 
 export const PLANE = {
   label: 'Sunline Field plane',
