@@ -1,6 +1,6 @@
 {
   "name": "sunline-city",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Original mobile coastal open-world game",
   "scripts": {
     "start": "python -m http.server 8080",

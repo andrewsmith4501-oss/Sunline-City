@@ -1,28 +1,28 @@
-import * as T from './vendor/three.module.min.js?v=0.15.0';
-import {vehicleArt} from './vehicles.js?v=0.15.0';
-import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.15.0';
-import {makeFrontages} from './frontages.js?v=0.15.0';
-import {createPlants} from './plants.js?v=0.15.0';
-import {createBayfront} from './bayfront.js?v=0.15.0';
-import {createGraphics} from './graphics.js?v=0.15.0';
-import {createCoast,worldHour,clockText} from './coast.js?v=0.15.0';
-import {makeFacades,groundSurfaces} from './city-materials.js?v=0.15.0';
-import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.15.0';
-import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.15.0';
-import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.15.0';
-import {renderJournal} from './story-ui.js?v=0.15.0';
-import {planStreets, makeChevrons} from './story-guide.js?v=0.15.0';
-import {makeStoryWorld} from './story-world.js?v=0.15.0';
-import {createAmbience} from './ambience.js?v=0.15.0';
-import {createAtmosphere} from './atmosphere.js?v=0.15.0';
-import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.15.0';
-import {CUTSCENES,RALLY_SPOTS,CHAPTER4_OBJECTIVES,chapterUnlocked,readChapter4,advanceChapter} from './chapter4.js?v=0.15.0';
-import {createCutscenePlayer} from './cutscenes.js?v=0.15.0';
-import {LAND,BRIDGES,ROADS,RUNWAY,landAt,districtAt,mapProject,roadNodes,ISLAND_LANDMARKS} from './island.js?v=0.15.0';
-import {INTERIORS,interiorById,standPoint,spawnPoint,exitPoint,npcPoint,localToWorld,roomOrigin,interiorCanMove,applyPurchase,readInteriorSave,createInteriors} from './interiors.js?v=0.15.0';
-import {BIKE,BIKE_SPOTS,RAMPS,bikeTurnRate,bikeLean,bikeWheelie,launchVy,jumpScore,landingQuality,crashDamage,readBikeSave,rampHit,createMotorcycles} from './motorcycles.js?v=0.15.0';
-import {PLANE,PLANE_HOME,SKY_RINGS,stepPlane,landingGrade,crashDamage as planeCrashDamage,outOfAirspace,onGrassStrip,ringDistance,skySeconds,skyPay,readPlaneSave,createAirplane} from './airplane.js?v=0.15.0';
-import {CRAFT,CRAFT_SPOTS,HARBOR_COURSES,waveHeight,waterAt,rawSolidAt,swimStepOk,boatCanFloat,shallowFactor,inCanalBridge,outOfBounds,stepCraft,knots,hullDamage,courseBuoys,courseDistance,harborSeconds,harborPay,readBoatSave,createWatercraft,WATER_LEVEL} from './watercraft.js?v=0.15.0';
+import * as T from './vendor/three.module.min.js?v=0.15.1';
+import {vehicleArt} from './vehicles.js?v=0.15.1';
+import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.15.1';
+import {makeFrontages} from './frontages.js?v=0.15.1';
+import {createPlants} from './plants.js?v=0.15.1';
+import {createBayfront} from './bayfront.js?v=0.15.1';
+import {createGraphics} from './graphics.js?v=0.15.1';
+import {createCoast,worldHour,clockText} from './coast.js?v=0.15.1';
+import {makeFacades,groundSurfaces} from './city-materials.js?v=0.15.1';
+import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.15.1';
+import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.15.1';
+import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.15.1';
+import {renderJournal} from './story-ui.js?v=0.15.1';
+import {planStreets, makeChevrons} from './story-guide.js?v=0.15.1';
+import {makeStoryWorld} from './story-world.js?v=0.15.1';
+import {createAmbience} from './ambience.js?v=0.15.1';
+import {createAtmosphere} from './atmosphere.js?v=0.15.1';
+import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.15.1';
+import {CUTSCENES,RALLY_SPOTS,CHAPTER4_OBJECTIVES,chapterUnlocked,readChapter4,advanceChapter} from './chapter4.js?v=0.15.1';
+import {createCutscenePlayer} from './cutscenes.js?v=0.15.1';
+import {LAND,BRIDGES,ROADS,RUNWAY,landAt,districtAt,mapProject,roadNodes,ISLAND_LANDMARKS} from './island.js?v=0.15.1';
+import {INTERIORS,interiorById,standPoint,spawnPoint,exitPoint,npcPoint,localToWorld,roomOrigin,interiorCanMove,applyPurchase,readInteriorSave,createInteriors} from './interiors.js?v=0.15.1';
+import {BIKE,BIKE_SPOTS,RAMPS,bikeTurnRate,bikeLean,bikeWheelie,launchVy,jumpScore,landingQuality,crashDamage,readBikeSave,rampHit,createMotorcycles} from './motorcycles.js?v=0.15.1';
+import {PLANE,PLANE_HOME,SKY_RINGS,stepPlane,pitchInputFromControls,landingGrade,crashDamage as planeCrashDamage,outOfAirspace,onGrassStrip,ringDistance,skySeconds,skyPay,readPlaneSave,createAirplane} from './airplane.js?v=0.15.1';
+import {CRAFT,CRAFT_SPOTS,HARBOR_COURSES,waveHeight,waterAt,rawSolidAt,swimStepOk,boatCanFloat,shallowFactor,inCanalBridge,outOfBounds,stepCraft,knots,hullDamage,courseBuoys,courseDistance,harborSeconds,harborPay,readBoatSave,createWatercraft,WATER_LEVEL} from './watercraft.js?v=0.15.1';
 
 const $=id=>document.getElementById(id);
 let renderer;
@@ -548,7 +548,7 @@ let planeSave = readPlaneSave(null);
 let currentInterior=null, interiorFade=false;
 let swimming=false, seaWarn=0, hullWarn=0;
 let skyWarn=0, ceilWarn=0, stallWarn=0, lessonQueue=[], lessonTimer=0;
-const pitchTouch={up:false,down:false};
+const pitchTouch={noseUp:false,noseDown:false};
 const interiorChat={};
 try{let s=JSON.parse(localStorage.getItem('sunline-v1')||'{}') || {};
 story = readStory(s.story);cash=Math.max(0,Number(s.cash)||0);completed=Math.max(0,Number(s.completed)||0);if(Array.isArray(s.discovered))for(const id of s.discovered){if(landmarks.some(l=>l.id===id))discovered.add(id);}snacks=Math.max(0,Math.min(5,Math.floor(Number(s.snacks)||0)));homeOwned=s.homeOwned===true;homeActive=homeOwned&&s.homeActive===true;paintUnlocked=s.paintUnlocked===true;paintIndex=paintUnlocked&&Number.isInteger(s.paintIndex)?Math.max(-1,Math.min(paints.length-1,s.paintIndex)):-1;night=readNightShift(s.night,deriveStanding({endings:story.endings.length,discovered:discovered.size,completed}));chapter=readChapter4(s.chapter4,chapterUnlocked(story));interiorSave=readInteriorSave(s.interior);bikeSave=readBikeSave(s.bike);boatSave=readBoatSave(s.boat);planeSave=readPlaneSave(s.plane);}catch{memoryOnly=true;}
@@ -600,7 +600,7 @@ function clearControls() {
   look.id = null;
   boost = false;
   brake = false;
-  pitchTouch.up=pitchTouch.down=false;
+  pitchTouch.noseUp=pitchTouch.noseDown=false;
   $('knob').style.transform = '';
   $('attack').classList.remove('held');
   $('sprint').classList.remove('held');
@@ -1309,21 +1309,21 @@ function enterPlane(){
   planeSave.lessonDone=true;save();
   notify('Kit: “Voucher redeemed. Throttle up with R or hold THROTTLE+, steer with the stick.”');
   queueLesson([
-   'Kit: “Roll down the runway, then pull up — W, stick up, or the PITCH+ button.”',
+   'Kit: “Roll down the runway, then pull back — S, stick down, or the NOSE ▲ button. Like a real stick.”',
    'Kit: “Bank left and right to turn. Slow means stall — nose drops, add throttle.”',
-   'Kit: “Land gentle: throttle back with F, flare with PITCH+, kiss the runway.”',
+   'Kit: “Land gentle: throttle back with F, flare by pulling back (NOSE ▲), kiss the runway.”',
    'Kit: “Sky Tour rings are on the job buttons when you want paying work.”']);
  }else if(!interiorSave.voucher)
-  notify('No lesson voucher — Kit shrugs: “She flies anyway. R/F throttle, W/S pitch, bank to turn.”');
+  notify('No lesson voucher — Kit shrugs: “She flies anyway. R/F throttle, pull back to climb, bank to turn.”');
  else
-  notify('Sunline Field plane — R/F throttle, W/S pitch, bank with A/D or the stick.');
+  notify('Sunline Field plane — R/F throttle, pull back (S / stick down) to climb, bank with A/D.');
  hud(1);
 }
 function updatePlane(c,dt,sx,sy,fast){
  const p=c.g.position;
  const braking=brake||keys.has(' ');
  const throttleDelta=(keys.has('r')||fast?1:0)-(keys.has('f')?1:0);
- const pitchInput=clamp(sy+(pitchTouch.up?1:0)-(pitchTouch.down?1:0),-1,1);
+ const pitchInput=pitchInputFromControls(sy,pitchTouch.noseUp,pitchTouch.noseDown);
  c.steer=sx;
  const wasAirborne=c.airborne;
  const next=stepPlane(
@@ -1339,7 +1339,7 @@ function updatePlane(c,dt,sx,sy,fast){
   notify('Airborne — bank to turn, Sky Tour rings glow gold.');
  }
  if(c.stalling&&stallWarn<=0){stallWarn=4;
-  notify('STALL — nose down, throttle up (R) to get speed back.');}
+  notify('STALL — push forward (W), throttle up (R) to get speed back.');}
  const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
  if(c.airborne){
   const horiz=Math.cos(c.pitch)*c.speed;
@@ -1887,7 +1887,7 @@ $('interact').addEventListener('pointerdown',interact);$('attack').addEventListe
 for(const evt of ['pointerup','pointercancel','lostpointercapture'])$('attack').addEventListener(evt,()=>{brake=false;$('attack').classList.remove('held');});
 $('sprint').addEventListener('pointerdown',e=>{boost=true;$('sprint').setPointerCapture(e.pointerId);$('sprint').classList.add('held');});for(const evt of ['pointerup','pointercancel','lostpointercapture'])$('sprint').addEventListener(evt,()=>{boost=false;$('sprint').classList.remove('held');});
 $('attack').addEventListener('dblclick',()=>{if(phase==='meet')startBrawl();});$('pause').addEventListener('click',toggle);$('services').addEventListener('click',openServices);$('service-close').addEventListener('click',closeServices);$('service-use').addEventListener('click',useSnack);$('snackQuick').addEventListener('click',useSnack);$('service-list').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.track)trackService(b.dataset.track);else if(b.dataset.buy)buyService(b.dataset.buy);else if(b.dataset.home)toggleHomeSpawn();});$('challenge').addEventListener('click',()=>{if(playing)startBrawl();});$('circuit').addEventListener('click',()=>{if(playing)startCircuit();});$('explore').addEventListener('click',toggleExplore);$('taxi').addEventListener('click',startTaxi);$('rush').addEventListener('click',startRush);$('harbor').addEventListener('click',startHarbor);$('sky').addEventListener('click',startSky);
-for(const [id,key] of [['pitchUp','up'],['pitchDown','down']]){
+for(const [id,key] of [['pitchNoseDown','noseDown'],['pitchNoseUp','noseUp']]){
  const el=$(id);
  el.addEventListener('pointerdown',e=>{pitchTouch[key]=true;el.setPointerCapture(e.pointerId);el.classList.add('held');});
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])

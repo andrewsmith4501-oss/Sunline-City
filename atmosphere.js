@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.15.0';
+import * as T from './vendor/three.module.min.js?v=0.15.1';
 
 // Living air over the city: warm lamp halos that bloom at dusk and gulls
 // working the beachfront. Both are single cheap draws, tier-independent.

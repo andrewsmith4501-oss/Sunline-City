@@ -5,7 +5,7 @@
 // motorcycles.js / watercraft.js). The plane is free to fly — Kit's
 // $150 lesson voucher only buys the tutorial, never the keys.
 
-import {paintKit, pigment} from './paint-kit.js?v=0.15.0';
+import {paintKit, pigment} from './paint-kit.js?v=0.15.1';
 
 export const PLANE = {
   label: 'Sunline Field plane',
@@ -36,10 +36,22 @@ export function isStalling(speed, airborne) {
   return airborne && speed < PLANE.stallSpeed;
 }
 
+// Flight-stick pitch convention (inverted in 0.15.1 at Andie's
+// request): pushing forward drops the nose, pulling back raises it.
+// `forward` is the combined stick+keys axis, up positive (W, ArrowUp
+// or stick up = +1; S, ArrowDown or stick down = -1). The touch
+// buttons name the nose movement directly. Returns the pitchInput
+// stepPlane expects, where positive = nose up.
+export function pitchInputFromControls(forward, noseUp = false,
+    noseDown = false) {
+  return clamp(-forward + (noseUp ? 1 : 0) - (noseDown ? 1 : 0), -1, 1);
+}
+
 // Pure arcade flight step. state {yaw, pitch, roll, speed, vy,
 // throttle, airborne}; pitch positive = nose up, roll positive =
 // banked right (yaw decreases, matching cars/bikes turning right).
-// input {throttleDelta -1..1, pitchInput -1..1 (up positive),
+// input {throttleDelta -1..1, pitchInput -1..1 (nose-up positive;
+// see pitchInputFromControls for the control mapping),
 // rollInput -1..1 (right positive), brake}.
 export function stepPlane(state, input, dt) {
   let throttle = clamp(state.throttle +

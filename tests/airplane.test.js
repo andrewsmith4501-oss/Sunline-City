@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   PLANE, PLANE_HOME, GRASS_STRIP, SKY_RINGS, liftFactor, isStalling,
-  stepPlane, landingGrade, crashDamage, outOfAirspace, onGrassStrip,
+  stepPlane, pitchInputFromControls, landingGrade, crashDamage,
+  outOfAirspace, onGrassStrip,
   ringDistance, skySeconds, skyPay, readPlaneSave,
 } from '../airplane.js';
 import {landAt, RUNWAY} from '../island.js';
@@ -38,6 +39,26 @@ test('nose stays planted at taxi speed', () => {
     s = stepPlane(s, {...idle, pitchInput: 1}, 1 / 60);
   assert.equal(s.airborne, false);
   assert.ok(s.pitch <= .12);
+});
+
+test('pitch controls are flight-stick inverted (0.15.1)', () => {
+  // forward axis is up-positive: W / ArrowUp / stick up = +1.
+  assert.equal(pitchInputFromControls(1), -1);  // push forward: nose down
+  assert.equal(pitchInputFromControls(-1), 1);  // pull back: nose up
+  assert.equal(pitchInputFromControls(0), 0);
+  assert.equal(pitchInputFromControls(.5), -.5); // partial stick scales
+  // Touch buttons name the nose movement directly.
+  assert.equal(pitchInputFromControls(0, true, false), 1);   // NOSE ▲
+  assert.equal(pitchInputFromControls(0, false, true), -1);  // NOSE ▼
+  assert.equal(pitchInputFromControls(-1, true, false), 1);  // clamped
+  // End to end through the physics: pushing forward drops the nose,
+  // pulling back raises it.
+  const pushed = stepPlane({...cruise},
+    {...idle, pitchInput: pitchInputFromControls(1)}, .5);
+  const pulled = stepPlane({...cruise},
+    {...idle, pitchInput: pitchInputFromControls(-1)}, .5);
+  assert.ok(pushed.pitch < 0 && pushed.vy < 0);
+  assert.ok(pulled.pitch > 0 && pulled.vy > 0);
 });
 
 test('bank turns the plane, wider at speed, right bank turns right', () => {
