@@ -161,3 +161,10 @@
   #sidejobs button { min-height:32px; }
   #toast { top:277px; font-size:11px; padding:6px 10px; }
 }
+
+/* Cinematic grade: soft vignette plus a warm floor glow, above the canvas
+   and below every HUD layer. */
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(ellipse 118% 92% at 50% 42%,transparent 58%,rgba(24,10,18,.34) 100%),
+    linear-gradient(to top,rgba(255,150,80,.07),transparent 34%);}

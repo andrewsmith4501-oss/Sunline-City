@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.7.1';
+import * as T from './vendor/three.module.min.js?v=0.8.0';
 
 // A deterministic 64 KiB tile feeds the cloud, ripple and star shaders.
 function noiseTile() {
@@ -42,9 +42,9 @@ void main(){
     vec2 p=dir.xz/(dir.y+.12)*vec2(2.8,4.1);
     p.x+=seconds*.022;
     float density=sampleTile(p)*.56+sampleTile(p*2.8)*.31+sampleTile(p*6.7)*.13;
-    float cover=smoothstep(.56,.72,density)*smoothstep(.01,.16,dir.y);
-    vec3 underside=mix(cloud,cloud*.62,smoothstep(.56,.8,density));
-    col=mix(col,underside,cover*.62);
+    float cover=smoothstep(.52,.68,density)*smoothstep(.01,.16,dir.y);
+    vec3 underside=mix(cloud,cloud*.6,smoothstep(.52,.8,density))+diskColor*pow(proximity,3.)*.34*(1.-dark);
+    col=mix(col,underside,cover*.7);
   }
   if(dark>.1 && dir.y>.04){
     vec2 stars=dir.xz/(dir.y+.5)*235.;
@@ -90,10 +90,10 @@ void main(){
   float glitter=max(dot(reflected,diskDir),0.);
   float shine=pow(glitter,290.)+pow(glitter,54.)*.18;
   vec3 base=mix(shallows,deep,smoothstep(.4,33.,shore+ripple*3.))*max(.5,.96+.27*ripple);
-  vec3 color=mix(base,skyGradient(reflected),fresnel*.82)+diskColor*shine*mix(1.35,.48,dark)*mix(1.,.3,smoothstep(40.,180.,distanceToEye));
+  vec3 color=mix(base,skyGradient(reflected),fresnel*.82)+diskColor*shine*mix(1.75,.55,dark)*mix(1.,.3,smoothstep(40.,180.,distanceToEye));
   float line=shore+.53*sin(point.x*.29+t)+.5*ripple+.36*sin(2.*t);
   float foam=(1.-smoothstep(.08,.62,abs(line-1.)))+(1.-smoothstep(.03,.19,abs(line-3.4)))*.3;
-  color=mix(color,mix(vec3(.79,.96,.93),vec3(.06,.16,.22),dark),foam*.62*(1.-smoothstep(55.,165.,distanceToEye)));
+  color=mix(color,mix(vec3(.79,.96,.93),vec3(.06,.16,.22),dark),foam*.78*(1.-smoothstep(55.,165.,distanceToEye)));
   color=mix(color,haze,smoothstep(40.,270.,distanceToEye)*.94);
   gl_FragColor=vec4(color,1.);
   #include <colorspace_fragment>
