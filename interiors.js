@@ -63,8 +63,8 @@ export const INTERIORS = [
    door:[-162, 191.4], out:[0, 1], wall:0xb8c8ce, accent:0xc45a3c,
    npc:{name:'Kit', color:0xc45a3c, lines:[
      '“One runway, one plane, one mechanic. That’s the whole airline.”',
-     '“She’s airworthy, mostly. The windsock has opinions about the rest.”',
-     '“Lesson voucher’s a hundred fifty. When she’s ready, you’ll be first up.”',
+     '“She’s airworthy, mostly. The windsock has opinions about the rest. She’s on the apron, keys in.”',
+     '“Lesson voucher’s a hundred fifty — buys you my voice in your ear, not the plane. She flies either way.”',
      '“We wave planes in like ferries here. Old habits, good habits.”']},
    actions:[{id:'voucher', at:[-1, -1.9], label:'LESSON VOUCHER<small>$150</small>'}]},
 ];

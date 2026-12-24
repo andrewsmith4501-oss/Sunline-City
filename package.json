@@ -1,10 +1,10 @@
 {
   "name": "sunline-city",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Original mobile coastal open-world game",
   "scripts": {
     "start": "python -m http.server 8080",
-    "check": "node --check actors.js && node --check ambience.js && node --check atmosphere.js && node --check night-shift.js && node --check chapter4.js && node --check cutscenes.js && node --check bayfront.js && node --check city-materials.js && node --check coast.js && node --check frontages.js && node --check game.js && node --check interiors.js && node --check motorcycles.js && node --check island.js && node --check graphics.js && node --check paint-kit.js && node --check plants.js && node --check render-batches.js && node --check story-guide.js && node --check story-ui.js && node --check story-world.js && node --check story.js && node --check street-light.js && node --check sw.js && node --check vehicles.js && node --check watercraft.js && node --check tests/background.js",
+    "check": "node --check actors.js && node --check airplane.js && node --check ambience.js && node --check atmosphere.js && node --check night-shift.js && node --check chapter4.js && node --check cutscenes.js && node --check bayfront.js && node --check city-materials.js && node --check coast.js && node --check frontages.js && node --check game.js && node --check interiors.js && node --check motorcycles.js && node --check island.js && node --check graphics.js && node --check paint-kit.js && node --check plants.js && node --check render-batches.js && node --check story-guide.js && node --check story-ui.js && node --check story-world.js && node --check story.js && node --check street-light.js && node --check sw.js && node --check vehicles.js && node --check watercraft.js && node --check tests/background.js",
     "test": "node --test tests/*.test.js"
   },
   "keywords": [],

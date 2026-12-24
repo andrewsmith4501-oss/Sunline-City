@@ -128,7 +128,7 @@ export function createAmbience() {
     const set = (param, value) => { param.value += (value - param.value) * smooth; };
     const wave = 0.62 + 0.38 * Math.sin(t * 0.45) * Math.sin(t * 0.13 + 1.7);
     set(oceanGain.gain, on * (0.028 + 0.16 * s.beach) * wave);
-    set(windGain.gain, on * (0.012 + 0.02 * s.beach + (s.speed ? Math.min(0.05, Math.abs(s.speed) * 0.0022) : 0)));
+    set(windGain.gain, on * (0.012 + 0.02 * s.beach + (s.speed ? Math.min(0.05, Math.abs(s.speed) * 0.0022) : 0) + (s.plane ? Math.min(0.06, Math.abs(s.speed || 0) * 0.0016) : 0)));
     set(cityGain.gain, on * (0.02 + 0.028 * (1 - s.beach)) * (0.75 + 0.25 * Math.sin(t * 0.21)));
     set(musicGain.gain, on * (s.speed !== null ? 0.34 : 0.5));
     if (s.playing) {
@@ -140,18 +140,19 @@ export function createAmbience() {
     if (driving) {
       // Each vehicle family has its own voice: boat low and throaty,
       // jet ski a high whine, bike buzzy, car in between.
-      const kind = s.craft || (s.bike ? 'bike' : 'car');
+      const kind = s.plane ? 'plane' : s.craft || (s.bike ? 'bike' : 'car');
       const type = kind === 'bike' || kind === 'jetski' ? 'square' : 'sawtooth';
       if (engineOsc.type !== type) engineOsc.type = type;
-      const rpm = kind === 'jetski' ? 118 + Math.abs(s.speed) * 11
+      const rpm = kind === 'plane' ? 52 + (s.throttle || 0) * 88 + Math.abs(s.speed) * 0.7
+        : kind === 'jetski' ? 118 + Math.abs(s.speed) * 11
         : kind === 'bike' ? 92 + Math.abs(s.speed) * 13
         : kind === 'boat' ? 46 + Math.abs(s.speed) * 5.2
         : 56 + Math.abs(s.speed) * 8.5;
       engineOsc.frequency.setTargetAtTime(rpm, ctx.currentTime, 0.08);
       engineSub.frequency.setTargetAtTime(rpm / 2, ctx.currentTime, 0.08);
       engineFilter.frequency.setTargetAtTime(
-        (kind === 'jetski' ? 640 : kind === 'bike' ? 520 : kind === 'boat' ? 300 : 360) +
-        Math.abs(s.speed) * (kind === 'jetski' ? 66 : kind === 'bike' ? 72 : kind === 'boat' ? 34 : 46),
+        (kind === 'plane' ? 300 : kind === 'jetski' ? 640 : kind === 'bike' ? 520 : kind === 'boat' ? 300 : 360) +
+        Math.abs(s.speed) * (kind === 'plane' ? 16 : kind === 'jetski' ? 66 : kind === 'bike' ? 72 : kind === 'boat' ? 34 : 46),
         ctx.currentTime, 0.1);
     }
     if (s.playing && !driving && s.moving) {

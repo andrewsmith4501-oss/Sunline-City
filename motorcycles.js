@@ -5,7 +5,7 @@
 // there is no traffic-bike theft; taking one is always free, like a
 // parked car. Crashing one hard throws the rider (see game.js).
 
-import {paintKit, pigment} from './paint-kit.js?v=0.14.0';
+import {paintKit, pigment} from './paint-kit.js?v=0.15.0';
 
 // Handling vs cars (game.js): car accel 15, top 17/24 boost, reverse -7,
 // turn 1.65 rad/s flat, brake exp(-8dt), collision radius .8.
@@ -90,7 +90,7 @@ export const BIKE_SPOTS = [
   [170, 147.5, Math.PI / 2, 'Larkspur Farm'],
   [340, 184, Math.PI / 2, 'Harborview Overlook'],
   [-174, 48, 0, 'West Shore Depot'],
-  [-166, 198, -Math.PI / 2, 'Sunline Field'],
+  [-174, 207, -Math.PI / 2, 'Sunline Field'],
 ];
 
 // Stunt ramps: ride up the wedge in the facing direction and launch off
