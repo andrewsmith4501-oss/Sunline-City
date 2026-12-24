@@ -223,7 +223,7 @@ export function vehicleArt({movingShadow}) {
     const shell=new T.Mesh(shape.detailed,paint);
     const under=movingShadow(g,3.5,5.7);
     const beam=new T.Mesh(lamps.geo,lamps.material);
-    beam.position.set(0,.057,5.93);
+    beam.position.set(0,.1,5.93);
     g.add(shell,beam);
     return {paint,beam,shell,under,uniforms,shape};
   }

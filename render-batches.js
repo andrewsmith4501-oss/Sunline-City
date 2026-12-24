@@ -89,7 +89,7 @@ export function buildDistrict(scene,instances){
     camera.getWorldDirection(direction);
     const angle=Math.atan2(direction.x,direction.z);
     if(lastTier===tier && camera.aspect===lastAspect &&
-        Math.abs(x-lastX)+Math.abs(z-lastZ)<2.4 && Math.abs(lastAngle-angle)<.115)return;
+        Math.abs(x-lastX)+Math.abs(z-lastZ)<1.2 && Math.abs(lastAngle-angle)<.04)return;
     lastX=x;lastZ=z;lastAngle=angle;lastAspect=camera.aspect;lastTier=tier;
     const fov=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect);
     const limit=Math.cos(fov+.47),dx=Math.sin(angle),dz=Math.cos(angle);
@@ -99,8 +99,8 @@ export function buildDistrict(scene,instances){
       for(const row of rows) {
         const vx=row.x-x,vz=row.z-z;
         const d2=vx*vx+vz*vz;
-        const close=d2<tier.detail*tier.detail;
-        if ((row.lod===1&&!close)||(row.lod===-1&&close))continue;
+        const lodLimit=tier.detail*(row.near?1.12:1);row.near=d2<lodLimit*lodLimit;
+        if ((row.lod===1&&!row.near)||(row.lod===-1&&row.near))continue;
         const reach=range[row.band]+row.radius;
         if(d2>reach*reach)continue;
         if(d2>196 && vx*dx+vz*dz+row.radius+5 < Math.sqrt(d2)*limit)continue;
