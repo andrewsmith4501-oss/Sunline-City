@@ -35,3 +35,19 @@ html,body{touch-action:pan-y}.service-sheet button{touch-action:pan-y}#snackQuic
 /* Door transition fade (Open Doors interiors). */
 #fade{position:absolute;inset:0;background:#060d12;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:8}
 #fade.on{opacity:1}
+
+/* First Flight (0.15): pitch buttons + artificial horizon, plane only. */
+#sky{pointer-events:auto;background:#3a2c14e6;border:1px solid #ffca6588;border-radius:8px;color:#ffe1a8;font-size:10px;font-weight:800;letter-spacing:.07em;padding:8px 10px}
+#sky[hidden]{display:none}
+@media(max-height:520px){#sky{padding:6px 9px}}
+@media(max-height:360px){#sky{font-size:8px;padding:4px 6px;white-space:nowrap}}
+#pitch{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(23px,env(safe-area-inset-bottom)) + 150px);display:grid;gap:8px;pointer-events:auto;z-index:3}
+#pitch[hidden]{display:none}
+#pitch button{border:1px solid #ffffff87;border-radius:16px;min-width:74px;min-height:52px;padding:6px;background:linear-gradient(160deg,#274b5de6,#17303dc4);color:#eaf6f8;font-size:12px;font-weight:900;letter-spacing:.05em;box-shadow:0 5px 16px #10213070}
+#pitch button small{display:block;font-size:8px;color:#b6d0d4;font-weight:700;margin-top:2px}
+#pitch button.held{background:#d99744;color:#0e222c}
+#horizon{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);width:92px;height:46px;border:2px solid #ffffff70;border-radius:50%;overflow:hidden;pointer-events:none;background:linear-gradient(#7db8d955 50%,#8a6a4a55 50%);z-index:2}
+#horizon[hidden]{display:none}
+#horizon i{position:absolute;left:-30%;right:-30%;top:50%;height:2px;background:#fff;box-shadow:0 14px 0 #ffffff55,0 -14px 0 #ffffff55}
+#horizon b{position:absolute;left:50%;top:50%;width:26px;height:3px;margin:-1px 0 0 -13px;background:#ffca65;border-radius:2px}
+@media(max-height:520px){#pitch{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 118px)}#pitch button{min-height:44px}#horizon{bottom:27%;width:76px;height:38px}}

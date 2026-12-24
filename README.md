@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.14 · High Water**
+**Version 0.15 · First Flight**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -42,7 +42,7 @@ The first complete run pays **$400** in all and counts as one completed job. You
 
 ## Big Island
 
-The map is now a full island, roughly four times the original district. The coast highway runs east over the canal bridges to **Eastport** — a smaller grid town with Main Street shops, a marina dock, harbor fuel and Lighthouse Point. South is the **farm belt**: Larkspur Farm, crop fields, orchard rows and suburb houses along the farm road and south highway. West is the industrial shore and **Sunline Field**, a 180 m airstrip with hangar, tower and a parked plane (flight arrives in a later slice). A ring of highways connects everything; traffic drives the loop, pedestrians walk Eastport and the farm road, and taxi/delivery jobs can send you anywhere on the island.
+The map is now a full island, roughly four times the original district. The coast highway runs east over the canal bridges to **Eastport** — a smaller grid town with Main Street shops, a marina dock, harbor fuel and Lighthouse Point. South is the **farm belt**: Larkspur Farm, crop fields, orchard rows and suburb houses along the farm road and south highway. West is the industrial shore and **Sunline Field**, a 180 m airstrip with hangar, tower and a flyable prop plane (see First Flight). A ring of highways connects everything; traffic drives the loop, pedestrians walk Eastport and the farm road, and taxi/delivery jobs can send you anywhere on the island.
 
 The minimap now follows you (about 340 m across) and pins far objectives to its edge. Six new Explore landmarks and four new postcards wait outside the old district. Your existing save, story progress and discoveries carry over unchanged.
 
@@ -66,7 +66,7 @@ Glowing doorways around the island now open. Walk up and tap the context button 
 - **Harborlight Diner** (downtown) — Juno's $35 plate restores full health.
 - **Northline Safehouse** — once you own it, rest inside to heal and skip four hours of island time. Tomas keeps the kettle warm.
 - **Eastport General Store** — Wren sells snacks, and the postcard board tracks how many you've found and where the nearest unfound one waits.
-- **Sunline Field Office** — Kit the mechanic, a $150 flight-lesson voucher, and strong opinions about the windsock.
+- **Sunline Field Office** — Kit the mechanic, a $150 flight-lesson voucher (buys her tutorial, not the plane), and strong opinions about the windsock.
 
 First visits earn City Standing. The minimap switches to a room plan indoors, and your save never strands you inside — reloading always starts you back on the street.
 
@@ -90,6 +90,18 @@ A motorboat is steady and roomy (about 26 knots, 32 on boost); a jet ski is quic
 
 **Harbor Run** (job button, or **Y**) is the water job: round a course of glowing buoys against the clock — the Bayview Run (finishing up the canal on a jet ski), the Eastport Run, or the long Round the Island. Pay scales with distance, time to spare and your Harbor Run streak. Taxi passengers and parcels still travel by road.
 
+## First Flight
+
+The Sunline Field prop plane flies. Walk up on the apron and tap **Fly** (or press **E**) — no purchase required. Kit's $150 lesson voucher from the Field Office buys her voice in your ear for your first flight: a short sequence of tutorial toasts covering throttle, rotation, banking, stalls and landing. Without it she still lets you take the plane up, with a shrug and the same controls.
+
+- **Throttle** — hold **R** / **THROTTLE+** to spool up, **F** / **THROTTLE−** to cut it. Holding **Boost** also pushes the throttle up. **Space** / the brake button cuts throttle and brakes.
+- **Pitch** — **W/S**, the left stick up/down, or the **PITCH+ / PITCH−** buttons that appear only in the plane. Up climbs, down descends (arcade, not inverted).
+- **Bank to turn** — **A/D** or stick left/right rolls the wings and the plane turns into the bank, wider the faster you fly.
+- **Takeoff** — throttle up, roll down the 180 m runway, pull up past about 70 km/h. **Stall** — too slow and the nose drops on its own; throttle up and let speed build. The HUD shows airspeed, altitude, a stall warning and a little artificial horizon.
+- **Landing** — throttle back, flare, and touch down gentle. Smooth, hard and crash are graded by sink rate, speed and bank. Land on the runway or the new **Larkspur Strip** grass field south of the farm for the kindest grade; fields and beaches work in a pinch. Ditch in the bay and you swim ashore while Kit fishes the plane out; crash and she tows it back to the apron. The ceiling is about 220 m and the edge of Sunline airspace banks you back toward the island with a warning — no silent walls, same as the open sea.
+- **Sky Tour** (job button, or **K**, in the plane) — six glowing rings over Sunline Field, Bayview Pier, Sunspire Tower, Eastport Marina, Lighthouse Point and Larkspur Farm, against the clock. Pay scales with time to spare and your streak; your best time is saved. Cloud puffs drift at flying height and gulls scatter below — fly straight through both.
+- **Wanted** — there is no air police. The road patrol drives to Sunline Field and waits; land and the chase resumes. The harbor patrol still owns the water.
+
 ## Night Shift
 
 The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
@@ -102,7 +114,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors, best bike jump and Harbor Run streak/best. Existing 0.5–0.13 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors, best bike jump, Harbor Run streak/best and Sky Tour streak/best time. Existing 0.5–0.14 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -121,6 +133,8 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | City services | City Services | M |
 | Taxi fare (in a car, not on a bike or boat) | Taxi Fare | T |
 | Harbor Run (in a boat or jet ski) | Harbor Run | Y |
+| Sky Tour (in the plane) | Sky Tour | K |
+| Plane throttle / pitch | THROTTLE+ / THROTTLE−, PITCH+ / PITCH− | R / F, W / S (bank A / D) |
 | Delivery Rush | Delivery Rush | P |
 | Eat a snack when hurt | Snack | H |
 | Pause or close menu | Pause or × | Escape |
@@ -135,6 +149,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `interiors.js` holds the Open Doors registry, room building, purchase logic and save parsing.
 - `motorcycles.js` holds the Two Wheels handling/jump math, bike and ramp placement, and the primitive bike art.
 - `watercraft.js` holds the High Water water/physics math, craft and buoy placement, Harbor Run courses and the primitive boat/jet-ski art.
+- `airplane.js` holds the First Flight flight model, landing grades, Sky Tour rings and the primitive plane/ring/cloud art.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
@@ -213,4 +228,4 @@ The [three-chapter campaign](#third-bell) introduced Inez Mora, Sol Venn, a jour
 
 ## Limits and development
 
-This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. Interiors are single-room dollhouse spaces, swimming has no stamina or diving, and there is no multiplayer, real-world map, native store package or cloud save. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.
+This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. Interiors are single-room dollhouse spaces, swimming has no stamina or diving, flight is one arcade prop plane with no air traffic, and there is no multiplayer, real-world map, native store package or cloud save. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.

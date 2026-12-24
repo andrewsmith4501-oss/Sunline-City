@@ -1,5 +1,5 @@
-import * as T from './vendor/three.module.min.js?v=0.14.0';
-import {paintKit,pigment} from './paint-kit.js?v=0.14.0';
+import * as T from './vendor/three.module.min.js?v=0.15.0';
+import {paintKit,pigment} from './paint-kit.js?v=0.15.0';
 
 const ink=0x152534,denim=0x304457,bone=0xffe4bb,orange=0xff854d,sun=0xffbf58;
 const skinTones=[0xb97150,0xd99164,0x8e533e,0xf1ba88,0x643e34];
