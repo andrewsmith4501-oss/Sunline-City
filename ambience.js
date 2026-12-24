@@ -13,6 +13,8 @@ export function createAmbience() {
   try { muted = localStorage.getItem('sunline-sound-v1') === 'off'; } catch { /* private mode */ }
   let oceanGain, windGain, cityGain, musicGain, engineOsc, engineSub, engineGain, engineFilter;
   let chordIndex = 0, chordTimer = 0, stepTimer = 0, stepSide = 0, cueTimer = 6, t = 0;
+  let radio = {tempo: 1, bright: 0.5, gain: 0.34}, musicFilter = null;
+  let sirenOsc = null, sirenGain = null, skidGain = null;
 
   function noiseBuffer() {
     const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -49,7 +51,7 @@ export function createAmbience() {
       windGain = loopNoise('bandpass', 420, 0.45);
       cityGain = loopNoise('lowpass', 210);
       musicGain = ctx.createGain(); musicGain.gain.value = 0.5;
-      const musicFilter = ctx.createBiquadFilter();
+      musicFilter = ctx.createBiquadFilter();
       musicFilter.type = 'lowpass'; musicFilter.frequency.value = 950;
       musicGain.connect(musicFilter).connect(master);
       engineFilter = ctx.createBiquadFilter();
@@ -61,6 +63,11 @@ export function createAmbience() {
       engineOsc.connect(engineFilter); engineSub.connect(subGain).connect(engineFilter);
       engineFilter.connect(engineGain).connect(master);
       engineOsc.start(); engineSub.start();
+      sirenOsc = ctx.createOscillator(); sirenOsc.type = 'triangle';
+      sirenOsc.frequency.value = 760;
+      sirenGain = ctx.createGain(); sirenGain.gain.value = 0;
+      sirenOsc.connect(sirenGain).connect(master); sirenOsc.start();
+      skidGain = loopNoise('bandpass', 1900, 2.2);
     } catch { ctx = null; /* silent play still works */ }
   }
   function padChord() {
@@ -118,6 +125,8 @@ export function createAmbience() {
     else if (name === 'thud') burst(120, 0.22, 0.3, 'lowpass');
     else if (name === 'crash') { burst(300, 0.3, 0.32); chirp(420, 90, 0.35, 0.12); }
     else if (name === 'jump') { chirp(500, 1100, 0.4, 0.03); burst(900, 0.5, 0.02, 'highpass'); }
+    else if (name === 'horn') { chirp(392, 392, 0.42, 0.055); chirp(494, 494, 0.42, 0.045); }
+    else if (name === 'hornFar') { chirp(349, 349, 0.3, 0.022); chirp(440, 440, 0.3, 0.018); }
     else if (name === 'splash') { burst(1400, 0.45, 0.09, 'highpass'); burst(700, 0.35, 0.05); }
   }
   // state: {playing, speed (vehicle m/s or null), moving, running, dark, beach (0..1 nearness)}
@@ -130,10 +139,11 @@ export function createAmbience() {
     set(oceanGain.gain, on * (0.028 + 0.16 * s.beach) * wave);
     set(windGain.gain, on * (0.012 + 0.02 * s.beach + (s.speed ? Math.min(0.05, Math.abs(s.speed) * 0.0022) : 0) + (s.plane ? Math.min(0.06, Math.abs(s.speed || 0) * 0.0016) : 0)));
     set(cityGain.gain, on * (0.02 + 0.028 * (1 - s.beach)) * (0.75 + 0.25 * Math.sin(t * 0.21)));
-    set(musicGain.gain, on * (s.speed !== null ? 0.34 : 0.5));
+    set(musicGain.gain, on * (s.speed !== null ? radio.gain : 0.5));
+    if (musicFilter) musicFilter.frequency.setTargetAtTime(620 + radio.bright * 1500, ctx.currentTime, 0.2);
     if (s.playing) {
       chordTimer -= dt;
-      if (chordTimer <= 0) { padChord(); chordTimer = 6.2; }
+      if (chordTimer <= 0) { padChord(); chordTimer = 6.2 / (s.speed !== null ? radio.tempo : 1); }
     }
     const driving = s.speed !== null;
     set(engineGain.gain, on && driving ? 0.05 + Math.min(0.075, Math.abs(s.speed) * 0.0032) : 0);
@@ -155,6 +165,14 @@ export function createAmbience() {
         Math.abs(s.speed) * (kind === 'plane' ? 16 : kind === 'jetski' ? 66 : kind === 'bike' ? 72 : kind === 'boat' ? 34 : 46),
         ctx.currentTime, 0.1);
     }
+    if (sirenGain) {
+      const want = on && s.wanted > 0 ? 0.016 + s.wanted * 0.004 : 0;
+      sirenGain.gain.setTargetAtTime(want, ctx.currentTime, 0.25);
+      sirenOsc.frequency.setTargetAtTime(
+        720 + 260 * (0.5 + 0.5 * Math.sin(t * 4.4)), ctx.currentTime, 0.05);
+    }
+    if (skidGain) skidGain.gain.setTargetAtTime(
+      on && s.skidding ? 0.05 : 0, ctx.currentTime, 0.06);
     if (s.playing && !driving && s.moving) {
       stepTimer -= dt;
       if (stepTimer <= 0) {
@@ -178,5 +196,7 @@ export function createAmbience() {
     if (master) master.gain.setTargetAtTime(muted ? 0 : 0.9, ctx.currentTime, 0.1);
     return muted;
   }
-  return { start, update, cue, setMuted, get muted() { return muted; } };
+  function setRadio(station) { if (station) radio = station; }
+  return { start, update, cue, setMuted, setRadio,
+    get muted() { return muted; } };
 }

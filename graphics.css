@@ -168,3 +168,14 @@
   background:
     radial-gradient(ellipse 118% 92% at 50% 42%,transparent 58%,rgba(24,10,18,.34) 100%),
     linear-gradient(to top,rgba(255,150,80,.07),transparent 34%);}
+
+/* Harbor Heat (0.16) overrides: JOBS menu stays closed until tapped,
+   minimap clears the stats block in every orientation. */
+#sidejobs{display:none}
+#sidejobs.open{display:flex}
+@media(orientation:portrait) and (max-width:680px){
+  #sidejobs.open{display:grid}
+  #minimap{top:126px}
+}
+@media(orientation:landscape) and (max-height:540px){#minimap{top:104px}}
+@media(orientation:landscape) and (max-height:329px){#minimap{top:92px}}
