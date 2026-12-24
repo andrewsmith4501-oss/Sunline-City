@@ -56,10 +56,10 @@ test('fare and delivery pay scale with distance, speed, streak and rank', () => 
   assert.ok(deliveryPay(220, 30, 8, 0.2) < 360);
 });
 
-test('post-story dialogue remembers the ending', () => {
-  const tape = postStoryLines('inez', ['tape']).join(' ');
-  const crowd = postStoryLines('inez', ['crowd']).join(' ');
-  assert.notEqual(tape, crowd);
-  assert.match(postStoryLines('sol', ['tape', 'crowd']).join(' '), /royalty/);
+test('post-campaign dialogue remembers the ending', () => {
+  const broadcast = postStoryLines('inez', ['broadcast']).join(' ');
+  const museum = postStoryLines('inez', ['museum']).join(' ');
+  assert.notEqual(broadcast, museum);
+  assert.match(postStoryLines('sol', ['broadcast', 'museum']).join(' '), /royalty/);
   assert.ok(postStoryLines('sol', []).length >= 3);
 });

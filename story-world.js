@@ -85,6 +85,17 @@ export function makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, ro
   ovoid(stage,round,ink,-0.18,2.12,0.36,0.097,0.098,0.13);
   mergeFixed(stage);
   mergeFixed(lampRow);
+  // Supporting cast figures for campaign cutscenes. Colors match
+  // campaign.js CAST; game.js passes {who,x,z} placements per scene.
+  const castColors = {'Dana Cross':0x716286,'Victor Crane':0x304457,
+    'Rey Venn':0xe5ae52,'Mina':0x52abaf,'Juno':0xff854d,'Wren':0x3c83a0,
+    'Kit':0xc45a3c,'Tomas':0x658672};
+  const castPool = Object.fromEntries(Object.entries(castColors)
+    .map(([who,color],i) => {
+      const g = human(mat(color), null, i % 5);
+      g.visible = false;
+      return [who, g];
+    }));
   const listeners = [coral,brass,teal,cream].map((color,i) => {
     const g = human(color,null,i);
     g.position.set(-90+[-3.65,-1.72,1.76,3.65][i],0.4,81.1-i%2*0.55);
@@ -92,43 +103,55 @@ export function makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, ro
     return g;
   });
 
-  for (const g of [captain,sol,tower,stage,lampRow,...listeners]) g.visible=false;
+  for (const g of [captain,sol,tower,stage,lampRow,...listeners,
+                   ...Object.values(castPool)]) g.visible=false;
   const near = (p, g, limit) => Math.hypot(p.x-g.position.x,p.z-g.position.z) < limit;
-  return function animate({p, stop, ending, time}) {
-    captain.visible = (stop==='marina' || Boolean(ending)) && near(p,captain,45);
+  // cast: [{who,x,z}] figures to stage (cutscene or talk target).
+  // homes: post-campaign Inez on the pier, Sol at his stall.
+  return function animate({p, cast = [], homes = false, showTower = false,
+                           showStage = false, ending = null, time}) {
+    const placed = new Map(cast.map(c => [c.who, c]));
+    const figureFor = who => who === 'Inez Mora' ? captain
+      : who === 'Sol Venn' ? sol : castPool[who];
+    for (const [who, g] of Object.entries(castPool)) {
+      const spot = placed.get(who);
+      g.visible = Boolean(spot) && Math.hypot(p.x-spot.x, p.z-spot.z) < 60;
+      if (g.visible) {
+        g.position.set(spot.x, 0.4, spot.z);
+        g.rotation.y = Math.atan2(p.x-spot.x, p.z-spot.z);
+        g.userData.limbs[0][0].rotation.x = -0.38 + 0.16*Math.sin(2.2*time);
+      }
+    }
+    const inezSpot = placed.get('Inez Mora');
+    captain.visible = inezSpot
+      ? Math.hypot(p.x-inezSpot.x, p.z-inezSpot.z) < 60
+      : homes && near(p, captain, 45);
+    if (inezSpot) captain.position.set(inezSpot.x, 0.4, inezSpot.z);
+    else captain.position.set(-25.8, 0.4, -131.8);
+    const solSpot = placed.get('Sol Venn');
+    sol.visible = solSpot
+      ? Math.hypot(p.x-solSpot.x, p.z-solSpot.z) < 60
+      : homes && Math.hypot(p.x+53.1, p.z+64.2) < 45;
+    if (solSpot) sol.position.set(solSpot.x, 0.4, solSpot.z);
+    else sol.position.set(-53.1, 0.4, -64.2);
     sol.rotation.z = 0;
-    sol.userData.limbs[1][0].rotation.x = 0;
-    sol.visible = stop==='market' || stop==='gardens' || Boolean(ending);
-    if (sol.visible) {
-      const location = landmarks.find(l=>l.id===(stop==='gardens'?'gardens':'market')).position;
-      sol.position.set(location.x+0.94,stop==='gardens'?0.475:0.4,location.z+0.85);
-      sol.visible = near(p,sol,45);
+    for (const npc of [captain, sol]) if (npc.visible) {
+      npc.rotation.y = Math.atan2(p.x-npc.position.x, p.z-npc.position.z);
+      npc.userData.limbs[0][0].rotation.x = -0.38 + 0.16*Math.sin(2.2*time);
+      npc.userData.limbs[1][0].rotation.x = 0;
     }
-    for (const npc of [captain,sol]) if (npc.visible) {
-      npc.rotation.y = Math.atan2(p.x-npc.position.x,p.z-npc.position.z);
-      npc.userData.limbs[0][0].rotation.x = -0.38+0.16*Math.sin(2.2*time);
-    }
-    tower.visible = stop==='spire' && near(p,tower,42);
-    stage.visible = (stop==='northline'||Boolean(ending)) && near(p,stage,48);
+    tower.visible = showTower && near(p, tower, 42);
+    stage.visible = showStage && near(p, stage, 48);
     lampRow.visible = stage.visible && Boolean(ending);
     if (lampRow.visible) {
-      // Sol hosts the finale and returns to his stall during a replay.
-      if (near(p,stage,35) && !sol.visible) {
-        sol.visible = true;
-        sol.position.set(-90,0.65,83.72);
-        sol.rotation.y = Math.PI;
-        sol.rotation.z = 0.055*Math.sin(3*time);
-        sol.userData.limbs[0][0].rotation.x = -1.21;
-        sol.userData.limbs[1][0].rotation.x = ending==='crowd' ? -2.67+0.23*Math.sin(4*time) : -1.46;
-      }
-      const rhythm = time*(ending==='tape'?3:5);
+      const rhythm = time*(ending==='museum'?3:5);
       glow.color.setHex(Math.sin(rhythm)>0?0xffefbd:0xff7852);
       ice.color.setHex(Math.sin(rhythm)>0?0x48c4c2:0xa6fff3);
     }
     for (const [i,person] of listeners.entries()) {
       person.visible = lampRow.visible && near(p,person,30);
       if (!person.visible) continue;
-      const beat = Math.sin(time*(ending==='tape'?2.5:4.5)+i);
+      const beat = Math.sin(time*(ending==='museum'?2.5:4.5)+i);
       person.rotation.z = 0.065*beat;
       person.userData.limbs[i%2][0].rotation.x = -2.44+0.33*beat;
       person.userData.limbs[i%2][0].rotation.z = (0.32+0.35*beat)*(i%2?1:-1);
