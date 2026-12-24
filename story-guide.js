@@ -7,18 +7,20 @@ const entries = {
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const length = points => points.slice(1).reduce((n, p, i) => n + distance(points[i], p), 0);
 
-export function planStreets(grid, landmarks, canMove) {
+export function planStreets(grid, landmarks, canMove, extraNodes = []) {
   const roads = grid.flatMap(x => grid.map(z => ({x,z})));
+  for (const n of extraNodes) if (!roads.some(r => r.x===n.x && r.z===n.z)) roads.push({x:n.x,z:n.z});
   const entrances = Object.fromEntries(Object.entries(entries).map(([id, [x,z]]) => [id, {x,z}]));
   roads.push(...Object.values(entrances));
   const links = new Map(roads.map(a => [a, roads.filter(b =>
-    a !== b && (a.x === b.x || a.z === b.z) && distance(a,b) <= 36
+    a !== b && (a.x === b.x || a.z === b.z) && distance(a,b) <= 40
   )]));
   const routes = {};
   // Cache a shortest path from every junction to each entrance.
   for (const {id, position} of landmarks) {
     const remaining = new Set(roads), paths = new Map();
-    const start = entrances[id];
+    const start = entrances[id] || roads.reduce((best, road) =>
+      distance(road, position) < distance(best, position) ? road : best, roads[0]);
     paths.set(start, {cost: distance(start, position), points: [start, position]});
     while (remaining.size) {
       let nearest = null, cost = Infinity;

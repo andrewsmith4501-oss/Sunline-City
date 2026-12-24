@@ -1,7 +1,16 @@
-import * as T from './vendor/three.module.min.js?v=0.10.0';
+import * as T from './vendor/three.module.min.js?v=0.11.0';
+import {onBridge,onRoad,RUNWAY,EASTPORT_BLOCKS} from './island.js?v=0.11.0';
 
 export function floorAt(x,z) {
+  if (onBridge(x,z)) return .35;
+  if (x>=RUNWAY[0]&&x<=RUNWAY[2]&&z>=RUNWAY[1]&&z<=RUNWAY[3]) return .06;
   if (z < -119 && x > -32.5 && x < -17.5) return .407;
+  if (z < -118 && x > 282 && x < 318) return .38;
+  if (Math.abs(x)>122 || z>122) {
+    if (z < -113.5) return z > -118.5 ? .3 : 0;
+    if (EASTPORT_BLOCKS.some(([x0,z0,x1,z1])=>x>x0&&x<x1&&z>z0&&z<z1)) return .11;
+    return onRoad(x,z) ? .03 : 0;
+  }
   if (z < -113.5 && z > -118.5) return .3;
   if (z < -115) return 0;
   const blockX=Math.abs(x-Math.round(x/36)*36);
@@ -163,7 +172,7 @@ export function makeStreetLight() {
           uniform sampler2D sunlineStreet;
           uniform float sunlineNight,sunlineReal;
         `+shader.fragmentShader.replace('#include <opaque_fragment>',`
-          vec3 urban=texture2D(sunlineStreet,streetUV).rgb;
+          vec3 urban=(streetUV.x<0.||streetUV.x>1.||streetUV.y<0.||streetUV.y>1.)?vec3(0.):texture2D(sunlineStreet,streetUV).rgb;
           float density=urban.r*(1.-sunlineNight*.75)*(1.-sunlineReal*.55)+urban.g*.72;
           outgoingLight*=mix(vec3(1.),vec3(.35,.49,.68),clamp(density,0.,1.));
           outgoingLight+=diffuseColor.rgb*vec3(1.64,1.07,.40)*urban.b*sunlineNight;

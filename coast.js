@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.10.0';
+import * as T from './vendor/three.module.min.js?v=0.11.0';
 
 // A deterministic 64 KiB tile feeds the cloud, ripple and star shaders.
 function noiseTile() {
@@ -139,31 +139,31 @@ export function createCoast({scene,sun,hemi,rim}) {
   }));
   sky.renderOrder=100;
   // Concentrate wave vertices where the waterline and boat hulls meet.
-  const geometry=new T.PlaneGeometry(710,360,90,28);
+  const geometry=new T.PlaneGeometry(1120,360,90,28);
   geometry.rotateX(-Math.PI/2);
   const pos=geometry.attributes.position;
   for(let i=0;i<pos.count;i++) {
     const f=(180-pos.getZ(i))/360;
     pos.setZ(i,180-f*f*360);
-    const x=pos.getX(i)/355;
-    pos.setX(i,355*x*(.38+.62*x*x));
+    const x=pos.getX(i)/560;
+    pos.setX(i,560*x*(.38+.62*x*x));
   }
   const water=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms:values,vertexShader:waterVertex,fragmentShader:waterFragment,
     toneMapped:false,side:T.DoubleSide
   }));
   water.position.set(0,-.47,-299);
-  const apron=new T.PlaneGeometry(940,770,8,5);
+  const apron=new T.PlaneGeometry(1500,980,8,5);
   apron.rotateX(-Math.PI/2);
   const farWater=new T.Mesh(apron,water.material);
-  farWater.position.set(0,-.61,265.6);
+  farWater.position.set(30,-.61,370);
   // Draw opaque streets and hulls first. Their depth rejects hidden water
   // fragments before the ripple and reflection shader has to run.
   water.renderOrder=farWater.renderOrder=80;
   scene.add(sky,water,farWater);
   const frustum=new T.Frustum(),matrix=new T.Matrix4();
-  const apronBounds=new T.Box3(new T.Vector3(-470,-.8,-119.4),new T.Vector3(470,-.4,650.6));
-  const bounds=new T.Box3(new T.Vector3(-355,-.66,-479),new T.Vector3(355,.1,-119));
+  const apronBounds=new T.Box3(new T.Vector3(-720,-.8,-120),new T.Vector3(780,-.4,860));
+  const bounds=new T.Box3(new T.Vector3(-560,-.66,-479),new T.Vector3(560,.1,-119));
   function position(camera){
     sky.position.copy(camera.position);
     camera.updateMatrixWorld();

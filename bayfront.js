@@ -1,6 +1,6 @@
-import * as T from './vendor/three.module.min.js?v=0.10.0';
-import {paintKit,pigment} from './paint-kit.js?v=0.10.0';
-import {pattern} from './city-materials.js?v=0.10.0';
+import * as T from './vendor/three.module.min.js?v=0.11.0';
+import {paintKit,pigment} from './paint-kit.js?v=0.11.0';
+import {pattern} from './city-materials.js?v=0.11.0';
 
 const cream=0xfff1d9,glass=0x205768,copper=0xdf7748,steel=0x526573,teak=0xb68155;
 function makeHull(b,accent) {
@@ -125,9 +125,9 @@ export function createBayfront({scene,ib,lampMat}) {
   const packet=moor(ferry(),-34,-180,1.48,4.82,.72);
   const hill=headland();
   for(const [x,z,w,h,d] of [
-    [-144,-203,89,27,61],[-76,-217,59,18,64],[-164,-102,39,14,43],
-    [100,-211,68,17,57],[168,-199,66,22,55],[185,56,50,25,78],
-    [-196,98,75,31,102],[-90,190,82,26,58],[56,188,120,23,64]
+    [-144,-203,89,27,61],[-76,-217,59,18,64],[-420,-60,80,20,90],
+    [100,-211,68,17,57],[350,-285,80,15,55],[500,40,90,26,110],
+    [-470,140,90,28,120],[-120,360,130,26,70],[220,350,150,24,70],[480,300,90,22,90]
   ]){
     const island=new T.Mesh(hill,pigment);
     island.scale.set(w,h,d);island.position.set(x,0,z);scene.add(island);
