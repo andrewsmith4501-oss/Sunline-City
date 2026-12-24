@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.11 · Big Island**
+**Version 0.12 · Open Doors**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -57,6 +57,19 @@ Finish **Third Bell** (either ending) to unlock Chapter 4 in the journal. The fe
 
 Cutscenes play with letterbox bars and subtitles while the city keeps moving behind them. **Tap, click, Space or E** advances a line; **SKIP** (or Escape) ends the scene. Camera moves soften if your device prefers reduced motion.
 
+## Open Doors
+
+Glowing doorways around the island now open. Walk up and tap the context button (or press **E**) to step inside; the exit door brings you back to the same spot on the street. Doors only open in free roam — finish a timed job first. Each interior has someone to talk to and something worth doing:
+
+- **Palm Grocery** (west edge of Palm Market) — Mina sells snacks for $20.
+- **Sol's Radio Repair** (downtown, by the garage) — Rey minds the bench. A $250 cab radio adds +10% to taxi and delivery pay, permanently.
+- **Harborlight Diner** (downtown) — Juno's $35 plate restores full health.
+- **Northline Safehouse** — once you own it, rest inside to heal and skip four hours of island time. Tomas keeps the kettle warm.
+- **Eastport General Store** — Wren sells snacks, and the postcard board tracks how many you've found and where the nearest unfound one waits.
+- **Sunline Field Office** — Kit the mechanic, a $150 flight-lesson voucher, and strong opinions about the windsock.
+
+First visits earn City Standing. The minimap switches to a room plan indoors, and your save never strands you inside — reloading always starts you back on the street.
+
 ## Night Shift
 
 The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
@@ -69,7 +82,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak and Chapter 4 progress. Existing 0.5–0.10 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher and visited interiors. Existing 0.5–0.11 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -77,7 +90,7 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | --- | --- | --- |
 | Walk, steer or accelerate | Left stick | WASD or arrow keys |
 | Look around | Drag the scene | Drag the scene |
-| Talk, use console, enter or exit | Context button | E |
+| Talk, use console, enter doors, buy, exit | Context button | E |
 | Strike or brake | Fight or Brake | F, or Space to brake |
 | Sprint or boost | Hold Run or Boost | Hold Shift |
 | Story and journal | Story or Journal | J |
@@ -98,6 +111,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `index.html`, `style.css`, `story.css` and `graphics.css` contain the touch controls, HUD and story sheets.
 - `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
 - `island.js` holds the Big Island geography (land, roads, bridges, districts, minimap projection) as pure data for tests.
+- `interiors.js` holds the Open Doors registry, room building, purchase logic and save parsing.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
@@ -176,4 +190,4 @@ The [three-chapter campaign](#third-bell) introduced Inez Mora, Sol Venn, a jour
 
 ## Limits and development
 
-This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. There are no detailed interiors, multiplayer, real-world map, native store packages or cloud saves. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.
+This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. Interiors are single-room dollhouse spaces, and there is no multiplayer, real-world map, native store package or cloud save. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.

@@ -1,1 +1,1 @@
-{"name":"Sunline City","short_name":"Sunline","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#152c39","theme_color":"#152c39","icons":[{"src":"icon.svg?v=0.11.0","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name":"Sunline City","short_name":"Sunline","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#152c39","theme_color":"#152c39","icons":[{"src":"icon.svg?v=0.12.0","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
