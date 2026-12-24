@@ -110,10 +110,14 @@ export const STREET_LINES = [
 
 // After the broadcast, Inez and Sol keep talking. Lines rotate per visit
 // and remember which ending(s) the player chose.
-export function postStoryLines(who, endings = []) {
+export function postStoryLines(who, endings = [], chapterEnding = null) {
   const tape = endings.includes('tape'), crowd = endings.includes('crowd');
   if (who === 'inez') return [
-    '“Harbor’s quieter without the ferry. Quieter, not empty. You saw to that.”',
+    chapterEnding === 'rally'
+      ? '“Four hundred names on that petition, runner. The company’s lawyers have started calling me captain again.”'
+      : chapterEnding === 'museum'
+      ? '“Went to see her behind glass. Polished her with my sleeve when the guard wasn’t looking.”'
+      : '“Harbor’s quieter without the ferry. Quieter, not empty. You saw to that.”',
     tape ? '“Mum’s tape still rolls over the court some nights. The deckhands hum along.”'
          : '“The court sang her bell for her. Mum would have rung a fourth just for that.”',
     crowd && tape ? '“Both endings, runner. Greedy. I approve.”'
@@ -121,7 +125,11 @@ export function postStoryLines(who, endings = []) {
     '“Night shift’s yours now. Look after them like they looked after us.”',
   ];
   return [
-    '“Stall’s open, radio’s warm. The district runs on gossip and batteries.”',
+    chapterEnding === 'rally'
+      ? '“Pirate broadcast’s a legend now. Three stations offered me a show. I said the night shift already has one.”'
+      : chapterEnding === 'museum'
+      ? '“Museum money fixed the stall roof. Every raindrop that doesn’t hit me says thanks.”'
+      : '“Stall’s open, radio’s warm. The district runs on gossip and batteries.”',
     crowd ? '“Whole court singing. I still get goosebumps rewinding it.”'
           : '“That tape. Six years of running, and her laugh still gets me home.”',
     tape && crowd ? '“Tape and crowd both. You’re basically harbor royalty now.”'

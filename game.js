@@ -1,21 +1,23 @@
-import * as T from './vendor/three.module.min.js?v=0.9.0';
-import {vehicleArt} from './vehicles.js?v=0.9.0';
-import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.9.0';
-import {makeFrontages} from './frontages.js?v=0.9.0';
-import {createPlants} from './plants.js?v=0.9.0';
-import {createBayfront} from './bayfront.js?v=0.9.0';
-import {createGraphics} from './graphics.js?v=0.9.0';
-import {createCoast,worldHour,clockText} from './coast.js?v=0.9.0';
-import {makeFacades,groundSurfaces} from './city-materials.js?v=0.9.0';
-import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.9.0';
-import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.9.0';
-import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.9.0';
-import {renderJournal} from './story-ui.js?v=0.9.0';
-import {planStreets, makeChevrons} from './story-guide.js?v=0.9.0';
-import {makeStoryWorld} from './story-world.js?v=0.9.0';
-import {createAmbience} from './ambience.js?v=0.9.0';
-import {createAtmosphere} from './atmosphere.js?v=0.9.0';
-import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.9.0';
+import * as T from './vendor/three.module.min.js?v=0.10.0';
+import {vehicleArt} from './vehicles.js?v=0.10.0';
+import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.10.0';
+import {makeFrontages} from './frontages.js?v=0.10.0';
+import {createPlants} from './plants.js?v=0.10.0';
+import {createBayfront} from './bayfront.js?v=0.10.0';
+import {createGraphics} from './graphics.js?v=0.10.0';
+import {createCoast,worldHour,clockText} from './coast.js?v=0.10.0';
+import {makeFacades,groundSurfaces} from './city-materials.js?v=0.10.0';
+import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.10.0';
+import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.10.0';
+import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.10.0';
+import {renderJournal} from './story-ui.js?v=0.10.0';
+import {planStreets, makeChevrons} from './story-guide.js?v=0.10.0';
+import {makeStoryWorld} from './story-world.js?v=0.10.0';
+import {createAmbience} from './ambience.js?v=0.10.0';
+import {createAtmosphere} from './atmosphere.js?v=0.10.0';
+import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.10.0';
+import {CUTSCENES,RALLY_SPOTS,CHAPTER4_OBJECTIVES,chapterUnlocked,readChapter4,advanceChapter} from './chapter4.js?v=0.10.0';
+import {createCutscenePlayer} from './cutscenes.js?v=0.10.0';
 
 const $=id=>document.getElementById(id);
 let renderer;
@@ -253,14 +255,15 @@ const diamond=new T.Mesh(new T.OctahedronGeometry(.40),new T.MeshBasicMaterial({
 const keys=new Set();let stick={x:0,y:0,id:null},look={id:null,x:0,y:0},boost=false,brake=false,playing=false,started=false,vehicle=null,yaw=0,pitch=.25,health=100,wanted=0,phase='meet',cash=0,completed=0,hit=0,cooldown=0,escape=0,lastDamage=0,toasts=0,gameTime=0,heatClear=0,impactCooldown=0,impactCount=0,lastImpact='';
 let story = readStory(), memoryOnly = false;
 let night = readNightShift(null,0);
+let chapter = readChapter4(null,false);
 try{let s=JSON.parse(localStorage.getItem('sunline-v1')||'{}') || {};
-story = readStory(s.story);cash=Math.max(0,Number(s.cash)||0);completed=Math.max(0,Number(s.completed)||0);if(Array.isArray(s.discovered))for(const id of s.discovered){if(landmarks.some(l=>l.id===id))discovered.add(id);}snacks=Math.max(0,Math.min(5,Math.floor(Number(s.snacks)||0)));homeOwned=s.homeOwned===true;homeActive=homeOwned&&s.homeActive===true;paintUnlocked=s.paintUnlocked===true;paintIndex=paintUnlocked&&Number.isInteger(s.paintIndex)?Math.max(-1,Math.min(paints.length-1,s.paintIndex)):-1;night=readNightShift(s.night,deriveStanding({endings:story.endings.length,discovered:discovered.size,completed}));}catch{memoryOnly=true;}
+story = readStory(s.story);cash=Math.max(0,Number(s.cash)||0);completed=Math.max(0,Number(s.completed)||0);if(Array.isArray(s.discovered))for(const id of s.discovered){if(landmarks.some(l=>l.id===id))discovered.add(id);}snacks=Math.max(0,Math.min(5,Math.floor(Number(s.snacks)||0)));homeOwned=s.homeOwned===true;homeActive=homeOwned&&s.homeActive===true;paintUnlocked=s.paintUnlocked===true;paintIndex=paintUnlocked&&Number.isInteger(s.paintIndex)?Math.max(-1,Math.min(paints.length-1,s.paintIndex)):-1;night=readNightShift(s.night,deriveStanding({endings:story.endings.length,discovered:discovered.size,completed}));chapter=readChapter4(s.chapter4,chapterUnlocked(story));}catch{memoryOnly=true;}
 if(homeActive){goHome();const c=cars[0];c.g.position.set(-69.2,.06,63);c.home=[-69.2,63,0];}applyPaint(cars[0]);
 function save(){
   try {
     localStorage.setItem('sunline-v1',JSON.stringify({
       cash,completed,discovered:[...discovered],snacks,homeOwned,homeActive,
-      paintUnlocked,paintIndex,story,night
+      paintUnlocked,paintIndex,story,night,chapter4:chapter
     }));
     memoryOnly=false;
   } catch { memoryOnly=true; }
@@ -285,9 +288,11 @@ function closestCar(){let best=null,d=5.5;for(const c of cars){if(c.ai&&(phase!=
 // Third Bell is opt-in. The world and relay timer stop while a sheet is open.
 const storyPanel = $('story-panel');
 const renderRadioWorld = makeStoryWorld({T, scene, human, box, mat, mergeFixed, ovoid, round, palette, landmarks});
-const routeTo = planStreets(grid, landmarks, canMove);
+const routeTo = planStreets(grid, [...landmarks,{id:'depot',position:{x:68,z:68}},{id:'safehouse',position:safe}], canMove);
 const drawChevrons = makeChevrons(T, scene);
 const bells = makeBells();
+const cutscene = createCutscenePlayer({root:$('cutscene'),game:$('game')});
+let chapterTimer = 0, chapterHold = 0;
 let storyScreen = '', relayTime = 0, noteIndex = 0, lastReward = 0, guide = null;
 const live = () => relayTime > 0;
 const stopId = () => live() ? 'northline' : story.checkpoint;
@@ -305,14 +310,15 @@ function clearControls() {
   $('sprint').classList.remove('held');
 }
 function openStory(screen='journal') {
-  if (!playing || servicesOpen || (phase!=='meet' && phase!=='story')) return;
+  if (!playing || servicesOpen || (phase!=='meet' && phase!=='story' && phase!=='chapter4')) return;
   clearControls();
   storyScreen = screen;
   $('game').classList.toggle('on-air',screen==='ending');
   renderJournal({
     story, screen, active: phase==='story', live:live(), remaining:relayTime,
     noteIndex, memoryOnly, landmarks, reward:lastReward,
-    night:{rank:rankFor(night.standing).name,points:night.standing,cards:night.postcards.length,total:POSTCARDS.length}
+    night:{rank:rankFor(night.standing).name,points:night.standing,cards:night.postcards.length,total:POSTCARDS.length},
+    chapter, chapterActive:phase==='chapter4'
   });
 }
 function closeStory() {
@@ -421,6 +427,12 @@ function storyAction(action) {
     if (!story.muted) bells([1]);
   } else if (action==='close') dismissStory();
   else if (action==='journal') openStory();
+  else if (action==='ch4-start') startChapter();
+  else if (action==='ch4-suspend') suspendChapter();
+  else if (action==='ch4-rally' || action==='ch4-museum') {
+    closeStory();
+    commitChapter({type:'choose', ending:action==='ch4-rally'?'rally':'museum'});
+  }
   else if (action==='suspend') suspendStory();
   else if (action==='start') followStory();
   else if (action==='replay' && story.checkpoint==='complete') {
@@ -455,13 +467,14 @@ function tickStory(dt) {
   } else if (!vehicle && dist(pos(),target)<4.3) resolveStop();
 }
 function storyGuide(p) {
-  if (phase!=='story') {
+  const id = phase==='story' ? stopId() : phase==='chapter4' ? chapterGuideId() : null;
+  if (!id) {
     guide = null;
     drawChevrons(null);
     return;
   }
   if (!guide || dist(guide.line[0],p)>0.7) {
-    guide = routeTo(p,stopId());
+    guide = routeTo(p,id);
     drawChevrons(guide.line);
   }
 }
@@ -497,24 +510,169 @@ function storyHud(p,d) {
   return '<span>'+head+'</span><b>'+title+'</b><small>'+hint+'</small>'+arrow;
 }
 
+
+// --- Chapter 4 · Low Water: cutscenes + quests on existing mechanics ---
+const depotSpot = new T.Vector3(68,0,68);
+function chapterGuideId() {
+  return {sol:'market',part:'depot',return:'market',gathering:'northline',
+    finale:'northline',escape:'safehouse'}[chapter.stage] ||
+    (chapter.stage==='rally' ? (chapterRallySpot()?.id==='court'?'northline':chapterRallySpot()?.id) : null);
+}
+function chapterRallySpot() {
+  const p = pos();
+  const left = RALLY_SPOTS.filter(s => !chapter.rally.includes(s.id));
+  left.sort((a,b) => dist(p,a)-dist(p,b));
+  return left[0] || null;
+}
+function chapterTargetPos() {
+  const id = chapterGuideId();
+  if (id==='depot') return depotSpot;
+  if (id==='safehouse') return safe;
+  const spot = chapter.stage==='rally' ? chapterRallySpot() : null;
+  if (spot) return new T.Vector3(spot.x,0,spot.z);
+  return landmarks.find(l => l.id===id)?.position || meet;
+}
+function setChapterTarget() { target.copy(chapterTargetPos()); guide = null; hud(1); }
+const chapterNear = () => phase==='chapter4' && !vehicle && !cutscene.active &&
+  dist(pos(),target) < 4.6;
+function playChapterCutscene(id, done) {
+  const scene = CUTSCENES[id];
+  if (!scene) { done?.(); return; }
+  if (vehicle) { vehicle.speed = 0; vehicle = null; player.visible = true; }
+  clearControls();
+  if (scene.anchor) {
+    player.position.set(scene.anchor[0], floorAt(scene.anchor[0],scene.anchor[1]), scene.anchor[1]);
+    player.rotation.y = yaw = scene.anchor[2];
+    camPos.set(player.position.x, 3, player.position.z + 6);
+  }
+  ambience.cue('chime');
+  cutscene.play(scene, () => { clearControls(); if (scene.exitYaw!==undefined) player.rotation.y = yaw = scene.exitYaw; done?.(); hud(1); });
+}
+function postChapter(result) {
+  const stage = chapter.stage;
+  if (stage==='complete') {
+    lastReward = result.cash;
+    setPhase('meet');
+    if (!story.muted) bells([0,2,1,2]);
+    hud(1);
+    openStory('chapter4-ending');
+    return;
+  }
+  if (stage==='available' || stage==='locked') {
+    setPhase('meet');
+    if (result.message) notify(result.message);
+    hud(1);
+    return;
+  }
+  setPhase('chapter4');
+  setChapterTarget();
+  if (stage==='escape') {
+    wanted = 2; chapterHold = 0;
+    officers.forEach((o,i) => launchPatrol(i));
+  }
+  if (stage==='finale') { openStory('chapter4-choice'); return; }
+  if (result.message) notify((result.cash?'+$'+result.cash+' · ':'') + result.message);
+  hud(1);
+}
+function commitChapter(event) {
+  const result = advanceChapter(chapter, event, chapterUnlocked(story));
+  if (!result) return null;
+  chapter = result.state;
+  cash += result.cash;
+  if (result.standing) addStanding(result.standing);
+  if (event.type==='pickup') chapterTimer = 75;
+  save();
+  if (result.cutscene) {
+    setPhase('chapter4');
+    playChapterCutscene(result.cutscene, () => postChapter(result));
+  } else postChapter(result);
+  return result;
+}
+function startChapter() {
+  if (phase!=='meet' || !chapterUnlocked(story)) return;
+  if (chapter.stage==='complete') commitChapter({type:'replay'});
+  if (chapter.stage==='available') { closeStory(); commitChapter({type:'begin'}); return; }
+  // Resume mid-chapter from the journal.
+  closeStory();
+  setPhase('chapter4');
+  setChapterTarget();
+  if (chapter.stage==='return' && chapterTimer<=0) chapterTimer = 75;
+  if (chapter.stage==='escape') { wanted = 2; officers.forEach((o,i) => launchPatrol(i)); }
+  notify('Low Water · ' + CHAPTER4_OBJECTIVES[chapter.stage].title);
+}
+function suspendChapter() {
+  if (phase==='chapter4') {
+    setPhase('meet');
+    notify('Low Water paused · Resume from the journal');
+  }
+  closeStory();
+}
+function chapterInteract() {
+  if (!chapterNear()) return false;
+  const stage = chapter.stage;
+  if (stage==='sol') commitChapter({type:'plan'});
+  else if (stage==='part') commitChapter({type:'pickup'});
+  else if (stage==='return') commitChapter({type:'deliver'});
+  else if (stage==='rally') {
+    const spot = chapterRallySpot();
+    if (spot) commitChapter({type:'rallySpot', id:spot.id});
+  }
+  else if (stage==='gathering') commitChapter({type:'gather'});
+  else if (stage==='finale') openStory('chapter4-choice');
+  else return false;
+  return true;
+}
+function tickChapter(dt) {
+  if (cutscene.active) return;
+  const p = pos();
+  if (chapter.stage==='return') {
+    chapterTimer -= dt;
+    if (chapterTimer<=0) commitChapter({type:'timeout'});
+  } else if (chapter.stage==='escape') {
+    const visible = officers.filter(o => o.g.visible);
+    const nearest = visible.length ? Math.min(...visible.map(o => dist(o.g.position,p))) : 99;
+    if (dist(p,safe)<7) {
+      chapterHold += dt;
+      if (chapterHold>=2.5) { commitChapter({type:'escaped'}); return; }
+    } else chapterHold = 0;
+    if (nearest<4) {
+      lastDamage += dt;
+      if (lastDamage>1.2) { lastDamage = 0; health -= 6; }
+    }
+  }
+}
+function chapterHud(p,d) {
+  const obj = CHAPTER4_OBJECTIVES[chapter.stage];
+  const timer = chapter.stage==='return' ? ' · '+Math.max(0,Math.ceil(chapterTimer))+' s' : '';
+  const rally = chapter.stage==='rally' ? ' · '+chapter.rally.length+'/3' : '';
+  const at = chapterNear();
+  const hint = at ? 'Interact · '+obj.title :
+    chapter.stage==='escape' && d<7 ? 'Hold at the safehouse' :
+    (guide ? guide.meters : d)+' m · '+obj.hint;
+  const next = guide?.line[1];
+  const bearing = next ? Math.atan2(next.x-p.x,next.z-p.z) : yaw;
+  const arrow = at ? '' : '<i style="transform:rotate('+angle(bearing,yaw)+'rad)"></i>';
+  return '<span>LOW WATER'+timer+rally+'</span><b>'+obj.title+'</b><small>'+hint+'</small>'+arrow;
+}
+
 function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');toasts=3.3;}
 function setPhase(next){
   // Hide incompatible jobs immediately, including between two animation frames.
   for (const id of ['challenge','circuit','explore','services','taxi','rush']) $(id).hidden=next!=='meet';
-  $('story').hidden=next!=='meet' && next!=='story';
+  $('story').hidden=next!=='meet' && next!=='story' && next!=='chapter4';
   if(next!=='meet'){exploreMode=false;exploreTarget=null;serviceTarget=null;}phase=next;target.copy(next==='meet'?meet:next==='delivery'?drop:(next==='escape'||next==='heat')?safe:next==='brawl'?drop:meet);if(next==='escape'){wanted=2;escape=0;officers.forEach((o,i)=>{o.g.visible=true;o.speed=0;o.g.position.set(i===0?36:108,.06,-36);o.yaw=i===0?Math.PI/2:-Math.PI/2;});}
  if(next==='meet'){wanted=0;heatClear=0;escape=0;officers.forEach(o=>o.g.visible=false);enemies.forEach(e=>e.g.visible=false);contact.visible=true;}}
 function launchPatrol(index){const p=pos();let spots=[];for(const x of grid)for(const z of grid){let d=Math.hypot(x-p.x,z-p.z);if(d>=26&&d<=53)spots.push({x,z,d});}spots.sort((a,b)=>a.d-b.d);const q=spots[Math.min(index*2,Math.max(0,spots.length-1))]||{x:-72,z:72};const o=officers[index];o.g.position.set(q.x,.06,q.z);o.yaw=Math.atan2(p.x-q.x,p.z-q.z);o.g.rotation.y=o.yaw;o.nav=null;o.speed=0;o.g.visible=true;}
 function addHeat(reason){if(phase==='meet'){setPhase('heat');wanted=1;heatClear=0;escape=0;launchPatrol(0);notify(reason+' • lose the patrol.');}
  else if(phase==='heat'){if(wanted<3){wanted++;heatClear=0;if(wanted>=2&&!officers[1].g.visible)launchPatrol(1);notify('HEAT INCREASED • '+wanted+' stars');}}}
 function complete(){cash+=250;completed++;addStanding(30);save();setPhase('meet');notify('ROUTE COMPLETE  •  +$250');}
-function interact(){if(!playing||servicesOpen||storyPanel.open)return;if(canTalk()){openStory('talk');return;}const who=postStoryNear();if(who){const lines=postStoryLines(who,story.endings);notify((who==='inez'?'Inez: ':'Sol: ')+lines[chatIndex[who]++%lines.length]);ambience.cue('chime');return;}if(vehicle){const p=vehicle.g.position,a=vehicle.yaw;const options=[a+Math.PI/2,a-Math.PI/2,a+Math.PI];const d=options.find(t=>canMove(p.x+Math.sin(t)*2,p.z+Math.cos(t)*2,.4));if(d===undefined){notify('No room to exit');return;}player.position.set(p.x+Math.sin(d)*2,0,p.z+Math.cos(d)*2);player.visible=true;player.rotation.y=a;vehicle=null;ambience.cue('door');notify('On foot');return;}
+function interact(){if(!playing||servicesOpen||storyPanel.open||cutscene.active)return;if(chapterInteract())return;if(canTalk()){openStory('talk');return;}const who=postStoryNear();if(who){const lines=postStoryLines(who,story.endings,chapter.endings.at(-1)||null);notify((who==='inez'?'Inez: ':'Sol: ')+lines[chatIndex[who]++%lines.length]);ambience.cue('chime');return;}if(vehicle){const p=vehicle.g.position,a=vehicle.yaw;const options=[a+Math.PI/2,a-Math.PI/2,a+Math.PI];const d=options.find(t=>canMove(p.x+Math.sin(t)*2,p.z+Math.cos(t)*2,.4));if(d===undefined){notify('No room to exit');return;}player.position.set(p.x+Math.sin(d)*2,0,p.z+Math.cos(d)*2);player.visible=true;player.rotation.y=a;vehicle=null;ambience.cue('door');notify('On foot');return;}
  if(phase==='meet'&&dist(player.position,meet)<5.5){contact.visible=false;setPhase('delivery');notify('Courier job accepted. Reach the downtown marker.');return;}
  const c=closestCar();if(c){let civilian=c.ai;vehicle=c;c.ai=false;c.owned=true;c.turnLeft=0;c.stopReason='';player.visible=false;yaw=c.yaw;ambience.cue('door');if(civilian)addHeat('Traffic car taken');else notify('Drive with the left stick. RUN becomes boost.');return;}notify('Move closer to a parked car or contact.');}
 function startCircuit(){if(!playing||phase!=='meet')return;if(!vehicle){notify('Enter a parked car to start the street circuit.');return;}raceIndex=0;raceTime=90;setPhase('circuit');target.copy(raceRoute[0]);contact.visible=false;notify('Street Circuit • five checkpoints, 90 seconds.');}
-function strike(){if(!playing||servicesOpen||storyPanel.open||vehicle||cooldown>0)return;cooldown=.55;hit=1;let struck=false;for(const e of enemies){if(e.g.visible&&e.hp>0&&dist(e.g.position,player.position)<2.5){e.hp--;struck=true;if(e.hp===0){e.g.visible=false;notify('Opponent down');}break;}}if(!struck)notify('Empty swing');}
+function strike(){if(!playing||servicesOpen||storyPanel.open||vehicle||cooldown>0||cutscene.active)return;cooldown=.55;hit=1;let struck=false;for(const e of enemies){if(e.g.visible&&e.hp>0&&dist(e.g.position,player.position)<2.5){e.hp--;struck=true;if(e.hp===0){e.g.visible=false;notify('Opponent down');}break;}}if(!struck)notify('Empty swing');}
 function resetRun(reason){if(vehicle){vehicle.g.position.set(...[vehicle.home[0],.06,vehicle.home[1]]);vehicle.speed=0;vehicle.yaw=vehicle.home[2];vehicle.g.rotation.y=vehicle.yaw;vehicle=null;}player.visible=true;if(homeActive)goHome();else {player.position.set(0,0,-107);yaw=0;}health=100;setPhase('meet');notify(reason);}
-function updateMission(dt){let p=pos();updatePostcards();streetLife(dt);if(pendingToast){pendingTimer-=dt;if(pendingTimer<=0&&toasts<=0){notify(pendingToast);pendingToast='';}}if(phase==='taxi'||phase==='rush'){updateSideJob(dt);return;}if(phase==='story'){tickStory(dt);return;}if(phase==='delivery'&&dist(p,drop)<5){setPhase('escape');notify('Delivery made! Lose the patrol at the safehouse.');}
+function updateMission(dt){let p=pos();updatePostcards();streetLife(dt);if(pendingToast){pendingTimer-=dt;if(pendingTimer<=0&&toasts<=0){notify(pendingToast);pendingToast='';}}if(phase==='taxi'||phase==='rush'){updateSideJob(dt);return;}if(phase==='story'){tickStory(dt);return;}if(phase==='chapter4'){tickChapter(dt);return;}if(phase==='delivery'&&dist(p,drop)<5){setPhase('escape');notify('Delivery made! Lose the patrol at the safehouse.');}
  if(phase==='escape'){let nearest=Math.min(...officers.map(c=>dist(c.g.position,p)));if(dist(p,safe)<7){escape+=dt;if(escape>2.5){complete();}}else escape=0;if(nearest<4.3){lastDamage+=dt;if(lastDamage>1){lastDamage=0;health-=8;}}}
  if(phase==='heat'){let visible=officers.filter(c=>c.g.visible),nearest=Math.min(...visible.map(c=>dist(c.g.position,p)));
   let hidden=nearest>24&&visible.every(c=>dist(c.g.position,p)>36||!openSegment(c.g.position,p,.4));
@@ -557,7 +715,7 @@ const cardMarkers=POSTCARDS.map((card,i)=>{
   return {id:card.id,mesh:g,y,phase:i*1.37};
 });
 function updatePostcards(){
-  if(vehicle||phase==='story')return;
+  if(vehicle||phase==='story'||phase==='chapter4')return;
   for(const card of POSTCARDS){
     if(night.postcards.includes(card.id))continue;
     if(dist(player.position,card)<1.7){
@@ -582,7 +740,7 @@ const fareSpots=[
 let sideJob=null;
 function sideJobBlocked(){
   if(!playing)return true;
-  if(phase==='story'){notify('Third Bell first — finish the story beat, then take side jobs.');return true;}
+  if(phase==='story'||phase==='chapter4'){notify('Story first — finish the chapter beat, then take side jobs.');return true;}
   if(phase!=='meet'){notify('Finish the current job first.');return true;}
   return false;
 }
@@ -679,6 +837,11 @@ function postStoryNear(){
 
 window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
+  if(cutscene.active){
+    if([' ','e','enter'].includes(k)){e.preventDefault();if(!e.repeat)cutscene.advance();}
+    else if(k==='escape'&&!e.repeat)cutscene.skip();
+    return;
+  }
   if(graphics.open)return;
   if(storyPanel.open) {
     if (k==='escape'||k==='j') {
@@ -709,6 +872,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',clearControls);
 function suspend(){
+  if(cutscene.active)cutscene.skip();
   clearControls();
   if(playing && !storyPanel.open && !servicesOpen)toggle();
 }
@@ -743,16 +907,16 @@ function hud(dt){hudTimer-=dt;if(hudTimer>0)return;hudTimer=.10;let p=pos(),v=vi
    title=j.stage==='pickup'?(j.kind==='taxi'?'Pick up '+j.passenger.name:'Collect the parcel at '+j.fromName):(j.kind==='taxi'?'Drive to '+j.toName:'Deliver to '+j.toName);
    help=d+' m · '+(j.kind==='taxi'?(vehicle?'Stop beside the marker':'Get back in a car'):(j.stage==='pickup'?'Reach the marker':'Fast finish pays a bonus'));}
   storyGuide(p);
-  const tracking=phase==='story';
+  const tracking=phase==='story'||phase==='chapter4';
   $('mission').classList.toggle('radio-route',tracking);
   $('mission').classList.toggle('urgent',live()&&relayTime<10);
-  $('mission').innerHTML=tracking?storyHud(p,d):'<span>'+head+'</span><b>'+title+'</b><small>'+help+'</small>';
+  $('mission').innerHTML=phase==='chapter4'?chapterHud(p,d):tracking?storyHud(p,d):'<span>'+head+'</span><b>'+title+'</b><small>'+help+'</small>';
   $('story').classList.toggle('tracking',tracking);
-  $('story').querySelector('span').textContent=tracking?'JOURNAL':story.checkpoint==='complete'?'REPLAY':story.checkpoint==='marina'?'STORY':'RESUME';
-  $('interact').classList.toggle('radio-ready',canTalk());
+  $('story').querySelector('span').textContent=tracking?'JOURNAL':story.checkpoint==='complete'?(chapter.stage==='available'?'CH. 4':'JOURNAL'):story.checkpoint==='marina'?'STORY':'RESUME';
+  $('interact').classList.toggle('radio-ready',canTalk()||chapterNear());
 
- const who=postStoryNear();$('interact').innerHTML=canTalk()?currentStop(story).verb.toUpperCase()+'<small>STORY</small>':who?'TALK<small>'+who.toUpperCase()+'</small>':vehicle?'EXIT<small>CAR</small>':phase==='meet'&&dist(player.position,meet)<5.5?'TALK<small>COURIER</small>':closestCar()?.ai?'TAKE CAR<small>ADDS HEAT</small>':'ENTER<small>CAR</small>';$('sprint').innerHTML=(vehicle?'BOOST':'RUN')+'<small>HOLD</small>';$('attack').innerHTML=vehicle?'BRAKE<small>HOLD</small>':'FIGHT<small>TAP</small>';$('explore').textContent=(exploreMode?'CLOSE GUIDE':'EXPLORE CITY')+' · '+discovered.size+'/'+landmarks.length;$('snackQuick').hidden=!(snacks>0&&health<100);$('snackQuick').textContent='SNACK '+snacks;map();}
-function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);if(toasts>0){toasts-=dt;if(toasts<=0)$('toast').classList.remove('show');}let sx=clamp(stick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),-1,1),sy=clamp(stick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),-1,1),fast=boost||keys.has('shift');
+ const who=postStoryNear();const chLabel={sol:'TALK<small>SOL</small>',part:'TAKE<small>PART</small>',return:'DELIVER<small>SOL</small>',rally:'SPREAD<small>THE WORD</small>',gathering:'JOIN<small>GATHERING</small>',finale:'CHOOSE<small>THE BELL</small>'}[chapter.stage];$('interact').innerHTML=chapterNear()&&chLabel?chLabel:canTalk()?currentStop(story).verb.toUpperCase()+'<small>STORY</small>':who?'TALK<small>'+who.toUpperCase()+'</small>':vehicle?'EXIT<small>CAR</small>':phase==='meet'&&dist(player.position,meet)<5.5?'TALK<small>COURIER</small>':closestCar()?.ai?'TAKE CAR<small>ADDS HEAT</small>':'ENTER<small>CAR</small>';$('sprint').innerHTML=(vehicle?'BOOST':'RUN')+'<small>HOLD</small>';$('attack').innerHTML=vehicle?'BRAKE<small>HOLD</small>':'FIGHT<small>TAP</small>';$('explore').textContent=(exploreMode?'CLOSE GUIDE':'EXPLORE CITY')+' · '+discovered.size+'/'+landmarks.length;$('snackQuick').hidden=!(snacks>0&&health<100);$('snackQuick').textContent='SNACK '+snacks;map();}
+function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);if(toasts>0){toasts-=dt;if(toasts<=0)$('toast').classList.remove('show');}let sx=cutscene.active?0:clamp(stick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),-1,1),sy=cutscene.active?0:clamp(stick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),-1,1),fast=!cutscene.active&&(boost||keys.has('shift'));
  hit=Math.max(0,hit-dt*2.5);cooldown=Math.max(0,cooldown-dt);
  if(vehicle){let c=vehicle;let max=fast?24:17;let braking=brake||keys.has('f')||keys.has(' ');c.speed+= (sy*(sy<0?8:15)-c.speed*(Math.abs(sy)<.05?2.8:.65))*dt;if(braking)c.speed*=Math.exp(-8*dt);c.speed=clamp(c.speed,-7,max);if(Math.abs(c.speed)>.25)c.yaw-=sx*1.65*dt*Math.sign(c.speed)*Math.min(1,Math.abs(c.speed)/5);let x=Math.sin(c.yaw)*c.speed*dt,z=Math.cos(c.yaw)*c.speed*dt;let impact=vehicleStep(c,x,z,c.yaw);
  if(impact){let speed=Math.abs(c.speed);c.speed*=.13;if(speed>3&&impactCooldown<=0){impactCount++;lastImpact=impact==='wall'?'wall':'vehicle';impactCooldown=2;notify(impact==='wall'?'Watch the curb':'Bumper impact');if(impact!=='wall'&&speed>7.2&&(phase==='meet'||phase==='heat'))addHeat('Collision reported');}}
@@ -851,13 +1015,20 @@ function visual(dt){
     sign.visible = !onAir && (dist(camera.position,sign.position)>6.7 ||
       (sign.position.z-p.z)*(sign.position.z-camera.position.z)>0);
   }
-  renderRadioWorld({p,stop:phase==='story'?stopId():null,ending:story.endings.at(-1),
+  const chapterStop = phase==='chapter4'
+    ? (cutscene.state.id==='opening' ? 'marina'
+      : ['sol','part','return'].includes(chapter.stage) ? 'market' : 'northline')
+    : null;
+  renderRadioWorld({p,stop:phase==='story'?stopId():chapterStop,
+    ending:['gathering','finale','escape'].includes(chapter.stage)&&phase==='chapter4'
+      ? 'crowd' : story.endings.at(-1),
     time:onAir?performance.now()/1000:gameTime});
+  if(cutscene.active)cutscene.update(dt,camera);
 
   aimShadows({position:sunOffset},dark,realShadow);
-  ring.visible=beacon.visible=diamond.visible=started&&!onAir;
-  const mark=visualTarget(),y=phase==='story'?.51:floorAt(mark.x,mark.z)+.08;
-  const markColor=phase==='story'?0xff725c:phase==='taxi'?0xffd23f:phase==='rush'?0xff9f43:exploreMode&&phase==='meet'?0x52dfd6:serviceTarget&&phase==='meet'?0xbe92ef:0xffca65;
+  ring.visible=beacon.visible=diamond.visible=started&&!onAir&&!cutscene.active;
+  const mark=visualTarget(),y=(phase==='story'||phase==='chapter4')?.51:floorAt(mark.x,mark.z)+.08;
+  const markColor=(phase==='story'||phase==='chapter4')?0xff725c:phase==='taxi'?0xffd23f:phase==='rush'?0xff9f43:exploreMode&&phase==='meet'?0x52dfd6:serviceTarget&&phase==='meet'?0xbe92ef:0xffca65;
   for(const card of cardMarkers){card.mesh.rotation.y+=dt*1.6;card.mesh.position.y=card.y+.18*Math.sin(gameTime*2.2+card.phase);card.mesh.visible=!night.postcards.includes(card.id)&&dist(p,card.mesh.position)<65;}ring.material.color.setHex(markColor);beacon.material.color.setHex(markColor);diamond.material.color.setHex(markColor);ring.position.set(mark.x,y,mark.z);ring.scale.setScalar(1+.12*Math.sin(gameTime*3));beacon.position.set(mark.x,2+y,mark.z);diamond.position.set(mark.x,4.2+y+.3*Math.sin(gameTime*2),mark.z);diamond.rotation.y+=dt;renderer.render(scene,camera);}
 function resize(){graphics.resize();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}window.addEventListener('resize',resize);
 window.addEventListener('orientationchange',resize);
@@ -933,6 +1104,6 @@ window.sunlineState=()=>({playing,phase,gameSeconds:gameTime,graphics:graphics.s
   story:{...story,endings:[...story.endings],screen:storyScreen,relayTime,noteIndex,
     target:phase==='story'?stopId():null,memoryOnly,
     path:guide?.line.map(({x,z})=>({x,z}))||[],canInteract:canTalk()},
-  cash,completed,health,wanted,night:{standing:night.standing,rank:rankFor(night.standing).name,postcards:night.postcards.length,streak:night.streak},sideJob:sideJob?{kind:sideJob.kind,stage:sideJob.stage,time:Math.ceil(sideJob.time)}:null,discovered:[...discovered],snacks,homeOwned,homeActive,paintUnlocked,paintIndex,servicesOpen,serviceTarget:serviceTarget?.id??null,exploreMode,exploreTarget:exploreTarget?.id??null,traffic:cars.filter(c=>c.ai).map(c=>({x:c.g.position.x,z:c.g.position.z,speed:c.speed,axis:c.axis,stop:c.stopReason,taxi:!!c.taxi})),signalNS:Math.floor(gameTime/12)%2===0,heatClear,impactCount,lastImpact,vehicle:!!vehicle,speed:vehicle?vehicle.speed:0,vehicleYaw:vehicle?vehicle.yaw:null,raceIndex,raceTime,position:{x:pos().x,z:pos().z},cameraYaw:yaw,frameDrawCalls:renderer.info.render.calls,
+  cash,completed,health,wanted,night:{standing:night.standing,rank:rankFor(night.standing).name,postcards:night.postcards.length,streak:night.streak},sideJob:sideJob?{kind:sideJob.kind,stage:sideJob.stage,time:Math.ceil(sideJob.time)}:null,chapter:{stage:chapter.stage,endings:[...chapter.endings],rally:[...chapter.rally],timer:Math.ceil(chapterTimer)},cutscene:cutscene.state,discovered:[...discovered],snacks,homeOwned,homeActive,paintUnlocked,paintIndex,servicesOpen,serviceTarget:serviceTarget?.id??null,exploreMode,exploreTarget:exploreTarget?.id??null,traffic:cars.filter(c=>c.ai).map(c=>({x:c.g.position.x,z:c.g.position.z,speed:c.speed,axis:c.axis,stop:c.stopReason,taxi:!!c.taxi})),signalNS:Math.floor(gameTime/12)%2===0,heatClear,impactCount,lastImpact,vehicle:!!vehicle,speed:vehicle?vehicle.speed:0,vehicleYaw:vehicle?vehicle.yaw:null,raceIndex,raceTime,position:{x:pos().x,z:pos().z},cameraYaw:yaw,frameDrawCalls:renderer.info.render.calls,
   frameTriangles:renderer.info.render.triangles, renderRatio:renderer.getPixelRatio(),
   memory:{...renderer.info.memory}});

@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.9 · Night Shift**
+**Version 0.10 · Low Water**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -40,6 +40,17 @@ Tap **Start Exploring → Story → Start story**. Follow the coral arrows on th
 
 The first complete run pays **$400** in all and counts as one completed job. You can replay the whole story and collect both endings. Replays keep your wallet and job count unchanged. Return to the court after the broadcast to see the crowd. After the broadcast, Inez stays on the pier and Sol returns to his market stall — talk to them again and they remember which ending you chose.
 
+## Chapter 4 · Low Water
+
+Finish **Third Bell** (either ending) to unlock Chapter 4 in the journal. The ferry company is scrapping the boat and a museum buyer wants the bell melted down. Sol has a pirate-broadcast plan.
+
+1. **Low water** — The opening cutscene plays on Bayview Pier. Meet Sol at Palm Market.
+2. **The part** — Fetch a transmitter coil from the east depot and bring it back to Sol inside the 75-second tide window, on foot or by car. Miss it and the part returns to the depot for another run.
+3. **Spread the word** — Visit Palm Market, Skyline Gardens and Northline court in any order, then join the night gathering at the court.
+4. **The bell's fate** — Broadcast the rally live and escape the patrol to the safehouse, or sell the bell to the museum for $600. Both endings are recorded; replay the chapter to hear the other. Rewards and City Standing come with each beat, and Inez and Sol remember your choice afterwards.
+
+Cutscenes play with letterbox bars and subtitles while the city keeps moving behind them. **Tap, click, Space or E** advances a line; **SKIP** (or Escape) ends the scene. Camera moves soften if your device prefers reduced motion.
+
 ## Night Shift
 
 The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
@@ -52,7 +63,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing and delivery streak. Existing 0.5–0.8 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak and Chapter 4 progress. Existing 0.5–0.9 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -81,7 +92,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `index.html`, `style.css`, `story.css` and `graphics.css` contain the touch controls, HUD and story sheets.
 - `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
-- `story.js` contains the script, checkpoint rules and Web Audio bells. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
+- `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
 - `actors.js`, `vehicles.js` and `paint-kit.js` generate the people, vehicles and painted geometry. `render-batches.js` groups and culls scenery. `graphics.js` controls picture quality and display settings.
 - `sw.js` and `manifest.webmanifest` support browser installation and offline play.

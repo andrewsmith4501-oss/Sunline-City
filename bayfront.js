@@ -1,6 +1,6 @@
-import * as T from './vendor/three.module.min.js?v=0.9.0';
-import {paintKit,pigment} from './paint-kit.js?v=0.9.0';
-import {pattern} from './city-materials.js?v=0.9.0';
+import * as T from './vendor/three.module.min.js?v=0.10.0';
+import {paintKit,pigment} from './paint-kit.js?v=0.10.0';
+import {pattern} from './city-materials.js?v=0.10.0';
 
 const cream=0xfff1d9,glass=0x205768,copper=0xdf7748,steel=0x526573,teak=0xb68155;
 function makeHull(b,accent) {

@@ -1,4 +1,5 @@
-import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.9.0';
+import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.10.0';
+import {CHAPTER4_OBJECTIVES, CHAPTER4_ENDINGS} from './chapter4.js?v=0.10.0';
 
 // Original cut-paper portraits and a harbor vignette, drawn in the client.
 function picture(subject) {
@@ -41,7 +42,7 @@ function button(action, label, style='primary') {
   return `<button class="story-${style}" data-action="${action}">${label}</button>`;
 }
 
-export function renderJournal({story, screen, active, live, remaining, noteIndex, memoryOnly, landmarks, reward, night}) {
+export function renderJournal({story, screen, active, live, remaining, noteIndex, memoryOnly, landmarks, reward, night, chapter, chapterActive}) {
   const done = story.checkpoint === 'complete';
   const stop = currentStop(story);
   const progress = STOPS.indexOf(stop);
@@ -70,11 +71,33 @@ export function renderJournal({story, screen, active, live, remaining, noteIndex
           <span>${current && live?'Deliver the receiver':entry.objective}</span></div>
           <small>${current?'NEXT':!repeat && entry.reward?'+$'+entry.reward:''}</small></li>`;
       }).join('')}</ol>`;
+    if (chapter) {
+      const obj = CHAPTER4_OBJECTIVES[chapter.stage];
+      const heard = Object.entries(CHAPTER4_ENDINGS)
+        .map(([id,e]) => `<span>${chapter.endings.includes(id)?'✓ '+e.caption:'○ Ending unheard'}</span>`).join('');
+      body += `<p class="story-aside">Chapter 4 · <b>Low Water</b> — ${chapter.stage==='locked'
+        ? 'Finish Third Bell to unlock. The ferry company is coming for the bell.'
+        : (chapter.stage==='available' ? 'The ferry company is coming for the bell. Begin when you’re ready.' : obj.title + '. ' + obj.hint)}</p>` +
+        (chapter.endings.length ? `<div class="ending-log">${heard}</div>` : '');
+    }
     if (night) body += `<p class="story-aside">City standing · <b>${night.rank}</b> (${night.points} pts) · Lost postcards ${night.cards}/${night.total}</p>`;
     if (repeat) body += `<div class="ending-log">${Object.entries(ENDINGS).map(([id,e]) => `<span>${story.endings.includes(id)?'✓ '+e.title:'○ Ending unheard'}</span>`).join('')}</div>`;
     if (repeat && !live && !memoryOnly) status='Rewards already earned';
-    buttons = active ? button('suspend','Free roam','subtle')+button('close','Keep going') :
-      button(done?'replay':'start',done?'Replay story':progress===0?'Start story':'Resume story');
+    if (chapterActive) {
+      buttons = button('ch4-suspend','Free roam','subtle')+button('close','Keep going');
+    } else if (active) {
+      buttons = button('suspend','Free roam','subtle')+button('close','Keep going');
+    } else if (done && chapter && chapter.stage!=='locked') {
+      const label = chapter.stage==='complete' ? 'Replay Chapter 4'
+        : chapter.stage==='available' ? 'Start Chapter 4 · Low Water' : 'Resume Chapter 4';
+      buttons = button('replay','Replay Third Bell','subtle')+button('ch4-start',label);
+    } else if (chapter && chapter.stage!=='locked') {
+      const label = chapter.stage==='complete' ? 'Replay Chapter 4'
+        : chapter.stage==='available' ? 'Start Chapter 4 · Low Water' : 'Resume Chapter 4';
+      buttons = button('start','Resume Third Bell','subtle')+button('ch4-start',label);
+    } else {
+      buttons = button(done?'replay':'start',done?'Replay story':progress===0?'Start story':'Resume story');
+    }
   } else if (screen==='lost' || screen==='miss') {
     const timed = screen==='lost';
     title=timed?'Signal lost':'Off frequency';
@@ -90,6 +113,19 @@ export function renderJournal({story, screen, active, live, remaining, noteIndex
     body=`<p class="story-quote">${final.line}</p>`;
     buttons=button('journal','Journal','subtle')+button('close','Free roam');
     if (!memoryOnly) status = `${reward?'+$'+reward+' · ':''}${story.endings.length}/2 endings · Saved`;
+  } else if (screen==='chapter4-choice') {
+    title='The bell’s fate';
+    eyebrow='Low Water  /  Finale';
+    body=`<div class="radio-intro">${picture('Inez Mora')}<p>“Tower’s hot, court’s listening, and the buyer’s cheque is real. Ring her over the whole district and take our chances — or let her rest behind glass and fix the harbor with the money?”</p></div>
+      <p class="story-aside">Broadcast the rally and the patrol will come. You’ll need the safehouse. The museum pays $600, no questions asked.</p>`;
+    buttons=button('ch4-rally','Broadcast the rally')+button('ch4-museum','Sell to the museum','alternate');
+  } else if (screen==='chapter4-ending') {
+    const end = CHAPTER4_ENDINGS[chapter?.endings.at(-1)] || CHAPTER4_ENDINGS.rally;
+    title=end.title;
+    eyebrow='Low Water  /  Chapter complete';
+    body=`<p class="story-quote">${end.line}</p>`;
+    buttons=button('journal','Journal','subtle')+button('close','Free roam');
+    if (!memoryOnly) status = `${reward?'+$'+reward+' · ':''}${chapter.endings.length}/2 chapter endings · Saved`;
   } else {
     title=stop.speaker;
     eyebrow=`${place(stop.id)}  /  ${stop.role}`;
