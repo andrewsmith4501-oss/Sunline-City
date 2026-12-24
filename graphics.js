@@ -3,15 +3,15 @@ const KEY = 'sunline-video-v1';
 export const TIERS = {
   battery: {
     title: 'Battery', maxRatio: 1, pixels: 510000, detail: 27, actors: 52,
-    cars: 68, scenery: 100, water: 0, description: 'Shorter detail range and a lighter drawing buffer.'
+    cars: 68, scenery: 100, water: 0, shadow: 0, description: 'Shorter detail range and a lighter drawing buffer.'
   },
   balanced: {
     title: 'Balanced', maxRatio: 1.5, pixels: 1090000, detail: 43, actors: 69,
-    cars: 86, scenery: 145, water: 1, description: 'Crisp streets and soft coastal light for everyday play.'
+    cars: 86, scenery: 145, water: 1, shadow: 1024, description: 'Crisp streets, soft shadows and coastal light for everyday play.'
   },
   high: {
     title: 'High', maxRatio: 2, pixels: 2016000, detail: 64, actors: 84,
-    cars: 108, scenery: 180, water: 2, description: 'Longer views, finer reflections and the sharpest picture.'
+    cars: 108, scenery: 180, water: 2, shadow: 2048, description: 'Longer views, finer reflections, sharper shadows and the sharpest picture.'
   }
 };
 const OPTIONS = ['auto',...Object.keys(TIERS)];

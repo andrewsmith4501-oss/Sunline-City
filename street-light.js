@@ -67,12 +67,12 @@ export function makeMovingShadows() {
     if (!roller)cast.push(q);
     return q;
   }
-  function aim(sun,dark) {
+  function aim(sun,dark,real=0) {
     const {x,y,z}=sun.position;
     const direction=Math.atan2(-x,-z);
     const depth=1.56+Math.min(2.56,1.35*Math.hypot(x,z)/y)*(1-dark*.82);
     const origin=depth*(.5-42/192);
-    person.opacity=.87-.15*dark;
+    person.opacity=(.87-.15*dark)*(1-real*.5);car.opacity=1-real*.45;
     for(const q of cast){
       if(!q.visible||!q.parent.visible)continue;
       const angle=direction-q.parent.rotation.y;
@@ -93,7 +93,7 @@ export function makeStreetLight() {
   ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.scale(k,k);ctx.translate(122,122);
   const texture=new T.CanvasTexture(canvas);
-  const night={value:0};
+  const night={value:0},realShadow={value:0};
   const lamps=[], contacts=[];
   function building(x,z,w,d,h) {
     const l=x-w/2,r=x+w/2,b=z-d/2,f=z+d/2;
@@ -149,7 +149,7 @@ export function makeStreetLight() {
       m.customProgramCacheKey=()=> 'sunline-ground-light-v1';
       m.onBeforeCompile=shader=>{
         shader.uniforms.sunlineStreet={value:texture};
-        shader.uniforms.sunlineNight=night;
+        shader.uniforms.sunlineNight=night;shader.uniforms.sunlineReal=realShadow;
         shader.vertexShader='varying vec2 streetUV;\n'+shader.vertexShader.replace('#include <project_vertex>',`
           vec4 streetP=vec4(transformed,1.);
           #ifdef USE_INSTANCING
@@ -161,15 +161,15 @@ export function makeStreetLight() {
         shader.fragmentShader=`
           varying vec2 streetUV;
           uniform sampler2D sunlineStreet;
-          uniform float sunlineNight;
+          uniform float sunlineNight,sunlineReal;
         `+shader.fragmentShader.replace('#include <opaque_fragment>',`
           vec3 urban=texture2D(sunlineStreet,streetUV).rgb;
-          float density=urban.r*(1.-sunlineNight*.75)+urban.g*.72;
+          float density=urban.r*(1.-sunlineNight*.75)*(1.-sunlineReal*.55)+urban.g*.72;
           outgoingLight*=mix(vec3(1.),vec3(.35,.49,.68),clamp(density,0.,1.));
           outgoingLight+=diffuseColor.rgb*vec3(1.64,1.07,.40)*urban.b*sunlineNight;
           #include <opaque_fragment>`);
       };
     }
   }
-  return {building,palm,lamp,finish,apply,light(t){night.value=t;}};
+  return {building,palm,lamp,finish,apply,light(t,real=0){night.value=t;realShadow.value=real;}};
 }

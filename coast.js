@@ -194,7 +194,7 @@ export function createCoast({scene,sun,hemi,rim}) {
     sun.position.set(-azimuth*56,49+Math.max(0,day)*73,azimuth*88-30);
     scene.background.copy(values.haze.value);
     scene.fog.color.copy(values.haze.value);
-    scene.fog.density=.0057+dark*.0029;
+    scene.fog.density=.0043+dark*.0024;
     return dark;
   }
   return {position,update,get hour(){return hour;},get dark(){return values.dark.value;}};

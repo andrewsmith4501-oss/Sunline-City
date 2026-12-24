@@ -14,7 +14,7 @@ function map(canvas,repeat=1) {
   texture.colorSpace=T.SRGBColorSpace;
   texture.wrapS=texture.wrapT=T.RepeatWrapping;
   texture.repeat.set(repeat,repeat);
-  texture.anisotropy=3;
+  texture.anisotropy=8;
   return texture;
 }
 function noise(ctx,rng,amount,alpha,scale=2) {
