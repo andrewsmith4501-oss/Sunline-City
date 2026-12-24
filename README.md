@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.8 · Golden Hour**
+**Version 0.9 · Night Shift**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -38,11 +38,21 @@ Tap **Start Exploring → Story → Start story**. Follow the coral arrows on th
 2. **Open frequency** — Use the Sunspire Tower console. Play the three notes in the order shown to earn $125. The light sequence and numbered controls work with the bells muted. A missed note allows an immediate retry.
 3. **Last crossing** — Pick up the receiver at Skyline Gardens. You have 55 seconds of game time to reach Northline Park on foot. Sprint along the street grid or drive and get out at the court. If the signal drops, retry at the Gardens or continue later. Choose a broadcast for the crowd to earn $175.
 
-The first complete run pays **$400** in all and counts as one completed job. You can replay the whole story and collect both endings. Replays keep your wallet and job count unchanged. Return to the court after the broadcast to see the crowd.
+The first complete run pays **$400** in all and counts as one completed job. You can replay the whole story and collect both endings. Replays keep your wallet and job count unchanged. Return to the court after the broadcast to see the crowd. After the broadcast, Inez stays on the pier and Sol returns to his market stall — talk to them again and they remember which ending you chose.
+
+## Night Shift
+
+The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
+
+- **Lost postcards** — Twelve glowing cards are tucked around the pier, market, gardens, court and streets. Walk into one to read a line from the night shift, earn $25 and add it to your count in the HUD and journal.
+- **Taxi fares** — Get in any car and tap **Taxi Fare** (or press **T**). Stop beside the yellow marker to pick up a passenger, then stop at their destination before the timer runs out. Pay scales with distance, with a tip for time to spare. Let the clock expire and the passenger walks — no other penalty.
+- **Delivery Rush** — Tap **Delivery Rush** (or press **P**) on foot or in a car. Collect the parcel at the orange marker and deliver it across the district. Fast finishes pay a bonus, and consecutive deliveries build a streak multiplier. A missed timer resets the streak.
+- **City Standing** — Story beats, jobs, discoveries and postcards earn standing points. Climb from Visitor to Local, Harbor Friend, Night Shift and Night Shift Legend; each rank above Visitor adds +5% to taxi and delivery pay (up to +20%). Your rank shows in the HUD and journal. Saves from earlier versions keep credit for endings, discoveries and completed jobs.
+- **Street life** — Pedestrians near you occasionally share a line about the harbor, the market and the third bell.
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings and bell setting. Existing 0.5 and 0.6 saves load directly. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing and delivery streak. Existing 0.5–0.8 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -59,6 +69,8 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | Street circuit | Street Circuit in a parked car | R |
 | Discovery guide | Explore City | G |
 | City services | City Services | M |
+| Taxi fare (in a car) | Taxi Fare | T |
+| Delivery Rush | Delivery Rush | P |
 | Eat a snack when hurt | Snack | H |
 | Pause or close menu | Pause or × | Escape |
 
@@ -68,6 +80,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 
 - `index.html`, `style.css`, `story.css` and `graphics.css` contain the touch controls, HUD and story sheets.
 - `game.js` handles city generation, movement, collisions, traffic, patrols, saves, missions and the camera.
+- `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the script, checkpoint rules and Web Audio bells. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
 - `actors.js`, `vehicles.js` and `paint-kit.js` generate the people, vehicles and painted geometry. `render-batches.js` groups and culls scenery. `graphics.js` controls picture quality and display settings.
