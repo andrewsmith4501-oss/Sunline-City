@@ -1,4 +1,4 @@
-import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.7.1';
+import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.8.0';
 
 // Original cut-paper portraits and a harbor vignette, drawn in the client.
 function picture(subject) {

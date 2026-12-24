@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.7 · Harbor Light**
+**Version 0.8 · Golden Hour**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
