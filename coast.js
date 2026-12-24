@@ -90,10 +90,10 @@ void main(){
   float glitter=max(dot(reflected,diskDir),0.);
   float shine=pow(glitter,290.)+pow(glitter,54.)*.18;
   vec3 base=mix(shallows,deep,smoothstep(.4,33.,shore+ripple*3.))*max(.5,.96+.27*ripple);
-  vec3 color=mix(base,skyGradient(reflected),fresnel*.82)+diskColor*shine*mix(1.35,.48,dark);
+  vec3 color=mix(base,skyGradient(reflected),fresnel*.82)+diskColor*shine*mix(1.35,.48,dark)*mix(1.,.3,smoothstep(40.,180.,distanceToEye));
   float line=shore+.53*sin(point.x*.29+t)+.5*ripple+.36*sin(2.*t);
   float foam=(1.-smoothstep(.08,.62,abs(line-1.)))+(1.-smoothstep(.03,.19,abs(line-3.4)))*.3;
-  color=mix(color,mix(vec3(.79,.96,.93),vec3(.06,.16,.22),dark),foam*.62);
+  color=mix(color,mix(vec3(.79,.96,.93),vec3(.06,.16,.22),dark),foam*.62*(1.-smoothstep(55.,165.,distanceToEye)));
   color=mix(color,haze,smoothstep(40.,270.,distanceToEye)*.94);
   gl_FragColor=vec4(color,1.);
   #include <colorspace_fragment>

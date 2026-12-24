@@ -63,7 +63,7 @@ export function makeMovingShadows() {
   function attach(g,w,d) {
     const roller=w>2;
     const q=new T.Mesh(quad,roller?car:person);
-    q.position.y=.036;q.position.z=.06;q.scale.set(w,1,d);g.add(q);
+    q.position.y=.085;q.position.z=.06;q.scale.set(w,1,d);g.add(q);
     if (!roller)cast.push(q);
     return q;
   }

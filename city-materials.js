@@ -118,10 +118,10 @@ export function makeFacades(scene) {
     const g=groups[style],a=x-width/2,b=x+width/2,c=z-depth/2,d=z+depth/2;
     const bottom=h>6?3.05:.46,top=h-.16;
     if (top-bottom<1.25) return;
-    wall(g,a,d+.028,b,d+.028,bottom,top,idx);
-    wall(g,b,c-.028,a,c-.028,bottom,top,idx+1);
-    wall(g,b+.028,d,b+.028,c,bottom,top,idx+2);
-    wall(g,a-.028,c,a-.028,d,bottom,top,idx+3);
+    wall(g,a,d+.055,b,d+.055,bottom,top,idx);
+    wall(g,b,c-.055,a,c-.055,bottom,top,idx+1);
+    wall(g,b+.055,d,b+.055,c,bottom,top,idx+2);
+    wall(g,a-.055,c,a-.055,d,bottom,top,idx+3);
   }
   function finish() {
     groups.forEach((g,i)=>{
