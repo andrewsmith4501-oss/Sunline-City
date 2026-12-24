@@ -2,7 +2,7 @@
 // The guide only suggests a path. It never moves or steers the player.
 const entries = {
   marina: [-25, -108], market: [-54, -72], spire: [18, 0],
-  gardens: [54, 36], northline: [-90, 72]
+  gardens: [54, 36], northline: [-90, 72], depot: [72, 72], safehouse: [-72, 72]
 };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const length = points => points.slice(1).reduce((n, p, i) => n + distance(points[i], p), 0);
