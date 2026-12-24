@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.11.0';
+import * as T from './vendor/three.module.min.js?v=0.12.0';
 
 // A deterministic 64 KiB tile feeds the cloud, ripple and star shaders.
 function noiseTile() {

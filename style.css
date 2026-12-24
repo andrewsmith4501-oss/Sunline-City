@@ -30,3 +30,7 @@ html,body{touch-action:pan-y}.service-sheet button{touch-action:pan-y}#snackQuic
 @media(max-height:520px){#taxi,#rush{padding:6px 9px}}
 @media(max-height:360px){#taxi,#rush{font-size:8px;padding:4px 6px;white-space:nowrap}}
 .stats #standing{letter-spacing:.04em;line-height:1.45;white-space:normal}
+
+/* Door transition fade (Open Doors interiors). */
+#fade{position:absolute;inset:0;background:#060d12;opacity:0;pointer-events:none;transition:opacity .24s ease;z-index:8}
+#fade.on{opacity:1}

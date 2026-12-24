@@ -1,5 +1,5 @@
-import * as T from './vendor/three.module.min.js?v=0.11.0';
-import {paintKit} from './paint-kit.js?v=0.11.0';
+import * as T from './vendor/three.module.min.js?v=0.12.0';
+import {paintKit} from './paint-kit.js?v=0.12.0';
 
 const tire=0x1d2630,alloy=0xc0c3bb,chrome=0xe7dfc8,black=0x101c28,trim=0x3d4651;
 const clear=0xffffff,blue=0x234a63;
