@@ -118,6 +118,7 @@ export function createAmbience() {
     else if (name === 'thud') burst(120, 0.22, 0.3, 'lowpass');
     else if (name === 'crash') { burst(300, 0.3, 0.32); chirp(420, 90, 0.35, 0.12); }
     else if (name === 'jump') { chirp(500, 1100, 0.4, 0.03); burst(900, 0.5, 0.02, 'highpass'); }
+    else if (name === 'splash') { burst(1400, 0.45, 0.09, 'highpass'); burst(700, 0.35, 0.05); }
   }
   // state: {playing, speed (vehicle m/s or null), moving, running, dark, beach (0..1 nearness)}
   function update(dt, s) {
@@ -137,22 +138,28 @@ export function createAmbience() {
     const driving = s.speed !== null;
     set(engineGain.gain, on && driving ? 0.05 + Math.min(0.075, Math.abs(s.speed) * 0.0032) : 0);
     if (driving) {
-      // Bikes rev higher and buzzier than cars.
-      const type = s.bike ? 'square' : 'sawtooth';
+      // Each vehicle family has its own voice: boat low and throaty,
+      // jet ski a high whine, bike buzzy, car in between.
+      const kind = s.craft || (s.bike ? 'bike' : 'car');
+      const type = kind === 'bike' || kind === 'jetski' ? 'square' : 'sawtooth';
       if (engineOsc.type !== type) engineOsc.type = type;
-      const rpm = s.bike ? 92 + Math.abs(s.speed) * 13
+      const rpm = kind === 'jetski' ? 118 + Math.abs(s.speed) * 11
+        : kind === 'bike' ? 92 + Math.abs(s.speed) * 13
+        : kind === 'boat' ? 46 + Math.abs(s.speed) * 5.2
         : 56 + Math.abs(s.speed) * 8.5;
       engineOsc.frequency.setTargetAtTime(rpm, ctx.currentTime, 0.08);
       engineSub.frequency.setTargetAtTime(rpm / 2, ctx.currentTime, 0.08);
       engineFilter.frequency.setTargetAtTime(
-        (s.bike ? 520 : 360) + Math.abs(s.speed) * (s.bike ? 72 : 46),
+        (kind === 'jetski' ? 640 : kind === 'bike' ? 520 : kind === 'boat' ? 300 : 360) +
+        Math.abs(s.speed) * (kind === 'jetski' ? 66 : kind === 'bike' ? 72 : kind === 'boat' ? 34 : 46),
         ctx.currentTime, 0.1);
     }
     if (s.playing && !driving && s.moving) {
       stepTimer -= dt;
       if (stepTimer <= 0) {
         stepSide ^= 1;
-        burst(stepSide ? 340 : 270, 0.09, 0.05);
+        if (s.swimming) burst(1100, 0.16, 0.028, 'highpass'); // swim strokes
+        else burst(stepSide ? 340 : 270, 0.09, 0.05);
         stepTimer = s.running ? 0.31 : 0.44;
       }
     } else stepTimer = 0.08;

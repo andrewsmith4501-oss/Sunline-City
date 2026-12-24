@@ -21,6 +21,9 @@ export const BRIDGES = [
 export const DOCKS = [
   [-32, -138, -18, -118],    // Bayview Pier (existing)
   [282, -142, 318, -118],    // Eastport Marina dock
+  [388, -117, 404, -107],    // Lighthouse Point dock (0.14)
+  [57, 244, 63, 255],        // South Shore dock (0.14)
+  [-183, -32, -177, -18],    // West Bay dock (0.14)
 ];
 // Axis-aligned road segments [x1, z1, x2, z2, width].
 export const ROADS = [
@@ -58,8 +61,8 @@ const inRect = (x, z, [x0, z0, x1, z1], r = 0) =>
 // z=-131; past the boardwalk (z<-127) only the docks carry you, and
 // only on foot / on a bike (r<0.7) — cars stay off the piers.
 function inUnion(x, z, r) {
-  if (z < -131) return r < 0.7 && DOCKS.some(d => inRect(x, z, d));
-  if (z < -127 && DOCKS.some(d => inRect(x, z, d))) return r < 0.7;
+  if (DOCKS.some(d => inRect(x, z, d))) return r < 0.7;
+  if (z < -131) return false;
   if (BRIDGES.some(b => inRect(x, z, b))) return true;
   return LAND.some(rect => inRect(x, z, rect));
 }
@@ -94,6 +97,12 @@ export function roadNodes() {
   return nodes;
 }
 export function districtAt(x, z) {
+  // Open water (0.14): boating and swimming get their own districts.
+  if (x > 164 && x < 196 && z < -58 && z > -134) return 'THE CANAL';
+  if (z < -140) return x > 205 ? 'EASTPORT CHANNEL' : x < -130 ? 'WEST BAY' : 'SUNLINE BAY';
+  if (z > 252) return 'SOUTH SEA';
+  if (x > 398) return 'EAST CHANNEL';
+  if (x < -338) return 'WEST BAY';
   if (x > 205 && z < 60) return z < -96 ? 'EASTPORT MARINA' : 'EASTPORT';
   if (x < -130 && z > 150) return 'SUNLINE FIELD';
   if (x < -130) return 'WEST SHORE';

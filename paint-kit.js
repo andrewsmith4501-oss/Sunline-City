@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.13.0';
+import * as T from './vendor/three.module.min.js?v=0.14.0';
 
 // Model small painted props as indexed, flat-shaded faces. A finished object
 // consumes one material and one geometry regardless of its number of colours.

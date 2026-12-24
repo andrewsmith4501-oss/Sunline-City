@@ -1,5 +1,5 @@
-import {paintKit,pigment} from './paint-kit.js?v=0.13.0';
-import {pattern} from './city-materials.js?v=0.13.0';
+import {paintKit,pigment} from './paint-kit.js?v=0.14.0';
+import {pattern} from './city-materials.js?v=0.14.0';
 
 // Banded, gently leaning trunks and two whorls of split fronds. A six-blade
 // silhouette replaces individual leaflets when the gaps are smaller than a pixel.

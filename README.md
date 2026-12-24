@@ -1,6 +1,6 @@
 # Sunline City
 
-**Version 0.13 · Two Wheels**
+**Version 0.14 · High Water**
 
 An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
 
@@ -76,9 +76,19 @@ Motorcycles are parked all over the island — the marina, Palm Market, downtown
 
 Three stunt ramps (yellow triangles on the minimap) launch you airborne: the **Pier Ramp** on Bayview Pier, the **Eastport Dock Ramp**, and the **Farm Hill Ramp** east of Larkspur Farm. Clean long jumps earn City Standing (and $40 past 20 m); land leaned over or come down too hard and you will be thrown. Your best jump distance is saved.
 
-The whole island is traversable: district seams, beaches, canal banks, fields and block alleys no longer hide invisible walls — only visible buildings and props, deep water and the island edge stop you (a reachability test guards this).
+The whole island is traversable: district seams, beaches, canal banks, fields and block alleys no longer hide invisible walls — only visible buildings and props stop you on land — and since High Water, deep water is swimmable (reachability tests guard both).
 
 Delivery Rush and the Street Circuit both run on a bike — the circuit clock does not care how many wheels you bring. Taxi passengers still need a car. The garage repaint works on bikes too, and the patrol chases two wheels exactly like four.
+
+## High Water
+
+The water is open. **Motorboats and jet skis** are moored all around the island — Bayview and Eastport marinas, Lighthouse Point dock, the canal, the beaches, the west bay and the south shore (cyan markers on the minimap). Walk or swim up and tap **Board** / **Ride** (or press **E**); you stay visible at the helm or astride the ski. Hulls ride the same swell as the water shader, throw a wake and bow spray, and show red/green/white navigation lights at night. The speedometer reads knots.
+
+A motorboat is steady and roomy (about 26 knots, 32 on boost); a jet ski is quicker and faster (33/45 knots) but only turns under throttle, leans hard, and throws you clear if you hit something fast. Shallows slow you before the beach stops you — ground on the sand and you reverse off or step ashore. The canal bridge now arches: a jet ski fits underneath (duck!), a motorboat does not and stays at the canal mouth. Sail too far out and the open-sea current pushes you back toward Sunline with a warning, never a silent wall.
+
+**Swimming** works everywhere: walk off a beach, pier or canal bank and you swim (hold **Run** for a faster stroke). Every shore, beach and dock edge is a climb-out, and you can board a boat straight from the water, so you can never be stranded. Wanted on the water, the **harbor patrol boat** comes for you instead of the road patrol — break away before it boards you.
+
+**Harbor Run** (job button, or **Y**) is the water job: round a course of glowing buoys against the clock — the Bayview Run (finishing up the canal on a jet ski), the Eastport Run, or the long Round the Island. Pay scales with distance, time to spare and your Harbor Run streak. Taxi passengers and parcels still travel by road.
 
 ## Night Shift
 
@@ -92,7 +102,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors and best bike jump. Existing 0.5–0.12 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors, best bike jump and Harbor Run streak/best. Existing 0.5–0.13 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -109,7 +119,8 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | Street circuit | Street Circuit in a parked car | R |
 | Discovery guide | Explore City | G |
 | City services | City Services | M |
-| Taxi fare (in a car, not on a bike) | Taxi Fare | T |
+| Taxi fare (in a car, not on a bike or boat) | Taxi Fare | T |
+| Harbor Run (in a boat or jet ski) | Harbor Run | Y |
 | Delivery Rush | Delivery Rush | P |
 | Eat a snack when hurt | Snack | H |
 | Pause or close menu | Pause or × | Escape |
@@ -123,6 +134,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `island.js` holds the Big Island geography (land, roads, bridges, districts, minimap projection) as pure data for tests.
 - `interiors.js` holds the Open Doors registry, room building, purchase logic and save parsing.
 - `motorcycles.js` holds the Two Wheels handling/jump math, bike and ramp placement, and the primitive bike art.
+- `watercraft.js` holds the High Water water/physics math, craft and buoy placement, Harbor Run courses and the primitive boat/jet-ski art.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
 - `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
@@ -201,4 +213,4 @@ The [three-chapter campaign](#third-bell) introduced Inez Mora, Sol Venn, a jour
 
 ## Limits and development
 
-This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. Interiors are single-room dollhouse spaces, and there is no multiplayer, real-world map, native store package or cloud save. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.
+This is an early single-player prototype covering a compact district. Characters have simple animations and traffic uses local steering. Interiors are single-room dollhouse spaces, swimming has no stamina or diving, and there is no multiplayer, real-world map, native store package or cloud save. WebGL speed depends on the device. See [the roadmap](ROADMAP.md) for priorities and release checks.

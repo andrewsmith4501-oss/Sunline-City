@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#152c39">
   <meta name="description" content="Sunline City, an original coastal open-world game. Drive, explore and follow the last ferry in Third Bell.">
-  <link rel="manifest" href="./manifest.webmanifest?v=0.13.0">
-  <link rel="icon" href="./icon.svg?v=0.13.0">
-  <link rel="stylesheet" href="./style.css?v=0.13.0">
-  <link rel="stylesheet" href="./story.css?v=0.13.0">
-  <link rel="stylesheet" href="./graphics.css?v=0.13.0">
+  <link rel="manifest" href="./manifest.webmanifest?v=0.14.0">
+  <link rel="icon" href="./icon.svg?v=0.14.0">
+  <link rel="stylesheet" href="./style.css?v=0.14.0">
+  <link rel="stylesheet" href="./story.css?v=0.14.0">
+  <link rel="stylesheet" href="./graphics.css?v=0.14.0">
   <title>Sunline City</title>
 </head>
 <body>
@@ -18,7 +18,7 @@
   <div id="vignette" aria-hidden="true"></div>
   <div id="fade" aria-hidden="true"></div>
   <header class="hud">
-    <div class="identity"><small>OPEN-WORLD PROTOTYPE / 0.13</small><b>SUNLINE <span>CITY</span></b><div id="district">BAYVIEW • 17:42</div></div>
+    <div class="identity"><small>OPEN-WORLD PROTOTYPE / 0.14</small><b>SUNLINE <span>CITY</span></b><div id="district">BAYVIEW • 17:42</div></div>
     <div class="stats">
       <div id="money">$0</div><div id="wanted" aria-label="Wanted level">☆☆☆☆☆</div>
       <div class="health"><i id="hp"></i></div><small id="mode">ON FOOT</small><small id="standing">VISITOR · ✉ 0/12</small>
@@ -32,6 +32,7 @@
     <button id="services">CITY SERVICES</button>
     <button id="taxi">TAXI FARE</button>
     <button id="rush">DELIVERY RUSH</button>
+    <button id="harbor">HARBOR RUN</button>
   </div>
   <div id="game-tools">
     <button id="story" aria-label="Story journal" aria-keyshortcuts="J">
@@ -77,9 +78,9 @@
   <div id="overlay">
     <span id="cache-label" role="status">Preparing offline play</span>
     <div class="panel">
-      <div class="eyebrow">A COASTAL OPEN WORLD · 0.13</div>
+      <div class="eyebrow">A COASTAL OPEN WORLD · 0.14</div>
       <h1>SUNLINE<br><em>CITY</em></h1>
-      <p>Catch the last ferry broadcast in <strong>Third Bell</strong>, work the <strong>Night Shift</strong>, return for <strong>Chapter 4 · Low Water</strong>, step inside the island’s shops and homes in <strong>Open Doors</strong>, and ride the island on two wheels in <strong>Two Wheels</strong>.</p>
+      <p>Catch the last ferry broadcast in <strong>Third Bell</strong>, work the <strong>Night Shift</strong>, return for <strong>Chapter 4 · Low Water</strong>, step inside the island’s shops and homes in <strong>Open Doors</strong>, ride the island on two wheels in <strong>Two Wheels</strong>, and take to the water in <strong>High Water</strong> — boats, jet skis, swimming and Harbor Run buoy races.</p>
       <div class="launch-controls">
         <button id="start">START EXPLORING <span>→</span></button>
         <button id="graphics-open" aria-label="Graphics settings">Graphics<span id="quality-name">Auto</span></button>
@@ -121,6 +122,6 @@
   </dialog>
   <div id="error" role="alert" hidden></div>
 </main>
-<script type="module" src="./game.js?v=0.13.0"></script>
+<script type="module" src="./game.js?v=0.14.0"></script>
 </body>
 </html>

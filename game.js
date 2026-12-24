@@ -1,26 +1,27 @@
-import * as T from './vendor/three.module.min.js?v=0.13.0';
-import {vehicleArt} from './vehicles.js?v=0.13.0';
-import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.13.0';
-import {makeFrontages} from './frontages.js?v=0.13.0';
-import {createPlants} from './plants.js?v=0.13.0';
-import {createBayfront} from './bayfront.js?v=0.13.0';
-import {createGraphics} from './graphics.js?v=0.13.0';
-import {createCoast,worldHour,clockText} from './coast.js?v=0.13.0';
-import {makeFacades,groundSurfaces} from './city-materials.js?v=0.13.0';
-import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.13.0';
-import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.13.0';
-import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.13.0';
-import {renderJournal} from './story-ui.js?v=0.13.0';
-import {planStreets, makeChevrons} from './story-guide.js?v=0.13.0';
-import {makeStoryWorld} from './story-world.js?v=0.13.0';
-import {createAmbience} from './ambience.js?v=0.13.0';
-import {createAtmosphere} from './atmosphere.js?v=0.13.0';
-import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.13.0';
-import {CUTSCENES,RALLY_SPOTS,CHAPTER4_OBJECTIVES,chapterUnlocked,readChapter4,advanceChapter} from './chapter4.js?v=0.13.0';
-import {createCutscenePlayer} from './cutscenes.js?v=0.13.0';
-import {LAND,BRIDGES,ROADS,RUNWAY,landAt,districtAt,mapProject,roadNodes,ISLAND_LANDMARKS} from './island.js?v=0.13.0';
-import {INTERIORS,interiorById,standPoint,spawnPoint,exitPoint,npcPoint,localToWorld,roomOrigin,interiorCanMove,applyPurchase,readInteriorSave,createInteriors} from './interiors.js?v=0.13.0';
-import {BIKE,BIKE_SPOTS,RAMPS,bikeTurnRate,bikeLean,bikeWheelie,launchVy,jumpScore,landingQuality,crashDamage,readBikeSave,rampHit,createMotorcycles} from './motorcycles.js?v=0.13.0';
+import * as T from './vendor/three.module.min.js?v=0.14.0';
+import {vehicleArt} from './vehicles.js?v=0.14.0';
+import {makeActors,animatePerson as anim,detailPerson} from './actors.js?v=0.14.0';
+import {makeFrontages} from './frontages.js?v=0.14.0';
+import {createPlants} from './plants.js?v=0.14.0';
+import {createBayfront} from './bayfront.js?v=0.14.0';
+import {createGraphics} from './graphics.js?v=0.14.0';
+import {createCoast,worldHour,clockText} from './coast.js?v=0.14.0';
+import {makeFacades,groundSurfaces} from './city-materials.js?v=0.14.0';
+import {makeStreetLight,makeMovingShadows,floorAt} from './street-light.js?v=0.14.0';
+import {mergePaintedParts,buildDistrict} from './render-batches.js?v=0.14.0';
+import {STOPS, CALL, RELAY_SECONDS, currentStop, readStory, advance, replay, makeBells} from './story.js?v=0.14.0';
+import {renderJournal} from './story-ui.js?v=0.14.0';
+import {planStreets, makeChevrons} from './story-guide.js?v=0.14.0';
+import {makeStoryWorld} from './story-world.js?v=0.14.0';
+import {createAmbience} from './ambience.js?v=0.14.0';
+import {createAtmosphere} from './atmosphere.js?v=0.14.0';
+import {POSTCARDS,rankFor,deriveStanding,readNightShift,farePay,fareSeconds,deliveryPay,deliverySeconds,PASSENGERS,STREET_LINES,postStoryLines} from './night-shift.js?v=0.14.0';
+import {CUTSCENES,RALLY_SPOTS,CHAPTER4_OBJECTIVES,chapterUnlocked,readChapter4,advanceChapter} from './chapter4.js?v=0.14.0';
+import {createCutscenePlayer} from './cutscenes.js?v=0.14.0';
+import {LAND,BRIDGES,ROADS,RUNWAY,landAt,districtAt,mapProject,roadNodes,ISLAND_LANDMARKS} from './island.js?v=0.14.0';
+import {INTERIORS,interiorById,standPoint,spawnPoint,exitPoint,npcPoint,localToWorld,roomOrigin,interiorCanMove,applyPurchase,readInteriorSave,createInteriors} from './interiors.js?v=0.14.0';
+import {BIKE,BIKE_SPOTS,RAMPS,bikeTurnRate,bikeLean,bikeWheelie,launchVy,jumpScore,landingQuality,crashDamage,readBikeSave,rampHit,createMotorcycles} from './motorcycles.js?v=0.14.0';
+import {CRAFT,CRAFT_SPOTS,HARBOR_COURSES,waveHeight,waterAt,rawSolidAt,swimStepOk,boatCanFloat,shallowFactor,inCanalBridge,outOfBounds,stepCraft,knots,hullDamage,courseBuoys,courseDistance,harborSeconds,harborPay,readBoatSave,createWatercraft,WATER_LEVEL} from './watercraft.js?v=0.14.0';
 
 const $=id=>document.getElementById(id);
 let renderer;
@@ -218,7 +219,7 @@ function field(x,z,w,d,idx){
 function buildIsland(){
   // Land base, canal water, extended beach/boardwalk/rail.
   for(const [x0,z0,x1,z1] of LAND)box(x1-x0,1,z1-z0,(x0+x1)/2,-.54,(z0+z1)/2,palette.grass);
-  box(20,.5,72,180,-.5,-96,palette.water);
+  box(20,.5,72,180,-.72,-96,palette.water); // canal surface at sea level
   box(255,.3,17,262.5,-.12,-123.5,palette.sand);
   box(265,.4,5,257.5,.1,-116,palette.sidewalk);
   for(let i=-120;i<=384;i+=4){
@@ -257,15 +258,42 @@ function buildIsland(){
     }
   }
   for(const [x0,z0,x1,z1] of BRIDGES){
-    box(x1-x0,.35,z1-z0,(x0+x1)/2,.175,(z0+z1)/2,palette.asphalt);
-    for(const side of [-1,1]){
-      const z=(z0+z1)/2+side*((z1-z0)/2-.3);
-      ib('bridgeRail',unit,railMat,(x0+x1)/2,1.15,z,x1-x0,.12,.12);
-      for(let x=x0+1;x<x1;x+=3.5)ib('bridgePost',unit,railMat,x,.75,z,.12,.85,.12);
-      obstacle((x0+x1)/2,z,x1-x0,.4,1.2);
+    const arch=z0<-100; // canal bridge arches so a jet ski fits under (0.14)
+    if(arch){
+      const segs=14;
+      for(let i=0;i<segs;i++){
+        const x=x0+(i+.5)*(x1-x0)/segs,y=floorAt(x,(z0+z1)/2);
+        const slope=Math.atan(1.18*Math.PI/28*Math.cos(Math.PI*(x-166)/28));
+        ib('bridgeDeck',unit,palette.asphalt,x,y-.17,(z0+z1)/2,
+          (x1-x0)/segs+.18,.35,z1-z0,0,slope);
+        for(const side of [-1,1]){
+          const z=(z0+z1)/2+side*((z1-z0)/2-.3);
+          ib('bridgeRail',unit,railMat,x,y+.82,z,(x1-x0)/segs+.1,.12,.12,0,slope);
+          ib('bridgePost',unit,railMat,x,y+.4,z,.12,.85,.12);
+        }
+      }
+      for(const side of [-1,1])
+        obstacle((x0+x1)/2,(z0+z1)/2+side*((z1-z0)/2-.3),x1-x0,.4,2.4);
+    }else{
+      box(x1-x0,.35,z1-z0,(x0+x1)/2,.175,(z0+z1)/2,palette.asphalt);
+      for(const side of [-1,1]){
+        const z=(z0+z1)/2+side*((z1-z0)/2-.3);
+        ib('bridgeRail',unit,railMat,(x0+x1)/2,1.15,z,x1-x0,.12,.12);
+        for(let x=x0+1;x<x1;x+=3.5)ib('bridgePost',unit,railMat,x,.75,z,.12,.85,.12);
+        obstacle((x0+x1)/2,z,x1-x0,.4,1.2);
+      }
     }
-    for(const x of [172,188])box(1.6,1.4,z1-z0-1,x,-.35,(z0+z1)/2,parkStone);
+    for(const x of [172,188])box(1.6,1.7,z1-z0-1,x,-.15,(z0+z1)/2,parkStone);
   }
+  // Small docks for the 0.14 watercraft: lighthouse, south shore, west bay.
+  box(16,.4,10,396,.18,-112,matte(0xa87c50));
+  box(6,.4,11,60,.18,249.5,matte(0xa87c50));
+  box(6,.4,14,-180,.18,-25,matte(0xa87c50));
+  for(const [x,z] of [[390,-116],[398,-116],[404,-116],[390,-108],[398,-108],[404,-108],
+      [58,246],[62,246],[58,254],[62,254],[-182,-31],[-178,-31],[-182,-20],[-178,-20]])
+    ib('pierPost',cylGeo,palette.wood,x,-.2,z,.18,1.4,.18);
+  sign('HARBOR RUN',6,1.05,8,3.1,-114.8);
+  sign('HARBOR RUN',6,1.05,284,3.1,-114.8);
   entrySign('EASTPORT',7,222,-114.5);
   sign('CANAL COAST',6.4,1.1,150,3.4,-100);
   // Eastport: smaller grid town, shops on Main Street (z=-54 row).
@@ -413,6 +441,28 @@ const bikes=BIKE_SPOTS.map(([x,z,yaw,place],i)=>{
   radius:BIKE.radius,halfL:BIKE.halfLength,halfW:BIKE.halfWidth};
  cars.push(b);return b;});
 for(const r of RAMPS)bikeArt.rampMesh(r,floorAt(r.x,r.z));
+// High Water (0.14): boats and jet skis live outside the cars array
+// (traffic AI never touches them); the vehicle pointer can still hold
+// one, with boat:true branching handling, camera, HUD and jobs.
+const boatArt=createWatercraft({T,scene,movingShadow,mat});
+const boats=CRAFT_SPOTS.map(([kind,x,z,yaw,place],i)=>{
+ const art=boatArt.make(kind,i);art.g.position.set(x,WATER_LEVEL,z);art.g.rotation.y=yaw;
+ return {g:art.g,yaw,speed:0,vx:0,vz:0,ai:false,police:false,lights:[],art,
+  paint:art.paint,x,z,home:[x,z,yaw],owned:true,boat:true,kind,place,
+  steer:0,lean:0,pitch:0,grounded:false,radius:CRAFT[kind].radius,
+  halfL:CRAFT[kind].halfL,halfW:CRAFT[kind].halfW};});
+const patrolBoat=(()=>{const art=boatArt.make('boat',0,true);
+ art.g.position.set(0,WATER_LEVEL,-190);art.g.visible=false;
+ return {g:art.g,yaw:0,speed:0,vx:0,vz:0,police:true,lights:art.lights,art,
+  paint:art.paint,boat:true,kind:'boat',place:'Harbor Patrol',steer:0,lean:0,
+  pitch:0,grounded:false,radius:CRAFT.boat.radius,halfL:CRAFT.boat.halfL,
+  halfW:CRAFT.boat.halfW,active:false,bust:0};})();
+const buoyMeshes=[];
+for(const course of HARBOR_COURSES)
+ for(const [x,z] of [...course.buoys,...(course.jetskiExtra?[course.jetskiExtra]:[])]){
+  if(buoyMeshes.some(b=>Math.hypot(b.x-x,b.z-z)<2))continue;
+  const buoy=boatArt.makeBuoy();buoy.g.position.set(x,WATER_LEVEL,z);
+  buoyMeshes.push({x,z,...buoy});}
 const pedestrians=[];const clothing=[0xb95363,0xb0af74,0x528b90,0x714e75,0xe1b78a].map(c=>mat(c));
 for(let i=0;i<16;i++){let gg=human(clothing[i%5],null,(i*3+1)%5),axis=i%2,street=grid[i%7],along=range(-100,100);gg.scale.setScalar(.88);gg.position.set(axis?along:street+(i%2?1:-1)*6.8,0,axis?street+6.5:along);pedestrians.push({g:gg,axis,dir:i%3===0?-1:1,speed:range(.65,1.35),hostile:false,hp:3});}
 for(let i=0;i<10;i++){let gg=human(clothing[(i+2)%5],null,(i+1)%5),axis=i%2;
@@ -480,16 +530,18 @@ let night = readNightShift(null,0);
 let chapter = readChapter4(null,false);
 let interiorSave = readInteriorSave(null);
 let bikeSave = readBikeSave(null);
+let boatSave = readBoatSave(null);
 let currentInterior=null, interiorFade=false;
+let swimming=false, seaWarn=0, hullWarn=0;
 const interiorChat={};
 try{let s=JSON.parse(localStorage.getItem('sunline-v1')||'{}') || {};
-story = readStory(s.story);cash=Math.max(0,Number(s.cash)||0);completed=Math.max(0,Number(s.completed)||0);if(Array.isArray(s.discovered))for(const id of s.discovered){if(landmarks.some(l=>l.id===id))discovered.add(id);}snacks=Math.max(0,Math.min(5,Math.floor(Number(s.snacks)||0)));homeOwned=s.homeOwned===true;homeActive=homeOwned&&s.homeActive===true;paintUnlocked=s.paintUnlocked===true;paintIndex=paintUnlocked&&Number.isInteger(s.paintIndex)?Math.max(-1,Math.min(paints.length-1,s.paintIndex)):-1;night=readNightShift(s.night,deriveStanding({endings:story.endings.length,discovered:discovered.size,completed}));chapter=readChapter4(s.chapter4,chapterUnlocked(story));interiorSave=readInteriorSave(s.interior);bikeSave=readBikeSave(s.bike);}catch{memoryOnly=true;}
+story = readStory(s.story);cash=Math.max(0,Number(s.cash)||0);completed=Math.max(0,Number(s.completed)||0);if(Array.isArray(s.discovered))for(const id of s.discovered){if(landmarks.some(l=>l.id===id))discovered.add(id);}snacks=Math.max(0,Math.min(5,Math.floor(Number(s.snacks)||0)));homeOwned=s.homeOwned===true;homeActive=homeOwned&&s.homeActive===true;paintUnlocked=s.paintUnlocked===true;paintIndex=paintUnlocked&&Number.isInteger(s.paintIndex)?Math.max(-1,Math.min(paints.length-1,s.paintIndex)):-1;night=readNightShift(s.night,deriveStanding({endings:story.endings.length,discovered:discovered.size,completed}));chapter=readChapter4(s.chapter4,chapterUnlocked(story));interiorSave=readInteriorSave(s.interior);bikeSave=readBikeSave(s.bike);boatSave=readBoatSave(s.boat);}catch{memoryOnly=true;}
 if(homeActive){goHome();const c=cars[0];c.g.position.set(-69.2,.06,63);c.home=[-69.2,63,0];}applyPaint(cars[0]);
 function save(){
   try {
     localStorage.setItem('sunline-v1',JSON.stringify({
       cash,completed,discovered:[...discovered],snacks,homeOwned,homeActive,
-      paintUnlocked,paintIndex,story,night,chapter4:chapter,interior:interiorSave,bike:bikeSave
+      paintUnlocked,paintIndex,story,night,chapter4:chapter,interior:interiorSave,bike:bikeSave,boat:boatSave
     }));
     memoryOnly=false;
   } catch { memoryOnly=true; }
@@ -842,7 +894,7 @@ function tickChapter(dt) {
     if (chapterTimer<=0) commitChapter({type:'timeout'});
   } else if (chapter.stage==='escape') {
     const visible = officers.filter(o => o.g.visible);
-    const nearest = visible.length ? Math.min(...visible.map(o => dist(o.g.position,p))) : 99;
+    const nearest = Math.min(visible.length ? Math.min(...visible.map(o => dist(o.g.position,p))) : 99, patrolBoat.active ? dist(patrolBoat.g.position,p) : 99);
     if (dist(p,safe)<7) {
       chapterHold += dt;
       if (chapterHold>=2.5) { commitChapter({type:'escaped'}); return; }
@@ -870,13 +922,17 @@ function chapterHud(p,d) {
 function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');toasts=3.3;}
 function setPhase(next){
   // Hide incompatible jobs immediately, including between two animation frames.
-  for (const id of ['challenge','circuit','explore','services','taxi','rush']) $(id).hidden=next!=='meet';
+  for (const id of ['challenge','circuit','explore','services','taxi','rush','harbor']) $(id).hidden=next!=='meet';
   $('story').hidden=next!=='meet' && next!=='story' && next!=='chapter4';
   if(next!=='meet'){exploreMode=false;exploreTarget=null;serviceTarget=null;}phase=next;target.copy(next==='meet'?meet:next==='delivery'?drop:(next==='escape'||next==='heat')?safe:next==='brawl'?drop:meet);if(next==='escape'){wanted=2;escape=0;officers.forEach((o,i)=>{o.g.visible=true;o.speed=0;o.g.position.set(i===0?36:108,.06,-36);o.yaw=i===0?Math.PI/2:-Math.PI/2;});}
- if(next==='meet'){wanted=0;heatClear=0;escape=0;officers.forEach(o=>o.g.visible=false);enemies.forEach(e=>e.g.visible=false);contact.visible=true;}}
+ if(next==='meet'){wanted=0;heatClear=0;escape=0;officers.forEach(o=>o.g.visible=false);patrolBoat.active=false;patrolBoat.g.visible=false;enemies.forEach(e=>e.g.visible=false);contact.visible=true;}}
 function launchPatrol(index){const p=pos();let spots=[];for(const {x,z} of [...grid.flatMap(x=>grid.map(z=>({x,z}))),...roadNodes()]){let d=Math.hypot(x-p.x,z-p.z);if(d>=26&&d<=53)spots.push({x,z,d});}spots.sort((a,b)=>a.d-b.d);const q=spots[Math.min(index*2,Math.max(0,spots.length-1))]||{x:-72,z:72};const o=officers[index];o.g.position.set(q.x,.06,q.z);o.yaw=Math.atan2(p.x-q.x,p.z-q.z);o.g.rotation.y=o.yaw;o.nav=null;o.speed=0;o.g.visible=true;}
-function addHeat(reason){if(phase==='meet'){setPhase('heat');wanted=1;heatClear=0;escape=0;launchPatrol(0);notify(reason+' • lose the patrol.');}
- else if(phase==='heat'){if(wanted<3){wanted++;heatClear=0;if(wanted>=2&&!officers[1].g.visible)launchPatrol(1);notify('HEAT INCREASED • '+wanted+' stars');}}}
+function addHeat(reason){if(phase==='meet'){setPhase('heat');wanted=1;heatClear=0;escape=0;
+  if(playerOnWater())notify(reason+' • harbor patrol inbound.');
+  else{launchPatrol(0);notify(reason+' • lose the patrol.');}}
+ else if(phase==='heat'){if(wanted<3){wanted++;heatClear=0;
+  if(wanted>=2&&!playerOnWater()&&!officers[1].g.visible)launchPatrol(1);
+  notify('HEAT INCREASED • '+wanted+' stars');}}}
 function complete(){cash+=250;completed++;addStanding(30);save();setPhase('meet');notify('ROUTE COMPLETE  •  +$250');}
 // --- Two Wheels (0.13): rider pose, bike handling, crashes, jumps ---
 function poseRider(steer=0,lean=0){
@@ -890,8 +946,9 @@ function resetRiderPose(){player.userData.shadow.visible=true;anim(player,0,game
 function syncRider(c){player.position.copy(c.g.position);player.rotation.y=c.yaw;poseRider(c.steer,c.lean);}
 function leaveVehicle(){
  if(!vehicle)return;
- const wasBike=vehicle.bike;vehicle.speed=0;vehicle=null;player.visible=true;
- if(wasBike)resetRiderPose();
+ const wasRider=vehicle.bike||vehicle.boat;
+ vehicle.speed=0;vehicle.vx=vehicle.vz=0;vehicle=null;player.visible=true;
+ if(wasRider)resetRiderPose();
 }
 function throwRider(c,reason,impactSpeed=Math.abs(c.speed)){
  const dmg=crashDamage(impactSpeed);health-=dmg;
@@ -986,9 +1043,233 @@ function updateBike(c,dt,sx,sy,fast){
  c.pitch+=(pitchTarget-c.pitch)*Math.min(1,dt*5);
  syncRider(c);
 }
-function interact(){if(!playing||servicesOpen||storyPanel.open||cutscene.active||interiorFade)return;if(currentInterior){interiorInteract();return;}if(chapterInteract())return;const doorDef=nearestDoor();if(doorDef&&!vehicle){enterInterior(doorDef);return;}if(canTalk()){openStory('talk');return;}const who=postStoryNear();if(who){const lines=postStoryLines(who,story.endings,chapter.endings.at(-1)||null);notify((who==='inez'?'Inez: ':'Sol: ')+lines[chatIndex[who]++%lines.length]);ambience.cue('chime');return;}if(vehicle){if(vehicle.air){notify('Wait for the landing!');return;}const p=vehicle.g.position,a=vehicle.yaw,wasBike=vehicle.bike,step=wasBike?1.5:2;const options=[a+Math.PI/2,a-Math.PI/2,a+Math.PI];const d=options.find(t=>canMove(p.x+Math.sin(t)*step,p.z+Math.cos(t)*step,.4));if(d===undefined){notify('No room to exit');return;}player.position.set(p.x+Math.sin(d)*step,0,p.z+Math.cos(d)*step);player.position.y=floorAt(player.position.x,player.position.z);player.visible=true;player.rotation.y=a;vehicle=null;if(wasBike)resetRiderPose();ambience.cue('door');notify(wasBike?'Off the bike':'On foot');return;}
+
+// --- High Water (0.14): swimming, boats, jet skis, harbor patrol ---
+const playerOnWater=()=>!!vehicle?.boat||swimming;
+function poseBoat(steer=0){
+ const u=player.userData;
+ u.form.position.y=-.12;u.chest.rotation.x=.1;u.chest.rotation.z=0;
+ u.limbs.forEach(([arm,leg],i)=>{const side=i?1:-1;
+  arm.rotation.set(-.82+steer*side*.12,0,side*.22);
+  leg.rotation.set(-1.35,0,side*.16);u.knees[i].rotation.x=1.35;});
+}
+function poseSki(steer=0,duck=false){
+ const u=player.userData;
+ u.form.position.y=duck?-.3:-.02;
+ u.chest.rotation.x=duck?.72:.22;u.chest.rotation.z=0;
+ u.limbs.forEach(([arm,leg],i)=>{const side=i?1:-1;
+  arm.rotation.set(-1.02+steer*side*.14,0,side*.3);
+  leg.rotation.set(-1.18,0,side*.24);u.knees[i].rotation.x=1.45;});
+}
+function poseSwim(){
+ const u=player.userData,t=gameTime*3.4;
+ u.form.position.y=-.55;u.chest.rotation.x=.5;u.chest.rotation.z=0;
+ u.limbs.forEach(([arm,leg],i)=>{
+  arm.rotation.set(-1.5+Math.sin(t+i*Math.PI)*.85,0,(i?1:-1)*.35);
+  leg.rotation.set(Math.sin(t*1.7+i*Math.PI)*.55,0,(i?1:-1)*.12);
+  u.knees[i].rotation.x=.5+Math.max(0,Math.cos(t*1.7+i*Math.PI))*.6;});
+}
+function syncBoatRider(c){
+ const p=c.g.position,off=c.kind==='boat'?[0,.3,-.15]:[0,.42,-.5];
+ const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
+ player.position.set(p.x+fx*off[2],p.y+off[1],p.z+fz*off[2]);
+ player.rotation.y=c.yaw;
+ if(c.kind==='boat')poseBoat(c.steer);
+ else poseSki(c.steer,inCanalBridge(p.x,p.z));
+}
+function closestBoat(){
+ let best=null,d=9;
+ for(const c of boats){const v=dist(player.position,c.g.position);
+  if(v<d){d=v;best=c;}}
+ return best;
+}
+function boatBlock(c,x,z){
+ for(const q of [...boats,patrolBoat]){
+  if(q===c||(q===patrolBoat&&!q.active))continue;
+  if(Math.hypot(q.g.position.x-x,q.g.position.z-z)>7.5)continue;
+  if(overlapCar(x,z,c.yaw,q,c))return q;
+ }
+ return null;
+}
+// Axis-separated hull movement: slide along shores and docks instead
+// of sticking. Returns 'land', the other craft, or null.
+function boatStep(c,dx,dz){
+ const p=c.g.position;
+ const tryAt=(x,z)=>{
+  if(!boatCanFloat(x,z,c.kind))return 'land';
+  return boatBlock(c,x,z);
+ };
+ let hit=tryAt(p.x+dx,p.z+dz);
+ if(!hit){p.x+=dx;p.z+=dz;return null;}
+ if(!tryAt(p.x+dx,p.z)){p.x+=dx;return hit;}
+ if(!tryAt(p.x,p.z+dz)){p.z+=dz;return hit;}
+ return hit;
+}
+function throwFromSki(c,reason,impactSpeed){
+ const dmg=hullDamage(impactSpeed);health-=dmg;
+ c.speed=0;c.vx=0;c.vz=0;c.steer=0;
+ const p=c.g.position,a=c.yaw;
+ player.position.set(p.x+Math.sin(a)*2.2,WATER_LEVEL,p.z+Math.cos(a)*2.2);
+ if(rawSolidAt(player.position.x,player.position.z))
+  player.position.set(p.x-Math.sin(a)*2.2,WATER_LEVEL,p.z-Math.cos(a)*2.2);
+ player.visible=true;player.rotation.y=a;resetRiderPose();vehicle=null;
+ boatArt.splash(player.position.x,WATER_LEVEL+.1,player.position.z,22);
+ ambience.cue('splash');
+ notify(reason+' • -'+dmg+' health. Swim back to the jet ski.');
+ hud(1);
+}
+function updateBoat(c,dt,sx,sy,fast){
+ const braking=brake||keys.has('f')||keys.has(' ');
+ c.steer=sx;
+ const p=c.g.position;
+ const shallow=shallowFactor(p.x,p.z);
+ const next=stepCraft(c.kind,{yaw:c.yaw,vx:c.vx,vz:c.vz},
+  {throttle:sy,steer:sx,boost:fast,brake:braking,shallow},dt);
+ c.yaw=next.yaw;c.vx=next.vx;c.vz=next.vz;c.speed=next.speed;
+ const impact=boatStep(c,c.vx*dt,c.vz*dt);
+ if(impact){
+  const speed=Math.abs(c.speed);
+  if(c.kind==='jetski'&&speed>=CRAFT.jetski.throwSpeed){
+   if(impact!=='land'&&(phase==='meet'||phase==='heat'))
+    addHeat('Harbor collision reported');
+   impactCount++;lastImpact='hull';impactCooldown=2;
+   throwFromSki(c,impact==='land'?'Hit hard — thrown off the jet ski'
+     :'Clipped a hull — thrown clear',speed);
+   return;
+  }
+  c.vx*=-.16;c.vz*=-.16;c.speed*=-.16;
+  if(speed>3&&impactCooldown<=0){
+   impactCount++;lastImpact='hull';impactCooldown=2;
+   if(speed>7){
+    const dmg=hullDamage(speed);health-=dmg;
+    ambience.cue('crash');
+    notify('Hull impact • -'+dmg+' health');
+    if(impact!=='land'&&(phase==='meet'||phase==='heat'))
+     addHeat('Harbor collision reported');
+   }else if(c.kind==='boat'&&p.x>145&&p.x<215&&p.z>-140&&p.z<-90)
+    notify('Too tall for the canal bridge — motorboats stay outside. Jet skis fit under.');
+   else notify(impact==='land'?'Shallows — reverse off gently':'Bumped a hull');
+  }
+  c.grounded=impact==='land'&&speed<2.6;
+  if(c.grounded&&sy>.3&&hullWarn<=0){
+   hullWarn=5;notify('Grounded on the sand — reverse (S) to push off, or step ashore.');
+  }
+ }else if(Math.abs(c.speed)>1)c.grounded=false;
+ // Open sea: warn and push back, never a silent wall.
+ if(outOfBounds(p.x,p.z)){
+  const dx=30-p.x,dz=50-p.z,d=Math.hypot(dx,dz)||1;
+  c.vx+=dx/d*7*dt;c.vz+=dz/d*7*dt;
+  p.x=clamp(p.x,-485,545);p.z=clamp(p.z,-355,405);
+  if(seaWarn<=0){seaWarn=7;
+   notify('Open sea — the current pushes you back toward Sunline.');}
+ }
+ c.lean+=((c.kind==='jetski'?sx*clamp(Math.abs(c.speed)/16,0,1)*.34
+   :sx*clamp(Math.abs(c.speed)/13,0,1)*.1)-c.lean)*Math.min(1,dt*4);
+ syncBoatRider(c);
+}
+function launchPatrolBoat(){
+ const p=pos();
+ for(const r of [58,42,30]){
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r;
+   if(boatCanFloat(x,z,'boat')){
+    patrolBoat.g.position.set(x,WATER_LEVEL,z);
+    patrolBoat.yaw=Math.atan2(p.x-x,p.z-z);
+    patrolBoat.vx=patrolBoat.vz=patrolBoat.speed=0;
+    patrolBoat.active=true;patrolBoat.g.visible=true;patrolBoat.bust=0;
+    return;
+   }
+  }
+ }
+}
+function updatePatrolBoat(dt){
+ const wantedOnWater=wanted>0&&playerOnWater()&&
+  (phase==='heat'||phase==='escape'||phase==='chapter4');
+ if(wantedOnWater&&!patrolBoat.active)launchPatrolBoat();
+ if(!wantedOnWater){
+  if(patrolBoat.active){patrolBoat.active=false;patrolBoat.g.visible=false;}
+  // Back ashore with heat on: land patrol takes over again.
+  if(wanted>0&&(phase==='heat'||phase==='escape'||phase==='chapter4')&&!playerOnWater()&&
+     !officers.some(o=>o.g.visible)){
+   launchPatrol(0);
+   if(wanted>=2)launchPatrol(1);
+  }
+  return;
+ }
+ officers.forEach(o=>o.g.visible=false);
+ const c=patrolBoat,p=c.g.position,target=pos();
+ const d=dist(p,target);
+ const desired=Math.atan2(target.x-p.x,target.z-p.z);
+ let steer=clamp(-angle(desired,c.yaw)*1.9,-1,1);
+ // Steer around shores and docks instead of ramming them.
+ const aheadX=p.x+Math.sin(c.yaw)*10,aheadZ=p.z+Math.cos(c.yaw)*10;
+ if(!boatCanFloat(aheadX,aheadZ,'boat'))
+  steer=boatCanFloat(p.x+Math.sin(c.yaw+.8)*10,p.z+Math.cos(c.yaw+.8)*10,'boat')?-.9:.9;
+ const cap=vehicle?.kind==='jetski'?19.5:vehicle?.boat?15:6.5;
+ const throttle=d<7&&Math.abs(vehicle?.speed||0)<3?.15:1;
+ const next=stepCraft('boat',{yaw:c.yaw,vx:c.vx,vz:c.vz},
+  {throttle,steer,boost:true,brake:d<6,shallow:shallowFactor(p.x,p.z)},dt);
+ c.yaw=next.yaw;c.vx=next.vx;c.vz=next.vz;
+ c.speed=clamp(next.speed,-3,cap);
+ const scale=c.speed/(next.speed||1);
+ if(Math.abs(next.speed)>cap){c.vx*=scale;c.vz*=scale;}
+ boatStep(c,c.vx*dt,c.vz*dt);
+ c.lean+=(steer*.1-c.lean)*Math.min(1,dt*4);
+ if(d<6.5&&(!vehicle||Math.abs(vehicle.speed)<3)){
+  c.bust+=dt;
+  if(hullWarn<=0){hullWarn=4;
+   notify('Harbor patrol alongside — break away or be boarded!');}
+  if(c.bust>2.5){
+   c.active=false;c.g.visible=false;
+   resetRun('BOARDED BY HARBOR PATROL • Back at the marina.');
+  }
+ }else c.bust=Math.max(0,c.bust-dt*1.5);
+}
+
+function interact(){if(!playing||servicesOpen||storyPanel.open||cutscene.active||interiorFade)return;if(currentInterior){interiorInteract();return;}if(chapterInteract())return;const doorDef=nearestDoor();if(doorDef&&!vehicle){enterInterior(doorDef);return;}if(canTalk()){openStory('talk');return;}const who=postStoryNear();if(who){const lines=postStoryLines(who,story.endings,chapter.endings.at(-1)||null);notify((who==='inez'?'Inez: ':'Sol: ')+lines[chatIndex[who]++%lines.length]);ambience.cue('chime');return;}
+ if(vehicle){
+  if(vehicle.air){notify('Wait for the landing!');return;}
+  const p=vehicle.g.position,a=vehicle.yaw;
+  if(vehicle.boat){
+   if(Math.abs(vehicle.speed)>4){notify('Slow down to step off.');return;}
+   const step=vehicle.kind==='boat'?3.1:2.1;
+   const options=[a+Math.PI/2,a-Math.PI/2,a+Math.PI,a];
+   const shore=options.find(t=>canMove(p.x+Math.sin(t)*step,p.z+Math.cos(t)*step,.4));
+   const swim=options.find(t=>waterAt(p.x+Math.sin(t)*step,p.z+Math.cos(t)*step));
+   const d=shore!==undefined?shore:swim;
+   if(d===undefined){notify('No room to step off');return;}
+   player.position.set(p.x+Math.sin(d)*step,0,p.z+Math.cos(d)*step);
+   player.position.y=shore!==undefined?floorAt(player.position.x,player.position.z):WATER_LEVEL;
+   player.visible=true;player.rotation.y=a;vehicle=null;resetRiderPose();
+   ambience.cue(shore!==undefined?'door':'splash');
+   if(shore===undefined)boatArt.splash(player.position.x,WATER_LEVEL+.1,player.position.z,12);
+   notify(shore!==undefined?'Ashore':'In the water — swim to shore or a dock');
+   return;
+  }
+  const wasBike=vehicle.bike,step=wasBike?1.5:2;
+  const options=[a+Math.PI/2,a-Math.PI/2,a+Math.PI];
+  const d=options.find(t=>canMove(p.x+Math.sin(t)*step,p.z+Math.cos(t)*step,.4));
+  if(d===undefined){notify('No room to exit');return;}
+  player.position.set(p.x+Math.sin(d)*step,0,p.z+Math.cos(d)*step);
+  player.position.y=floorAt(player.position.x,player.position.z);
+  player.visible=true;player.rotation.y=a;vehicle=null;
+  if(wasBike)resetRiderPose();
+  ambience.cue('door');notify(wasBike?'Off the bike':'On foot');return;
+ }
  if(phase==='meet'&&dist(player.position,meet)<5.5){contact.visible=false;setPhase('delivery');notify('Courier job accepted. Reach the downtown marker.');return;}
- const c=closestCar();if(c){let civilian=c.ai;vehicle=c;c.ai=false;c.owned=true;c.turnLeft=0;c.stopReason='';yaw=c.yaw;ambience.cue('door');if(c.bike){player.visible=true;player.userData.shadow.visible=false;const wasFallen=c.fallen;c.fallen=false;syncRider(c);notify(wasFallen?'Bike picked up. Easy on the throttle.':'Two wheels — lean into turns, RUN boosts, ramps launch.');}else{player.visible=false;if(civilian)addHeat('Traffic car taken');else notify('Drive with the left stick. RUN becomes boost.');}return;}notify('Move closer to a parked car, bike or contact.');}
+ const c=closestCar(),craft=closestBoat();
+ if(craft&&(!c||dist(player.position,craft.g.position)<=dist(player.position,c.g.position))){
+  vehicle=craft;craft.grounded=false;yaw=craft.yaw;
+  player.visible=true;player.userData.shadow.visible=false;
+  syncBoatRider(craft);ambience.cue('door');
+  notify(craft.kind==='boat'
+   ?'Motorboat — stick to steer, RUN boosts, BRAKE slows. Harbor Run is on the job buttons.'
+   :'Jet ski — throttle to turn, lean into corners, and duck under the canal bridge.');
+  return;
+ }
+ if(c){let civilian=c.ai;vehicle=c;c.ai=false;c.owned=true;c.turnLeft=0;c.stopReason='';yaw=c.yaw;ambience.cue('door');if(c.bike){player.visible=true;player.userData.shadow.visible=false;const wasFallen=c.fallen;c.fallen=false;syncRider(c);notify(wasFallen?'Bike picked up. Easy on the throttle.':'Two wheels — lean into turns, RUN boosts, ramps launch.');}else{player.visible=false;if(civilian)addHeat('Traffic car taken');else notify('Drive with the left stick. RUN becomes boost.');}return;}
+ notify(swimming?'Swim to a dock, beach or boat.':'Move closer to a parked car, bike, boat or contact.');
+}
 // --- Open Doors (0.12): enterable interiors ---
 function nearestDoor(){
   if(vehicle)return null;
@@ -1089,13 +1370,14 @@ function doInteriorAction(def,action){
   notify(result.message);
   hud(1);
 }
-function startCircuit(){if(!playing||phase!=='meet')return;if(!vehicle){notify('Enter a parked car or bike to start the street circuit.');return;}raceIndex=0;raceTime=90;setPhase('circuit');target.copy(raceRoute[0]);contact.visible=false;notify('Street Circuit • five checkpoints, 90 seconds.'+(vehicle.bike?' Two wheels, same clock.':''));}
-function strike(){if(!playing||servicesOpen||storyPanel.open||vehicle||cooldown>0||cutscene.active||currentInterior)return;cooldown=.55;hit=1;let struck=false;for(const e of enemies){if(e.g.visible&&e.hp>0&&dist(e.g.position,player.position)<2.5){e.hp--;struck=true;if(e.hp===0){e.g.visible=false;notify('Opponent down');}break;}}if(!struck)notify('Empty swing');}
-function resetRun(reason){currentInterior=null;if(vehicle){vehicle.g.position.set(...[vehicle.home[0],.06,vehicle.home[1]]);vehicle.speed=0;vehicle.yaw=vehicle.home[2];vehicle.g.rotation.set(0,vehicle.yaw,vehicle.bike?.12:0);if(vehicle.bike){vehicle.fallen=false;vehicle.air=null;vehicle.lean=.12;vehicle.pitch=0;}vehicle=null;resetRiderPose();}player.visible=true;if(homeActive)goHome();else {player.position.set(0,0,-107);yaw=0;}health=100;setPhase('meet');notify(reason);}
-function updateMission(dt){let p=pos();updatePostcards();streetLife(dt);if(pendingToast){pendingTimer-=dt;if(pendingTimer<=0&&toasts<=0){notify(pendingToast);pendingToast='';}}if(phase==='taxi'||phase==='rush'){updateSideJob(dt);return;}if(phase==='story'){tickStory(dt);return;}if(phase==='chapter4'){tickChapter(dt);return;}if(phase==='delivery'&&dist(p,drop)<5){setPhase('escape');notify('Delivery made! Lose the patrol at the safehouse.');}
- if(phase==='escape'){let nearest=Math.min(...officers.map(c=>dist(c.g.position,p)));if(dist(p,safe)<7){escape+=dt;if(escape>2.5){complete();}}else escape=0;if(nearest<4.3){lastDamage+=dt;if(lastDamage>1){lastDamage=0;health-=8;}}}
- if(phase==='heat'){let visible=officers.filter(c=>c.g.visible),nearest=Math.min(...visible.map(c=>dist(c.g.position,p)));
-  let hidden=nearest>24&&visible.every(c=>dist(c.g.position,p)>36||!openSegment(c.g.position,p,.4));
+function startCircuit(){if(!playing||phase!=='meet')return;if(vehicle?.boat){notify('The street circuit is a road race — Harbor Run is the water course.');return;}if(!vehicle){notify('Enter a parked car or bike to start the street circuit.');return;}raceIndex=0;raceTime=90;setPhase('circuit');target.copy(raceRoute[0]);contact.visible=false;notify('Street Circuit • five checkpoints, 90 seconds.'+(vehicle.bike?' Two wheels, same clock.':''));}
+function strike(){if(!playing||servicesOpen||storyPanel.open||vehicle||swimming||cooldown>0||cutscene.active||currentInterior)return;cooldown=.55;hit=1;let struck=false;for(const e of enemies){if(e.g.visible&&e.hp>0&&dist(e.g.position,player.position)<2.5){e.hp--;struck=true;if(e.hp===0){e.g.visible=false;notify('Opponent down');}break;}}if(!struck)notify('Empty swing');}
+function resetRun(reason){currentInterior=null;swimming=false;if(vehicle){vehicle.g.position.set(vehicle.home[0],vehicle.boat?WATER_LEVEL:.06,vehicle.home[1]);vehicle.speed=0;vehicle.vx=vehicle.vz=0;vehicle.yaw=vehicle.home[2];vehicle.g.rotation.set(0,vehicle.yaw,vehicle.bike?.12:0);if(vehicle.bike){vehicle.fallen=false;vehicle.air=null;vehicle.lean=.12;vehicle.pitch=0;}if(vehicle.boat){vehicle.lean=0;vehicle.pitch=0;vehicle.grounded=false;}vehicle=null;resetRiderPose();}player.visible=true;if(homeActive)goHome();else {player.position.set(0,0,-107);yaw=0;}health=100;setPhase('meet');notify(reason);}
+function updateMission(dt){let p=pos();updatePostcards();streetLife(dt);if(pendingToast){pendingTimer-=dt;if(pendingTimer<=0&&toasts<=0){notify(pendingToast);pendingToast='';}}if(phase==='taxi'||phase==='rush'){updateSideJob(dt);return;}if(phase==='harbor'){updateHarbor(dt);return;}if(phase==='story'){tickStory(dt);return;}if(phase==='chapter4'){tickChapter(dt);return;}if(phase==='delivery'&&dist(p,drop)<5){setPhase('escape');notify('Delivery made! Lose the patrol at the safehouse.');}
+ if(phase==='escape'){let nearest=Math.min(...officers.filter(c=>c.g.visible).map(c=>dist(c.g.position,p)),patrolBoat.active?dist(patrolBoat.g.position,p):Infinity);if(dist(p,safe)<7){escape+=dt;if(escape>2.5){complete();}}else escape=0;if(nearest<4.3){lastDamage+=dt;if(lastDamage>1){lastDamage=0;health-=8;}}}
+ if(phase==='heat'){let visible=officers.filter(c=>c.g.visible),nearest=Math.min(...visible.map(c=>dist(c.g.position,p)),patrolBoat.active?dist(patrolBoat.g.position,p):Infinity);
+  let hidden=playerOnWater()?nearest>58
+   :nearest>24&&visible.every(c=>dist(c.g.position,p)>36||!openSegment(c.g.position,p,.4));
   heatClear=hidden?heatClear+dt:0;if(dist(p,safe)<7)escape+=dt;else escape=0;
   if(heatClear>=8||escape>=3){setPhase('meet');notify('WANTED LEVEL CLEARED');}
   else if(nearest<4){lastDamage+=dt;if(lastDamage>1.2){lastDamage=0;health-=6;}}
@@ -1179,7 +1461,7 @@ function pickSpots(minGap){
 }
 function startTaxi(){
   if(sideJobBlocked())return;
-  if(!vehicle||vehicle.bike){notify('Passengers need a car — taxi fares do not run on a bike.');return;}
+  if(!vehicle||vehicle.bike||vehicle.boat){notify('Passengers need a car — taxi fares do not run on '+(vehicle?.boat?'a boat. Harbor Run is the water job.':'a bike.'));return;}
   const [from,to]=pickSpots(55);
   sideJob={kind:'taxi',stage:'pickup',from:from.position,to:to.position,
     fromName:from.name,toName:to.name,time:fareSeconds(dist(pos(),from.position)),
@@ -1190,12 +1472,57 @@ function startTaxi(){
 }
 function startRush(){
   if(sideJobBlocked())return;
+  if(vehicle?.boat){notify('Parcels travel by road — Harbor Run is the water job.');return;}
   const [from,to]=pickSpots(60);
   sideJob={kind:'rush',stage:'pickup',from:from.position,to:to.position,
     fromName:from.name,toName:to.name,time:deliverySeconds(dist(pos(),from.position)),hinted:false};
   setPhase('rush');contact.visible=false;target.copy(from.position);
   notify('Delivery Rush · parcel waiting at '+from.name+'.'+(vehicle?.bike?' Two wheels, fast parcel.':''));
   hud(1);
+}
+function startHarbor(){
+  if(sideJobBlocked())return;
+  if(!vehicle?.boat){notify('Harbor Run needs a boat or jet ski — they are moored at the marinas and docks.');return;}
+  const p=pos();
+  const course=[...HARBOR_COURSES].sort((a,b)=>
+    Math.hypot(a.buoys[0][0]-p.x,a.buoys[0][1]-p.z)-
+    Math.hypot(b.buoys[0][0]-p.x,b.buoys[0][1]-p.z))[0];
+  const buoys=courseBuoys(course,vehicle.kind);
+  const distTotal=courseDistance(buoys,p);
+  sideJob={kind:'harbor',course:course.name,buoys,index:0,dist:distTotal,
+    time:harborSeconds(distTotal)};
+  setPhase('harbor');contact.visible=false;
+  target.set(buoys[0].x,0,buoys[0].z);
+  notify('Harbor Run · '+course.name+' — round '+buoys.length+
+    ' buoys before the clock. Follow the gold marker.');
+  hud(1);
+}
+function updateHarbor(dt){
+  const j=sideJob;if(!j)return;
+  j.time-=dt;
+  if(j.time<=0){
+    if(boatSave.harborStreak){boatSave.harborStreak=0;save();}
+    endSideJob('Harbor Run timed out. Streak reset — the buoys will wait.');
+    return;
+  }
+  const buoy=j.buoys[j.index];
+  if(dist(pos(),buoy)>=7.5)return;
+  j.index++;
+  ambience.cue('chime');
+  if(j.index<j.buoys.length){
+    const next=j.buoys[j.index];
+    target.set(next.x,0,next.z);
+    notify('Buoy '+j.index+' of '+j.buoys.length+' · '+
+      Math.ceil(j.time)+' s left');
+    hud(1);return;
+  }
+  const bonus=rankFor(night.standing).bonus;
+  const pay=harborPay(j.dist,j.time,boatSave.harborStreak,bonus);
+  boatSave.harborStreak=Math.min(9,boatSave.harborStreak+1);
+  if(pay>boatSave.bestHarbor)boatSave.bestHarbor=pay;
+  cash+=pay;completed++;addStanding(14);save();
+  endSideJob('HARBOR RUN COMPLETE • '+j.course+' +$'+pay+
+    ' · streak ×'+boatSave.harborStreak);
 }
 function endSideJob(message){
   sideJob=null;setPhase('meet');notify(message);hud(1);
@@ -1293,6 +1620,7 @@ window.addEventListener('keydown',e=>{
   if(k==='j')openStory();
   if(k==='t')startTaxi();
   if(k==='p')startRush();
+  if(k==='y')startHarbor();
 });
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',clearControls);
@@ -1318,7 +1646,7 @@ function endLook(e){if(look.id===e.pointerId)look.id=null;}renderer.domElement.a
 $('interact').addEventListener('pointerdown',interact);$('attack').addEventListener('pointerdown',e=>{if(vehicle){brake=true;$('attack').setPointerCapture(e.pointerId);$('attack').classList.add('held');}else strike();});
 for(const evt of ['pointerup','pointercancel','lostpointercapture'])$('attack').addEventListener(evt,()=>{brake=false;$('attack').classList.remove('held');});
 $('sprint').addEventListener('pointerdown',e=>{boost=true;$('sprint').setPointerCapture(e.pointerId);$('sprint').classList.add('held');});for(const evt of ['pointerup','pointercancel','lostpointercapture'])$('sprint').addEventListener(evt,()=>{boost=false;$('sprint').classList.remove('held');});
-$('attack').addEventListener('dblclick',()=>{if(phase==='meet')startBrawl();});$('pause').addEventListener('click',toggle);$('services').addEventListener('click',openServices);$('service-close').addEventListener('click',closeServices);$('service-use').addEventListener('click',useSnack);$('snackQuick').addEventListener('click',useSnack);$('service-list').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.track)trackService(b.dataset.track);else if(b.dataset.buy)buyService(b.dataset.buy);else if(b.dataset.home)toggleHomeSpawn();});$('challenge').addEventListener('click',()=>{if(playing)startBrawl();});$('circuit').addEventListener('click',()=>{if(playing)startCircuit();});$('explore').addEventListener('click',toggleExplore);$('taxi').addEventListener('click',startTaxi);$('rush').addEventListener('click',startRush);
+$('attack').addEventListener('dblclick',()=>{if(phase==='meet')startBrawl();});$('pause').addEventListener('click',toggle);$('services').addEventListener('click',openServices);$('service-close').addEventListener('click',closeServices);$('service-use').addEventListener('click',useSnack);$('snackQuick').addEventListener('click',useSnack);$('service-list').addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.track)trackService(b.dataset.track);else if(b.dataset.buy)buyService(b.dataset.buy);else if(b.dataset.home)toggleHomeSpawn();});$('challenge').addEventListener('click',()=>{if(playing)startBrawl();});$('circuit').addEventListener('click',()=>{if(playing)startCircuit();});$('explore').addEventListener('click',toggleExplore);$('taxi').addEventListener('click',startTaxi);$('rush').addEventListener('click',startRush);$('harbor').addEventListener('click',startHarbor);
 function toggle(){if(contextLost)return;ambience.start();clearControls();if(storyPanel.open){dismissStory();return;}if(servicesOpen){closeServices();return;}$('game').classList.toggle('menu-open',playing);if(playing){playing=false;$('overlay').classList.remove('hidden');$('start').innerHTML='RESUME <span>→</span>';}else{playing=true;$('overlay').classList.add('hidden');if(!started){started=true;notify(story.checkpoint==='marina'?'Open Story or follow the gold marker.':'Continue Third Bell in your journal.');}}}
 $('start').addEventListener('click',toggle);
 const soundButtons=[...document.querySelectorAll('[data-sound]')];
@@ -1353,7 +1681,8 @@ function map(){
   ctx.fillStyle='#2c6b7d';ctx.fillRect(0,0,size,size);
   ctx.fillStyle='#5d7a5e';
   for(const [x0,z0,x1,z1] of LAND)ctx.fillRect(X(x0),Z(z0),(x1-x0)*r,(z1-z0)*r);
-  ctx.fillStyle='#e5c3a0';ctx.fillRect(X(-330),Z(-132),720*r,15*r);
+  ctx.fillStyle='#e5c3a0';ctx.fillRect(X(-122),Z(-132),512*r,15*r);
+  ctx.fillStyle='#2c6b7d';ctx.fillRect(X(170),Z(-132),20*r,72*r); // canal
   ctx.strokeStyle='#8b98a0';ctx.lineCap='round';
   for(const q of grid){ctx.lineWidth=8*r;ctx.beginPath();ctx.moveTo(X(q),Z(-122));ctx.lineTo(X(q),Z(122));ctx.stroke();
     ctx.beginPath();ctx.moveTo(X(-122),Z(q));ctx.lineTo(X(122),Z(q));ctx.stroke();}
@@ -1387,6 +1716,18 @@ function map(){
     ctx.fillStyle='#f3ba54';ctx.beginPath();
     ctx.moveTo(x,z-4);ctx.lineTo(x+3.4,z+3);ctx.lineTo(x-3.4,z+3);
     ctx.closePath();ctx.fill();}
+  for(const b of buoyMeshes){
+    const [x,z,clamped]=mapProject(b.x,b.z,p.x,p.z,size,span);
+    if(clamped)continue;
+    ctx.fillStyle='#e8641e';ctx.beginPath();ctx.arc(x,z,2.2,0,7);ctx.fill();}
+  for(const b of boats){if(b===vehicle)continue;
+    const [x,z,clamped]=mapProject(b.g.position.x,b.g.position.z,p.x,p.z,size,span);
+    if(clamped)continue;
+    ctx.fillStyle='#37d5e8';ctx.beginPath();
+    ctx.moveTo(x,z-3.6);ctx.lineTo(x+2.6,z+2.6);ctx.lineTo(x-2.6,z+2.6);
+    ctx.closePath();ctx.fill();}
+  if(patrolBoat.active){const [x,z]=mapProject(patrolBoat.g.position.x,patrolBoat.g.position.z,p.x,p.z,size,span);
+    ctx.fillStyle='#f75d69';ctx.fillRect(x-2.6,z-2.6,5.2,5.2);}
   for(const e of officers)if(e.g.visible){const [x,z]=mapProject(e.g.position.x,e.g.position.z,p.x,p.z,size,span);
     ctx.fillStyle='#f75d69';ctx.fillRect(x-2,z-2,4,4);}
   ctx.save();ctx.translate(90,90);ctx.rotate(-yaw+Math.PI);ctx.fillStyle='#fff';
@@ -1394,10 +1735,14 @@ function map(){
   ctx.fillStyle='#dfe9ec';ctx.font='bold 10px system-ui';ctx.fillText('N',86,12);
 }
 let hudTimer=0;
-function hud(dt){hudTimer-=dt;if(hudTimer>0)return;hudTimer=.10;let p=pos(),v=visualTarget(),d=Math.round(dist(p,v));let district=currentInterior?currentInterior.name.toUpperCase():districtAt(p.x,p.z);$('district').textContent=district+' • '+clockText(worldHour(graphics.time,gameTime));$('money').textContent='$'+cash.toLocaleString();$('wanted').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);$('hp').style.width=clamp(health,0,100)+'%';$('mode').textContent=vehicle?(vehicle.bike?'BIKE ':'')+Math.round(Math.abs(vehicle.speed)*3.6)+' KM/H':'ON FOOT';$('standing').textContent=rankFor(night.standing).name.toUpperCase()+' · ✉ '+night.postcards.length+'/'+POSTCARDS.length;let head=phase==='meet'?'FREE ROAM':phase==='delivery'?'COURIER RUN':phase==='escape'?'LOSE THE PATROL':phase==='heat'?'FREE ROAM PURSUIT':phase==='circuit'?'STREET CIRCUIT':'BOARDWALK BRAWL';let title=phase==='meet'?'Meet the courier at the marina':phase==='delivery'?'Deliver the package downtown':phase==='escape'?'Reach the safehouse and hold':phase==='heat'?'Escape the patrol or reach safehouse':phase==='circuit'?'Checkpoint '+(raceIndex+1)+' of '+raceRoute.length:'Defeat three opponents';let help=phase==='meet'?'Gold marker · '+d+' m':phase==='escape'?(d<7?'Stay here · '+Math.max(0,Math.ceil(2.5-escape))+'s':d+' m to safehouse'):phase==='heat'?(heatClear>0?'Evading · '+Math.max(0,Math.ceil(8-heatClear))+'s':'Safehouse · '+d+' m'):phase==='circuit'?Math.ceil(raceTime)+' s left · '+d+' m':d+' m to objective';if(phase==='meet'&&serviceTarget){head='CITY SERVICES';title=serviceTarget.name;help=d<7?'At location · open City Services':d+' m · Follow purple marker';}if(phase==='meet'&&exploreMode&&exploreTarget){head='CITY EXPLORER · '+discovered.size+'/'+landmarks.length;title=exploreTarget.name;help=d+' m · '+exploreTarget.desc;}
+function hud(dt){hudTimer-=dt;if(hudTimer>0)return;hudTimer=.10;let p=pos(),v=visualTarget(),d=Math.round(dist(p,v));let district=currentInterior?currentInterior.name.toUpperCase():districtAt(p.x,p.z);$('district').textContent=district+' • '+clockText(worldHour(graphics.time,gameTime));$('money').textContent='$'+cash.toLocaleString();$('wanted').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);$('hp').style.width=clamp(health,0,100)+'%';$('mode').textContent=vehicle?.boat?(vehicle.kind==='boat'?'BOAT ':'JET SKI ')+knots(vehicle.speed)+' KN':vehicle?(vehicle.bike?'BIKE ':'')+Math.round(Math.abs(vehicle.speed)*3.6)+' KM/H':swimming?'SWIMMING':'ON FOOT';$('standing').textContent=rankFor(night.standing).name.toUpperCase()+' · ✉ '+night.postcards.length+'/'+POSTCARDS.length;let head=phase==='meet'?'FREE ROAM':phase==='delivery'?'COURIER RUN':phase==='escape'?'LOSE THE PATROL':phase==='heat'?'FREE ROAM PURSUIT':phase==='circuit'?'STREET CIRCUIT':'BOARDWALK BRAWL';let title=phase==='meet'?'Meet the courier at the marina':phase==='delivery'?'Deliver the package downtown':phase==='escape'?'Reach the safehouse and hold':phase==='heat'?'Escape the patrol or reach safehouse':phase==='circuit'?'Checkpoint '+(raceIndex+1)+' of '+raceRoute.length:'Defeat three opponents';let help=phase==='meet'?'Gold marker · '+d+' m':phase==='escape'?(d<7?'Stay here · '+Math.max(0,Math.ceil(2.5-escape))+'s':d+' m to safehouse'):phase==='heat'?(heatClear>0?'Evading · '+Math.max(0,Math.ceil(8-heatClear))+'s':'Safehouse · '+d+' m'):phase==='circuit'?Math.ceil(raceTime)+' s left · '+d+' m':d+' m to objective';if(phase==='meet'&&serviceTarget){head='CITY SERVICES';title=serviceTarget.name;help=d<7?'At location · open City Services':d+' m · Follow purple marker';}if(phase==='meet'&&exploreMode&&exploreTarget){head='CITY EXPLORER · '+discovered.size+'/'+landmarks.length;title=exploreTarget.name;help=d+' m · '+exploreTarget.desc;}
   if(sideJob&&(phase==='taxi'||phase==='rush')){const j=sideJob;head=(j.kind==='taxi'?'TAXI FARE · ':'DELIVERY RUSH · ')+Math.max(0,Math.ceil(j.time))+' s'+(j.kind==='rush'&&night.streak?' · STREAK ×'+night.streak:'');
    title=j.stage==='pickup'?(j.kind==='taxi'?'Pick up '+j.passenger.name:'Collect the parcel at '+j.fromName):(j.kind==='taxi'?'Drive to '+j.toName:'Deliver to '+j.toName);
-   help=d+' m · '+(j.kind==='taxi'?(vehicle&&!vehicle.bike?'Stop beside the marker':'Get back in a car'):(j.stage==='pickup'?'Reach the marker':'Fast finish pays a bonus'));}
+   help=d+' m · '+(j.kind==='taxi'?(vehicle&&!vehicle.bike&&!vehicle.boat?'Stop beside the marker':'Get back in a car'):(j.stage==='pickup'?'Reach the marker':'Fast finish pays a bonus'));}
+  if(sideJob&&phase==='harbor'){const j=sideJob;
+   head='HARBOR RUN · '+Math.max(0,Math.ceil(j.time))+' s'+(boatSave.harborStreak?' · STREAK ×'+boatSave.harborStreak:'');
+   title=j.course+' · buoy '+(j.index+1)+' of '+j.buoys.length;
+   help=d+' m · round the gold buoy';}
   storyGuide(p);
   const tracking=phase==='story'||phase==='chapter4';
   $('mission').classList.toggle('radio-route',tracking);
@@ -1406,7 +1751,7 @@ function hud(dt){hudTimer-=dt;if(hudTimer>0)return;hudTimer=.10;let p=pos(),v=vi
     ? '<span>INSIDE</span><b>'+currentInterior.name+'</b><small>'+currentInterior.npc.name+' is in · exit door behind you</small>'
     : phase==='chapter4'?chapterHud(p,d):tracking?storyHud(p,d):'<span>'+head+'</span><b>'+title+'</b><small>'+help+'</small>';
   $('story').classList.toggle('tracking',tracking);
-  for (const id of ['challenge','circuit','explore','services','taxi','rush'])
+  for (const id of ['challenge','circuit','explore','services','taxi','rush','harbor'])
     $(id).hidden=phase!=='meet'||!!currentInterior;
   $('story').querySelector('span').textContent=tracking?'JOURNAL':story.checkpoint==='complete'?(chapter.stage==='available'?'CH. 4':'JOURNAL'):story.checkpoint==='marina'?'STORY':'RESUME';
 
@@ -1417,18 +1762,56 @@ function hud(dt){hudTimer-=dt;if(hudTimer>0)return;hudTimer=.10;let p=pos(),v=vi
  const inLabel=currentInterior?(nearExit?'EXIT<small>STREET</small>':inAction?inAction.label:'TALK<small>'+currentInterior.npc.name.toUpperCase()+'</small>')
    :doorNear?'ENTER<small>'+doorNear.short+'</small>':null;
  $('interact').classList.toggle('radio-ready',canTalk()||chapterNear()||!!inLabel);
- const chLabel={sol:'TALK<small>SOL</small>',part:'TAKE<small>PART</small>',return:'DELIVER<small>SOL</small>',rally:'SPREAD<small>THE WORD</small>',gathering:'JOIN<small>GATHERING</small>',finale:'CHOOSE<small>THE BELL</small>'}[chapter.stage];$('interact').innerHTML=inLabel?inLabel:chapterNear()&&chLabel?chLabel:canTalk()?currentStop(story).verb.toUpperCase()+'<small>STORY</small>':who?'TALK<small>'+who.toUpperCase()+'</small>':vehicle?(vehicle.bike?'EXIT<small>BIKE</small>':'EXIT<small>CAR</small>'):phase==='meet'&&dist(player.position,meet)<5.5?'TALK<small>COURIER</small>':closestCar()?.ai?'TAKE CAR<small>ADDS HEAT</small>':closestCar()?.bike?(closestCar().fallen?'PICK UP<small>BIKE</small>':'RIDE<small>BIKE</small>'):'ENTER<small>CAR</small>';$('sprint').innerHTML=(vehicle?'BOOST':'RUN')+'<small>HOLD</small>';$('attack').innerHTML=vehicle?'BRAKE<small>HOLD</small>':'FIGHT<small>TAP</small>';$('explore').textContent=(exploreMode?'CLOSE GUIDE':'EXPLORE CITY')+' · '+discovered.size+'/'+landmarks.length;$('snackQuick').hidden=!(snacks>0&&health<100);$('snackQuick').textContent='SNACK '+snacks;map();}
-function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);if(toasts>0){toasts-=dt;if(toasts<=0)$('toast').classList.remove('show');}let sx=cutscene.active||interiorFade?0:clamp(stick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),-1,1),sy=cutscene.active||interiorFade?0:clamp(stick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),-1,1),fast=!cutscene.active&&!interiorFade&&(boost||keys.has('shift'));
+ const chLabel={sol:'TALK<small>SOL</small>',part:'TAKE<small>PART</small>',return:'DELIVER<small>SOL</small>',rally:'SPREAD<small>THE WORD</small>',gathering:'JOIN<small>GATHERING</small>',finale:'CHOOSE<small>THE BELL</small>'}[chapter.stage];const nearCar=closestCar(),nearBoat=vehicle?null:closestBoat();
+ const boatLabel=nearBoat&&(!nearCar||dist(player.position,nearBoat.g.position)<=dist(player.position,nearCar.g.position))
+  ?(nearBoat.kind==='boat'?'BOARD<small>BOAT</small>':'RIDE<small>JET SKI</small>'):null;
+ $('interact').innerHTML=inLabel?inLabel:chapterNear()&&chLabel?chLabel:canTalk()?currentStop(story).verb.toUpperCase()+'<small>STORY</small>':who?'TALK<small>'+who.toUpperCase()+'</small>':vehicle?(vehicle.boat?(vehicle.kind==='boat'?'EXIT<small>BOAT</small>':'EXIT<small>JET SKI</small>'):vehicle.bike?'EXIT<small>BIKE</small>':'EXIT<small>CAR</small>'):phase==='meet'&&dist(player.position,meet)<5.5?'TALK<small>COURIER</small>':boatLabel?boatLabel:nearCar?.ai?'TAKE CAR<small>ADDS HEAT</small>':nearCar?.bike?(nearCar.fallen?'PICK UP<small>BIKE</small>':'RIDE<small>BIKE</small>'):'ENTER<small>CAR</small>';$('sprint').innerHTML=(vehicle?'BOOST':'RUN')+'<small>HOLD</small>';$('attack').innerHTML=vehicle?'BRAKE<small>HOLD</small>':'FIGHT<small>TAP</small>';$('explore').textContent=(exploreMode?'CLOSE GUIDE':'EXPLORE CITY')+' · '+discovered.size+'/'+landmarks.length;$('snackQuick').hidden=!(snacks>0&&health<100);$('snackQuick').textContent='SNACK '+snacks;map();}
+function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);seaWarn=Math.max(0,seaWarn-dt);hullWarn=Math.max(0,hullWarn-dt);if(toasts>0){toasts-=dt;if(toasts<=0)$('toast').classList.remove('show');}let sx=cutscene.active||interiorFade?0:clamp(stick.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),-1,1),sy=cutscene.active||interiorFade?0:clamp(stick.y+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),-1,1),fast=!cutscene.active&&!interiorFade&&(boost||keys.has('shift'));
  hit=Math.max(0,hit-dt*2.5);cooldown=Math.max(0,cooldown-dt);
  if(vehicle){let c=vehicle;
-  if(c.bike)updateBike(c,dt,sx,sy,fast);
+  if(c.boat)updateBoat(c,dt,sx,sy,fast);
+  else if(c.bike)updateBike(c,dt,sx,sy,fast);
   else{let max=fast?24:17;let braking=brake||keys.has('f')||keys.has(' ');c.speed+= (sy*(sy<0?8:15)-c.speed*(Math.abs(sy)<.05?2.8:.65))*dt;if(braking)c.speed*=Math.exp(-8*dt);c.speed=clamp(c.speed,-7,max);if(Math.abs(c.speed)>.25)c.yaw-=sx*1.65*dt*Math.sign(c.speed)*Math.min(1,Math.abs(c.speed)/5);let x=Math.sin(c.yaw)*c.speed*dt,z=Math.cos(c.yaw)*c.speed*dt;let impact=vehicleStep(c,x,z,c.yaw);
   if(impact){let speed=Math.abs(c.speed);c.speed*=.13;if(speed>3&&impactCooldown<=0){impactCount++;lastImpact=impact==='wall'?'wall':'vehicle';impactCooldown=2;notify(impact==='wall'?'Watch the curb':'Bumper impact');if(impact!=='wall'&&speed>7.2&&(phase==='meet'||phase==='heat'))addHeat('Collision reported');}}
   c.g.rotation.y=c.yaw;}
   if(vehicle&&look.id===null)yaw+=angle(yaw,vehicle.yaw)*Math.min(1,dt*2.3);}
- else {let n=Math.hypot(sx,sy);if(n>1){sx/=n;sy/=n;n=1;}let speed=fast?8.2:4.7,dx=(Math.sin(yaw)*sy-Math.cos(yaw)*sx)*speed,dz=(Math.cos(yaw)*sy+Math.sin(yaw)*sx)*speed;
+ else {let n=Math.hypot(sx,sy);if(n>1){sx/=n;sy/=n;n=1;}
+ // Swimming (0.14): water is walkable at swim speed, and any shore,
+ // beach or dock edge is a climb-out — you can never be stranded.
+ const wasSwimming=swimming;
+ swimming=!currentInterior&&waterAt(player.position.x,player.position.z);
+ if(swimming&&!wasSwimming&&started){
+  ambience.cue('splash');
+  boatArt.splash(player.position.x,WATER_LEVEL+.1,player.position.z,16);
+  notify('Swimming — head for a beach, dock or boat. RUN swims faster.');
+ }
+ let speed=swimming?(fast?3.9:2.7):fast?8.2:4.7;
+ let dx=(Math.sin(yaw)*sy-Math.cos(yaw)*sx)*speed,dz=(Math.cos(yaw)*sy+Math.sin(yaw)*sx)*speed;
  // right is local camera +X: with a camera behind +Z-facing player, +X screen-right is negative world X.
- if(n>.07){move(player.position,dx*dt,dz*dt,.38);player.rotation.y+=angle(player.rotation.y,Math.atan2(dx,dz))*Math.min(1,dt*14);}anim(player,n*speed,gameTime,hit);player.position.y=floorAt(player.position.x,player.position.z);}
+ if(n>.07){
+  const p=player.position;
+  const inStrip=!currentInterior&&rawSolidAt(p.x,p.z)&&
+   !canMove(p.x,p.z,.38)&&!waterAt(p.x,p.z);
+  const ok=(x,z)=>currentInterior?canMove(x,z,.38)
+   :(swimStepOk(x,z,swimming||inStrip)||(!rawSolidAt(x,z)&&outOfBounds(x,z)))&&
+    !obstacles.some(b=>x+.38>b.x0&&x-.38<b.x1&&z+.38>b.z0&&z-.38<b.z1);
+  if(ok(p.x+dx*dt,p.z))p.x+=dx*dt;
+  if(ok(p.x,p.z+dz*dt))p.z+=dz*dt;
+  player.rotation.y+=angle(player.rotation.y,Math.atan2(dx,dz))*Math.min(1,dt*14);
+ }
+ if(swimming){
+  if(outOfBounds(player.position.x,player.position.z)){
+   const p=player.position,ddx=30-p.x,ddz=50-p.z,dd=Math.hypot(ddx,ddz)||1;
+   p.x+=ddx/dd*2.2*dt;p.z+=ddz/dd*2.2*dt;
+   if(seaWarn<=0){seaWarn=7;notify('Open sea — the current pushes you back toward Sunline.');}
+  }
+  poseSwim();player.userData.shadow.visible=false;
+  player.position.y=waveHeight(player.position.x,player.position.z,gameTime)-.62;
+ }else{
+  player.userData.shadow.visible=true;
+  anim(player,n*speed,gameTime,hit);
+  player.position.y=floorAt(player.position.x,player.position.z);
+ }}
  let nsGo=Math.floor(gameTime/12)%2===0;nsGreen.color.setHex(nsGo?0x63ef9d:0x1d4a34);nsRed.color.setHex(nsGo?0x571e28:0xff5368);ewGreen.color.setHex(nsGo?0x1d4a34:0x63ef9d);ewRed.color.setHex(nsGo?0xff5368:0x571e28);
  for(const c of cars){if(!c.ai||c===vehicle)continue;
   let p=c.g.position,along=c.axis==='x'?p.x:p.z,lateral=c.axis==='x'?p.z:p.x,sgn=c.axis==='x'?Math.sign(Math.sin(c.yaw))||1:Math.sign(Math.cos(c.yaw))||1;
@@ -1468,6 +1851,7 @@ function update(dt){gameTime+=dt;impactCooldown=Math.max(0,impactCooldown-dt);if
  for(const p of officers){if(!p.g.visible)continue;let target=pos(),d=dist(target,p.g.position);if(!p.nav||gameTime>p.navAt||dist(p.g.position,p.nav)<2.0){p.nav=roadAim(p.g.position,target);p.navAt=gameTime+.65;}let a=Math.atan2(p.nav.x-p.g.position.x,p.nav.z-p.g.position.z);
  // Choose an open direction toward player; intersections and collision boundaries keep cars on the road.
  let candidates=[a,a+.65,a-.65,a+1.2,a-1.2];let step=Math.min(d,vehicle?11:5.9)*dt;let choice=candidates.find(q=>canMove(p.g.position.x+Math.sin(q)*Math.max(step,.7),p.g.position.z+Math.cos(q)*Math.max(step,.7),.85));if(choice!==undefined){p.yaw+=angle(p.yaw,choice)*Math.min(1,dt*6);vehicleStep(p,Math.sin(p.yaw)*step,Math.cos(p.yaw)*step,p.yaw);}p.g.rotation.y=p.yaw;p.lights.forEach((l,i)=>l.visible=Math.floor(gameTime*5+i)%2===0);}
+ updatePatrolBoat(dt);
  for(const c of cars)if(!c.bike&&(c===vehicle||c.ai||c.highway))fleet.roll(c,dt);
  for(const c of officers)if(c.g.visible)fleet.roll(c,dt);
  updateMission(dt);updateExploration();if(health<=0)resetRun('BUSTED • Back at the marina.');hud(dt);
@@ -1499,7 +1883,7 @@ function visual(dt){
   atmosphere.update(gameTime,dark,renderer.getPixelRatio());
   interiors.update(gameTime,dark,pos(),currentInterior?.id||null);
   renderer.toneMappingExposure=1.06+dark*.1;
-  const p=pos(),d=vehicle?(vehicle.bike?7.4:9.6):currentInterior?3.6:6.4,h=vehicle?(vehicle.bike?3.2:4.1):currentInterior?2.55:3.15,desired=new T.Vector3(p.x-Math.sin(yaw)*d,p.y+h+pitch*(currentInterior?2:4),p.z-Math.cos(yaw)*d);
+  const p=pos(),d=vehicle?(vehicle.boat?(vehicle.kind==='boat'?11.5:8.6):vehicle.bike?7.4:9.6):currentInterior?3.6:swimming?5.4:6.4,h=vehicle?(vehicle.boat?(vehicle.kind==='boat'?4.6:3.4):vehicle.bike?3.2:4.1):currentInterior?2.55:swimming?2.3:3.15,desired=new T.Vector3(p.x-Math.sin(yaw)*d,p.y+h+pitch*(currentInterior?2:4),p.z-Math.cos(yaw)*d);
  // Shorten camera when a building is between the desired point and the avatar.
  for(let f=1;f>.18;f-=.12){let x=p.x+(desired.x-p.x)*f,z=p.z+(desired.z-p.z)*f;let blocked=obstacles.some(b=>x>b.x0-.3&&x<b.x1+.3&&z>b.z0-.3&&z<b.z1+.3&&desired.y<b.height);if(!blocked){desired.x=x;desired.z=z;break;}}
  camPos.lerp(desired,Math.min(1,dt*8));
@@ -1545,6 +1929,34 @@ function visual(dt){
     c.g.position.y=.009+floorAt(c.g.position.x,c.g.position.z);
     fleet.show(c,nearDetail(c.g,camera.position,tier.detail),true,false);
   }
+  for(const c of [...boats,patrolBoat]){
+    if(c===patrolBoat&&!c.active)continue;
+    c.g.visible=visibleFrom(c.g,camera.position,tier.scenery+50);
+    if(!c.g.visible)continue;
+    const p=c.g.position,sp=Math.abs(c.speed||0);
+    const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
+    p.y=waveHeight(p.x,p.z,gameTime)+clamp(sp*.008,0,.15);
+    const slope=Math.atan2(
+      waveHeight(p.x-fx*3,p.z-fz*3,gameTime)-waveHeight(p.x+fx*3,p.z+fz*3,gameTime),6);
+    const rollWave=Math.atan2(
+      waveHeight(p.x-fz*2,p.z+fx*2,gameTime)-waveHeight(p.x+fz*2,p.z-fx*2,gameTime),4);
+    c.pitch+=(slope-clamp(sp*.007,0,.1)-c.pitch)*Math.min(1,dt*3);
+    c.g.rotation.set(c.pitch,c.yaw,(c.lean||0)+rollWave*.7);
+    boatArt.show(c,dt,dark,c===vehicle);
+    if(c===vehicle)syncBoatRider(c);
+    if(c===patrolBoat)c.lights.forEach((l,i)=>l.visible=Math.floor(gameTime*5+i)%2===0);
+  }
+  boatArt.updateWake(dt);
+  for(const b of buoyMeshes){
+    b.g.visible=dist(b,camera.position)<tier.scenery+30;
+    if(!b.g.visible)continue;
+    b.g.position.y=waveHeight(b.x,b.z,gameTime);
+    b.g.rotation.set(Math.sin(gameTime*1.3+b.x)*.08,0,Math.cos(gameTime*1.1+b.z)*.08);
+    const active=sideJob?.kind==='harbor'&&
+      Math.hypot(sideJob.buoys[sideJob.index].x-b.x,sideJob.buoys[sideJob.index].z-b.z)<2;
+    b.g.scale.setScalar(active?1.3+.18*Math.sin(gameTime*5):1);
+    b.lampMat.opacity=active?.95:.3+dark*.6;
+  }
   for(const npc of pedestrians){
     const g=npc.g;
     g.visible=visibleFrom(g,camera.position,tier.actors);
@@ -1574,7 +1986,7 @@ function visual(dt){
   aimShadows({position:sunOffset},dark,realShadow);
   ring.visible=beacon.visible=diamond.visible=started&&!onAir&&!cutscene.active&&!currentInterior;
   const mark=visualTarget(),y=(phase==='story'||phase==='chapter4')?.51:floorAt(mark.x,mark.z)+.08;
-  const markColor=(phase==='story'||phase==='chapter4')?0xff725c:phase==='taxi'?0xffd23f:phase==='rush'?0xff9f43:exploreMode&&phase==='meet'?0x52dfd6:serviceTarget&&phase==='meet'?0xbe92ef:0xffca65;
+  const markColor=(phase==='story'||phase==='chapter4')?0xff725c:phase==='taxi'?0xffd23f:phase==='rush'?0xff9f43:phase==='harbor'?0x37d5e8:exploreMode&&phase==='meet'?0x52dfd6:serviceTarget&&phase==='meet'?0xbe92ef:0xffca65;
   for(const card of cardMarkers){card.mesh.rotation.y+=dt*1.6;card.mesh.position.y=card.y+.18*Math.sin(gameTime*2.2+card.phase);card.mesh.visible=!night.postcards.includes(card.id)&&dist(p,card.mesh.position)<65;}ring.material.color.setHex(markColor);beacon.material.color.setHex(markColor);diamond.material.color.setHex(markColor);ring.position.set(mark.x,y,mark.z);ring.scale.setScalar(1+.12*Math.sin(gameTime*3));beacon.position.set(mark.x,2+y,mark.z);diamond.position.set(mark.x,4.2+y+.3*Math.sin(gameTime*2),mark.z);diamond.rotation.y+=dt;renderer.render(scene,camera);}
 function resize(){graphics.resize();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}window.addEventListener('resize',resize);
 window.addEventListener('orientationchange',resize);
@@ -1613,9 +2025,10 @@ function tick(now){
   }
   previousMode=mode;
   ambience.update(dt,{playing:active,speed:vehicle?vehicle.speed:null,bike:!!vehicle?.bike,
+    craft:vehicle?.boat?vehicle.kind:null,swimming,
     moving:Math.hypot(stick.x,stick.y)>.18||keys.has('w')||keys.has('a')||keys.has('s')||keys.has('d'),
     running:boost||keys.has('shift'),dark:coast.dark,
-    beach:clamp((-pos().z-64)/52,0,1)});
+    beach:playerOnWater()?1:clamp((-pos().z-64)/52,0,1)});
   requestAnimationFrame(tick);
 }
 hud(1);requestAnimationFrame(tick);
@@ -1646,18 +2059,21 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
 // ?debug=1 enables a teleport for smoke tests and screenshot passes.
 if(new URLSearchParams(location.search).has('debug')){
   window.sunlineCanMove=(x,z,r=.38)=>canMove(x,z,r);
+  window.sunlineWater=(x,z,kind)=>kind?boatCanFloat(x,z,kind):waterAt(x,z);
   window.sunlineTeleport=(x,z,heading=0)=>{
     if(vehicle){ // bring the current ride along for driving smoke tests
-      vehicle.g.position.set(x,floorAt(x,z)+.009,z);
-      vehicle.yaw=heading;vehicle.speed=0;
+      vehicle.g.position.set(x,vehicle.boat?WATER_LEVEL:floorAt(x,z)+.009,z);
+      vehicle.yaw=heading;vehicle.speed=0;vehicle.vx=vehicle.vz=0;
       if(vehicle.bike){vehicle.air=null;vehicle.fallen=false;syncRider(vehicle);}
+      if(vehicle.boat)syncBoatRider(vehicle);
       player.rotation.y=yaw=heading;
       camPos.set(x-Math.sin(heading)*7.4,4.2,z-Math.cos(heading)*7.4);
       redraw=true;hud(1);
-      return {x,z,district:districtAt(x,z),vehicle:vehicle.bike?'bike':'car'};
+      return {x,z,district:districtAt(x,z),
+        vehicle:vehicle.boat?vehicle.kind:vehicle.bike?'bike':'car'};
     }
     currentInterior=x>1500?INTERIORS.find(d=>Math.abs(roomOrigin(d)[0]-x)<40)||null:null;
-    player.position.set(x,floorAt(x,z),z);
+    player.position.set(x,waterAt(x,z)?WATER_LEVEL:floorAt(x,z),z);
     player.rotation.y=yaw=heading;
     camPos.set(x-Math.sin(heading)*6.4,4.2,z-Math.cos(heading)*6.4);
     redraw=true;hud(1);
@@ -1671,6 +2087,6 @@ window.sunlineState=()=>({playing,phase,gameSeconds:gameTime,graphics:graphics.s
   story:{...story,endings:[...story.endings],screen:storyScreen,relayTime,noteIndex,
     target:phase==='story'?stopId():null,memoryOnly,
     path:guide?.line.map(({x,z})=>({x,z}))||[],canInteract:canTalk()},
-  cash,completed,health,wanted,interior:currentInterior?.id||null,interiorSave:{...interiorSave,visited:[...interiorSave.visited]},night:{standing:night.standing,rank:rankFor(night.standing).name,postcards:night.postcards.length,streak:night.streak},sideJob:sideJob?{kind:sideJob.kind,stage:sideJob.stage,time:Math.ceil(sideJob.time)}:null,chapter:{stage:chapter.stage,endings:[...chapter.endings],rally:[...chapter.rally],timer:Math.ceil(chapterTimer)},cutscene:cutscene.state,discovered:[...discovered],snacks,homeOwned,homeActive,paintUnlocked,paintIndex,servicesOpen,serviceTarget:serviceTarget?.id??null,exploreMode,exploreTarget:exploreTarget?.id??null,traffic:cars.filter(c=>c.ai).map(c=>({x:c.g.position.x,z:c.g.position.z,speed:c.speed,axis:c.axis,stop:c.stopReason,taxi:!!c.taxi})),signalNS:Math.floor(gameTime/12)%2===0,heatClear,impactCount,lastImpact,vehicle:!!vehicle,vehicleKind:vehicle?(vehicle.bike?'bike':'car'):null,speed:vehicle?vehicle.speed:0,vehicleYaw:vehicle?vehicle.yaw:null,bike:vehicle?.bike?{lean:vehicle.lean,pitch:vehicle.pitch,air:!!vehicle.air,fallen:vehicle.fallen}:null,bestJump:bikeSave.bestJump,bikes:bikes.map(b=>({x:b.g.position.x,z:b.g.position.z,place:b.place,fallen:b.fallen})),raceIndex,raceTime,position:{x:pos().x,z:pos().z},cameraYaw:yaw,frameDrawCalls:renderer.info.render.calls,
+  cash,completed,health,wanted,interior:currentInterior?.id||null,interiorSave:{...interiorSave,visited:[...interiorSave.visited]},night:{standing:night.standing,rank:rankFor(night.standing).name,postcards:night.postcards.length,streak:night.streak},sideJob:sideJob?{kind:sideJob.kind,stage:sideJob.stage||null,time:Math.ceil(sideJob.time),index:sideJob.index??null,buoys:sideJob.buoys?.length??null,course:sideJob.course||null}:null,chapter:{stage:chapter.stage,endings:[...chapter.endings],rally:[...chapter.rally],timer:Math.ceil(chapterTimer)},cutscene:cutscene.state,discovered:[...discovered],snacks,homeOwned,homeActive,paintUnlocked,paintIndex,servicesOpen,serviceTarget:serviceTarget?.id??null,exploreMode,exploreTarget:exploreTarget?.id??null,traffic:cars.filter(c=>c.ai).map(c=>({x:c.g.position.x,z:c.g.position.z,speed:c.speed,axis:c.axis,stop:c.stopReason,taxi:!!c.taxi})),signalNS:Math.floor(gameTime/12)%2===0,heatClear,impactCount,lastImpact,vehicle:!!vehicle,vehicleKind:vehicle?(vehicle.boat?vehicle.kind:vehicle.bike?'bike':'car'):null,swimming,boatSave:{...boatSave},patrolBoat:patrolBoat.active?{x:patrolBoat.g.position.x,z:patrolBoat.g.position.z}:null,boats:boats.map(b=>({kind:b.kind,x:b.g.position.x,z:b.g.position.z,place:b.place})),speed:vehicle?vehicle.speed:0,vehicleYaw:vehicle?vehicle.yaw:null,bike:vehicle?.bike?{lean:vehicle.lean,pitch:vehicle.pitch,air:!!vehicle.air,fallen:vehicle.fallen}:null,bestJump:bikeSave.bestJump,bikes:bikes.map(b=>({x:b.g.position.x,z:b.g.position.z,place:b.place,fallen:b.fallen})),raceIndex,raceTime,position:{x:pos().x,z:pos().z},cameraYaw:yaw,frameDrawCalls:renderer.info.render.calls,
   frameTriangles:renderer.info.render.triangles, renderRatio:renderer.getPixelRatio(),
   memory:{...renderer.info.memory}});
