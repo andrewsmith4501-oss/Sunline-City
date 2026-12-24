@@ -21,7 +21,7 @@ renderer.setSize(innerWidth,innerHeight,false);renderer.outputColorSpace=T.SRGBC
 const scene=new T.Scene();scene.background=new T.Color(0xf3ae8e);scene.fog=new T.FogExp2(0xe7ae99,.006);
 const camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.35,540);
 const hemi=new T.HemisphereLight(0xffefde,0x507d85,2.15);scene.add(hemi);
-const sun=new T.DirectionalLight(0xffc39b,2.8);sun.position.set(-52,40,-65);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=sun.shadow.camera.bottom=-50;sun.shadow.camera.right=sun.shadow.camera.top=50;sun.shadow.camera.near=20;sun.shadow.camera.far=300;sun.shadow.bias=-0.0002;sun.shadow.normalBias=.22;const sunOffset=new T.Vector3();let shadowTier=0,shadowReady=false;
+const sun=new T.DirectionalLight(0xffc39b,2.8);sun.position.set(-52,40,-65);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=sun.shadow.camera.bottom=-50;sun.shadow.camera.right=sun.shadow.camera.top=50;sun.shadow.camera.near=70;sun.shadow.camera.far=240;sun.shadow.bias=-0.0006;sun.shadow.normalBias=.5;const sunOffset=new T.Vector3();let shadowTier=0,shadowReady=false;
 const rim=new T.DirectionalLight(0x69b6ff,.55);rim.position.set(55,18,35);scene.add(rim);
 const coast=createCoast({scene,sun,hemi,rim});
 const facades=makeFacades(scene), streetLight=makeStreetLight();
@@ -29,7 +29,7 @@ const mat=(c,rough=0.8,metal=0)=>new T.MeshStandardMaterial({color:c,roughness:r
 const matte=color=>new T.MeshLambertMaterial({color});
 const palette={asphalt:matte(0x344450),sidewalk:matte(0xc5bcac),sand:matte(0xe5c3a0),grass:matte(0x658c81),white:mat(0xffeee3),stripe:mat(0xe2bc80),glass:mat(0x326879,.27,.12),dark:mat(0x182f39),rubber:mat(0x18212b),wood:matte(0x947154),leaf:mat(0x4b9689),leaf2:mat(0x87ba86),trunk:mat(0x9d7462),water:mat(0x319aab,.34,.16),gold:mat(0xffba5c)};
 const unit=new T.BoxGeometry(1,1,1);
-groundSurfaces(palette);
+groundSurfaces(palette);palette.sand.userData.noReceive=true;
 palette.asphalt.userData.road=true;
 const {attach:movingShadow,aim:aimShadows}=makeMovingShadows();
 const round=new T.SphereGeometry(1,12,8),rimPaint=mat(0x647482,.55,.4);
@@ -619,7 +619,7 @@ function visual(dt){
   const dark=coast.update(gameTime,graphics.time,tier.water);
   if(!shadowReady){shadowReady=true;scene.traverse(m=>{if(!m.isMesh)return;const mt=m.material;
     if(!mt||mt.isShaderMaterial||mt.isMeshBasicMaterial||mt.transparent||mt.userData.shadow||mt.userData.noShadow)return;
-    m.receiveShadow=true;m.castShadow=!mt.userData.ground;});}
+    m.receiveShadow=!mt.userData.noReceive;m.castShadow=!mt.userData.ground;});}
   sunOffset.copy(sun.position).normalize().multiplyScalar(150);
   const realShadow=tier.shadow>0?1:0;
   if(tier.shadow!==shadowTier){shadowTier=tier.shadow;sun.castShadow=realShadow>0;
