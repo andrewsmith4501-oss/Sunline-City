@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.7.0';
+import * as T from './vendor/three.module.min.js?v=0.7.1';
 
 export function floorAt(x,z) {
   if (z < -119 && x > -32.5 && x < -17.5) return .407;

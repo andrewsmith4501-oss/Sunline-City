@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.min.js?v=0.7.0';
+import * as T from './vendor/three.module.min.js?v=0.7.1';
 
 // Use a separate stream for cosmetic details so vehicles and collision layouts stay stable.
 export function pattern(seed) {
