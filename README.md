@@ -95,10 +95,10 @@ A motorboat is steady and roomy (about 26 knots, 32 on boost); a jet ski is quic
 The Sunline Field prop plane flies. Walk up on the apron and tap **Fly** (or press **E**) — no purchase required. Kit's $150 lesson voucher from the Field Office buys her voice in your ear for your first flight: a short sequence of tutorial toasts covering throttle, rotation, banking, stalls and landing. Without it she still lets you take the plane up, with a shrug and the same controls.
 
 - **Throttle** — hold **R** / **THROTTLE+** to spool up, **F** / **THROTTLE−** to cut it. Holding **Boost** also pushes the throttle up. **Space** / the brake button cuts throttle and brakes.
-- **Pitch** — **W/S**, the left stick up/down, or the **PITCH+ / PITCH−** buttons that appear only in the plane. Up climbs, down descends (arcade, not inverted).
+- **Pitch** — flight-stick style: **pull back to climb, push forward to descend**. **S** / stick down / the **NOSE ▲** button raises the nose; **W** / stick up / **NOSE ▼** drops it. (Inverted in 0.15.1; ground movement is unchanged.)
 - **Bank to turn** — **A/D** or stick left/right rolls the wings and the plane turns into the bank, wider the faster you fly.
-- **Takeoff** — throttle up, roll down the 180 m runway, pull up past about 70 km/h. **Stall** — too slow and the nose drops on its own; throttle up and let speed build. The HUD shows airspeed, altitude, a stall warning and a little artificial horizon.
-- **Landing** — throttle back, flare, and touch down gentle. Smooth, hard and crash are graded by sink rate, speed and bank. Land on the runway or the new **Larkspur Strip** grass field south of the farm for the kindest grade; fields and beaches work in a pinch. Ditch in the bay and you swim ashore while Kit fishes the plane out; crash and she tows it back to the apron. The ceiling is about 220 m and the edge of Sunline airspace banks you back toward the island with a warning — no silent walls, same as the open sea.
+- **Takeoff** — throttle up, roll down the 180 m runway, pull back past about 70 km/h. **Stall** — too slow and the nose drops on its own; throttle up and let speed build. The HUD shows airspeed, altitude, a stall warning and a little artificial horizon.
+- **Landing** — throttle back, flare by pulling back, and touch down gentle. Smooth, hard and crash are graded by sink rate, speed and bank. Land on the runway or the new **Larkspur Strip** grass field south of the farm for the kindest grade; fields and beaches work in a pinch. Ditch in the bay and you swim ashore while Kit fishes the plane out; crash and she tows it back to the apron. The ceiling is about 220 m and the edge of Sunline airspace banks you back toward the island with a warning — no silent walls, same as the open sea.
 - **Sky Tour** (job button, or **K**, in the plane) — six glowing rings over Sunline Field, Bayview Pier, Sunspire Tower, Eastport Marina, Lighthouse Point and Larkspur Farm, against the clock. Pay scales with time to spare and your streak; your best time is saved. Cloud puffs drift at flying height and gulls scatter below — fly straight through both.
 - **Wanted** — there is no air police. The road patrol drives to Sunline Field and waits; land and the chase resumes. The harbor patrol still owns the water.
 
@@ -134,7 +134,7 @@ The same browser-local `sunline-v1` record holds your cash, job count, discoveri
 | Taxi fare (in a car, not on a bike or boat) | Taxi Fare | T |
 | Harbor Run (in a boat or jet ski) | Harbor Run | Y |
 | Sky Tour (in the plane) | Sky Tour | K |
-| Plane throttle / pitch | THROTTLE+ / THROTTLE−, PITCH+ / PITCH− | R / F, W / S (bank A / D) |
+| Plane throttle / pitch | THROTTLE+ / THROTTLE−, NOSE ▲ / NOSE ▼ | R / F, S climbs / W descends (bank A / D) |
 | Delivery Rush | Delivery Rush | P |
 | Eat a snack when hurt | Snack | H |
 | Pause or close menu | Pause or × | Escape |
