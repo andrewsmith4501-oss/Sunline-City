@@ -6,37 +6,37 @@
 // Every spot is reachable on foot (pier, boardwalk, plazas, parks, streets).
 export const POSTCARDS = [
   {id:'pier', x:-25, z:-136, place:'Bayview Pier',
-   line:'“Mum rang the third bell for runners. I still listen for it.” — I.'},
+   line:'“Grandma Rosa rang a third bell for late runners: run, we’ll wait. — Aunt Inez keeps the tradition.”'},
   {id:'rail', x:-53, z:-116.4, place:'the beach rail',
    line:'“Shift ends at dawn. The water does the talking until then.”'},
   {id:'market', x:-54, z:-57.5, place:'Palm Market',
-   line:'“Sol fixed my radio for a bag of oranges. It only plays harbor stations now.”'},
+   line:'“Sol fixed my radio for a bag of oranges. Best repair shop in Sunline City.”'},
   {id:'gardens', x:54, z:48.2, place:'Skyline Gardens',
    line:'“Fountain coins are just small anchors. We all stay a little longer.”'},
   {id:'court', x:-90, z:90, place:'Northline court',
-   line:'“We sang the third bell so loud the ferry answered. Best night of my life.”'},
+   line:'“Festival night at the court. Whole night shift, one bell, everybody listening.”'},
   {id:'spire', x:11.5, z:6.5, place:'Sunspire Tower',
-   line:'“From the console you can hear every kitchen radio in the district.”'},
+   line:'“Sunspire Tower can reach every kitchen radio in the district. Sol proved it.”'},
   {id:'pool', x:-24, z:-96, place:'the plaza pool',
    line:'“Night cleaners eat lunch here at 3 a.m. The city is ours then.”'},
   {id:'safehouse', x:-72, z:64, place:'Northline street',
-   line:'“Left the porch light on for whoever’s walking home from the late boat.”'},
+   line:'“Tomas leaves the porch light on for whoever walks home from the late shift.”'},
   {id:'garage', x:6.5, z:-66, place:'Sunline Garage',
    line:'“She purrs again. Tell the morning crew the taxi’s ready.”'},
   {id:'downtown', x:6.5, z:-6.5, place:'downtown corner',
-   line:'“Two bells for leaving, three for running. I ran. I made it.”'},
+   line:'“Two bells meant leaving. A third meant run, we’ll wait. I ran. I made it.”'},
   {id:'plaza', x:-18, z:-99, place:'Bayview Plaza',
    line:'“The courier knows every shortcut and pretends not to.”'},
   {id:'stage', x:-90, z:79.5, place:'the broadcast stage',
-   line:'“Whoever you are: the night shift heard you. Thank you.”'},
+   line:'“To Jules Vale: thanks for ringing the bell for us. — the night shift”'},
   {id:'eastport', x:300, z:-121, place:'Eastport Marina',
    line:'“Fishing fleet leaves at four. The gulls clock in earlier.”'},
   {id:'lighthouse', x:374, z:-106, place:'Lighthouse Point',
-   line:'“A light is just a bell you can see from farther away.”'},
+   line:'“Wren hid something precious in the lamp room once. Ask her nicely.”'},
   {id:'farm', x:180, z:152, place:'Larkspur Farm',
    line:'“Night shift ends, field shift begins. Same sky, different coffee.”'},
   {id:'airfield', x:-186, z:200, place:'Sunline Field',
-   line:'“One runway, no tower radio. We wave planes in like ferries.”'},
+   line:'“Kit’s airline: one runway, one plane, one mechanic. Jules flies now too.”'},
 ];
 export const POSTCARD_IDS = POSTCARDS.map(card => card.id);
 
@@ -91,57 +91,58 @@ export function deliverySeconds(distance) {
 export const PASSENGERS = [
   {name:'Mara the baker', pickup:'“Flour on my shoes, sorry. Dawn shift waits for no one.”',
    dropoff:'“You drive like the ferry’s leaving. I like it.”'},
-  {name:'Old Tomas', pickup:'“Third bell got me home for forty years, kid.”',
-   dropoff:'“Tell Inez the harbor still owes me a dance.”'},
+  {name:'Old Tomas', pickup:'“Rosa’s third bell got me home for forty years, kid.”',
+   dropoff:'“Tell Captain Inez the harbor still owes me a dance.”'},
   {name:'Priya, night nurse', pickup:'“Quiet car, warm seat. You’re a saint.”',
    dropoff:'“Home before the sun. That’s the whole trick.”'},
   {name:'Deckhand Jo', pickup:'“Missed the crew bus again. Don’t tell the captain.”',
-   dropoff:'“If she asks, I swam. Faster than walking, anyway.”'},
+   dropoff:'“If Captain Inez asks, I was never late.”'},
   {name:'Sol’s cousin Rey', pickup:'“Sol said the night drivers here know every shortcut.”',
    dropoff:'“He was right. He’ll be unbearable about it.”'},
-  {name:'The lighthouse keeper’s kid', pickup:'“Dad says the light’s just a bell you can see.”',
+  {name:'The lighthouse keeper’s kid', pickup:'“Dad keeps the lighthouse. Wren says hi, by the way.”',
    dropoff:'“Thanks. I’ll wave from the gallery tonight.”'},
 ];
 
 export const STREET_LINES = [
-  '“Third bell still rings in my head on the walk home.”',
+  '“Crane wanted a resort. The town wanted its ferry. Guess who won.”',
   '“Market oranges at midnight. This city gets it.”',
-  '“Ferry’s gone, but the harbor hums the same tune.”',
+  '“Jules Vale came home and the whole harbor changed.”',
   '“Night shift coffee hits different by the water.”',
   '“Sol fixed my radio. Now it only plays the good station.”',
-  '“You can hear the court singing from two streets over.”',
+  '“You can hear Rosa’s bell from two streets over.”',
   '“Dawn crew’s coming. Time for the rest of us to vanish.”',
-  '“Inez waved from the wheelhouse. Made my whole week.”',
+  '“Captain Inez waved from the wheelhouse. Made my whole week.”',
   '“Postcards keep turning up. Somebody’s mailing the past.”',
-  '“Taxi drivers here know who’s running late by the footsteps.”',
+  '“Dana Cross works for the town now. Nobody saw that coming.”',
 ];
 
-// After the broadcast, Inez and Sol keep talking. Lines rotate per visit
-// and remember which ending(s) the player chose.
-export function postStoryLines(who, endings = [], chapterEnding = null) {
-  const tape = endings.includes('tape'), crowd = endings.includes('crowd');
+// After the campaign, Inez and Sol keep talking. Lines rotate per
+// visit and remember which ending the player chose.
+export function postStoryLines(who, endings = []) {
+  const broadcast = endings.includes('broadcast');
+  const museum = endings.includes('museum');
   if (who === 'inez') return [
-    chapterEnding === 'rally'
-      ? '“Four hundred names on that petition, runner. The company’s lawyers have started calling me captain again.”'
-      : chapterEnding === 'museum'
-      ? '“Went to see her behind glass. Polished her with my sleeve when the guard wasn’t looking.”'
-      : '“Harbor’s quieter without the ferry. Quieter, not empty. You saw to that.”',
-    tape ? '“Mum’s tape still rolls over the court some nights. The deckhands hum along.”'
-         : '“The court sang her bell for her. Mum would have rung a fourth just for that.”',
-    crowd && tape ? '“Both endings, runner. Greedy. I approve.”'
-                  : '“There’s another bell in that story, if you ever want to hear it.”',
-    '“Night shift’s yours now. Look after them like they looked after us.”',
+    broadcast
+      ? '“Ferry’s running again, Jules. First crossing Monday, and you ring the third bell.”'
+      : museum
+      ? '“Went to see Rosa’s bell at the museum. Her name is spelled right. I polished it with my sleeve.”'
+      : '“Harbor’s quieter without the ferry. Quieter, not empty.”',
+    broadcast && museum
+      ? '“Both endings, Jules. You’ve lived this story twice. I approve.”'
+      : '“Crane’s resort is dead and Dana works for the town now. Funny old harbor.”',
+    '“Night shift’s yours now. Look after them like Rosa did.”',
+    '“Come by the pier sometime. No job, no package. Just coffee.”',
   ];
   return [
-    chapterEnding === 'rally'
-      ? '“Pirate broadcast’s a legend now. Three stations offered me a show. I said the night shift already has one.”'
-      : chapterEnding === 'museum'
+    broadcast
+      ? '“That broadcast is legend now. Three stations offered me a show. I told them the night shift already has one.”'
+      : museum
       ? '“Museum money fixed the stall roof. Every raindrop that doesn’t hit me says thanks.”'
       : '“Stall’s open, radio’s warm. The district runs on gossip and batteries.”',
-    crowd ? '“Whole court singing. I still get goosebumps rewinding it.”'
-          : '“That tape. Six years of running, and her laugh still gets me home.”',
-    tape && crowd ? '“Tape and crowd both. You’re basically harbor royalty now.”'
-                  : '“Run it back sometime. I want to hear the other ending.”',
+    broadcast && museum
+      ? '“Broadcast and museum both. You’re basically harbor royalty now.”'
+      : '“Replay a chapter sometime. I want to hear how the other ending sounds.”',
     '“Postcards, fares, parcels — the night shift never really clocks out.”',
+    '“You chose us over Dana’s money, Jules. I won’t forget that.”',
   ];
 }

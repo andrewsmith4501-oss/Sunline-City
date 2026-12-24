@@ -1,5 +1,6 @@
-import {STOPS, ENDINGS, CALL, NOTES, currentStop, payout} from './story.js?v=0.16.0';
-import {CHAPTER4_OBJECTIVES, CHAPTER4_ENDINGS} from './chapter4.js?v=0.16.0';
+import {CAMPAIGN_TITLE, CHAPTERS, MISSIONS, ENDINGS, CALL, NOTES,
+  currentMission, currentStep, campaignComplete, unlockedChapters,
+  recapFor, chapterMissions} from './campaign.js?v=0.17.0';
 
 // Original cut-paper portraits and a harbor vignette, drawn in the client.
 function picture(subject) {
@@ -42,115 +43,124 @@ function button(action, label, style='primary') {
   return `<button class="story-${style}" data-action="${action}">${label}</button>`;
 }
 
-export function renderJournal({story, screen, active, live, remaining, noteIndex, memoryOnly, landmarks, reward, night, chapter, chapterActive}) {
-  const done = story.checkpoint === 'complete';
-  const stop = currentStop(story);
-  const progress = STOPS.indexOf(stop);
-  const final = ENDINGS[story.endings.at(-1)];
-  const repeat = Boolean(story.endings.length);
-  const place = id => landmarks.find(l => l.id === id).name;
-  const nextId = live ? 'northline' : story.checkpoint;
+// Journal for The Harbor Line. Screens: journal, tune, miss, choice,
+// ending. The journal always answers three questions in plain words:
+// what happened so far, what is the next mission, and who gave it.
+export function renderJournal({campaign, screen, active, noteIndex,
+    memoryOnly, night, reward, ending}) {
   const panel = document.getElementById('story-panel');
-  let title, eyebrow, body, buttons, status;
-  status = memoryOnly ? 'Session only · save unavailable' :
-    live ? 'Saved at Skyline Gardens' : progress===0 ? 'Checkpoints save here' : 'Saved on this device';
+  const mission = currentMission(campaign);
+  const stepDef = currentStep(campaign);
+  const done = campaignComplete(campaign);
+  let title, eyebrow, body, buttons;
+  let status = memoryOnly ? 'Session only · save unavailable'
+    : 'Saved on this device';
 
-  if (screen==='journal') {
-    title = 'Third Bell';
-    eyebrow = `Story journal  /  ${done?'Complete':repeat?'Replay': 'Chapter 0'+stop.chapter+' of 03'}`;
-    const line = done ? `${final.title} · ${story.endings.length}/2 endings heard. Play again to change the broadcast.` :
-      live ? `Reach Northline Park on foot. ${Math.ceil(remaining)} seconds left. The clock is paused.` :
-      progress===0 ? 'The last ferry sails tonight. Help Inez bring a lost harbor sound to the night shift.' :
-      `${stop.title} · ${stop.hint}. ${stop.id==='gardens'?'The run starts when you take the receiver.':''}`;
-    body = `<div class="radio-intro">${picture()}<p>${line}</p></div>
-      <ol class="story-itinerary">${STOPS.map((entry,i)=>{
-        const current = nextId===entry.id;
-        const checked = done || i<progress || (live && entry.id==='gardens');
-        return `<li class="${checked?'visited':current?'next':''}" ${current?'aria-current="step"':''}>
-          <i>${checked?'✓':'0'+(i+1)}</i><div><b>${place(entry.id)}</b>
-          <span>${current && live?'Deliver the receiver':entry.objective}</span></div>
-          <small>${current?'NEXT':!repeat && entry.reward?'+$'+entry.reward:''}</small></li>`;
-      }).join('')}</ol>`;
-    if (chapter) {
-      const obj = CHAPTER4_OBJECTIVES[chapter.stage];
-      const heard = Object.entries(CHAPTER4_ENDINGS)
-        .map(([id,e]) => `<span>${chapter.endings.includes(id)?'✓ '+e.caption:'○ Ending unheard'}</span>`).join('');
-      body += `<p class="story-aside">Chapter 4 · <b>Low Water</b> — ${chapter.stage==='locked'
-        ? 'Finish Third Bell to unlock. The ferry company is coming for the bell.'
-        : (chapter.stage==='available' ? 'The ferry company is coming for the bell. Begin when you’re ready.' : obj.title + '. ' + obj.hint)}</p>` +
-        (chapter.endings.length ? `<div class="ending-log">${heard}</div>` : '');
-    }
-    if (night) body += `<p class="story-aside">City standing · <b>${night.rank}</b> (${night.points} pts) · Lost postcards ${night.cards}/${night.total}</p>`;
-    if (repeat) body += `<div class="ending-log">${Object.entries(ENDINGS).map(([id,e]) => `<span>${story.endings.includes(id)?'✓ '+e.title:'○ Ending unheard'}</span>`).join('')}</div>`;
-    if (repeat && !live && !memoryOnly) status='Rewards already earned';
-    if (chapterActive) {
-      buttons = button('ch4-suspend','Free roam','subtle')+button('close','Keep going');
-    } else if (active) {
-      buttons = button('suspend','Free roam','subtle')+button('close','Keep going');
-    } else if (done && chapter && chapter.stage!=='locked') {
-      const label = chapter.stage==='complete' ? 'Replay Chapter 4'
-        : chapter.stage==='available' ? 'Start Chapter 4 · Low Water' : 'Resume Chapter 4';
-      buttons = button('replay','Replay Third Bell','subtle')+button('ch4-start',label);
-    } else if (chapter && chapter.stage!=='locked') {
-      const label = chapter.stage==='complete' ? 'Replay Chapter 4'
-        : chapter.stage==='available' ? 'Start Chapter 4 · Low Water' : 'Resume Chapter 4';
-      buttons = button('start','Resume Third Bell','subtle')+button('ch4-start',label);
-    } else {
-      buttons = button(done?'replay':'start',done?'Replay story':progress===0?'Start story':'Resume story');
-    }
-  } else if (screen==='lost' || screen==='miss') {
-    const timed = screen==='lost';
-    title=timed?'Signal lost':'Off frequency';
-    eyebrow='Third Bell  /  Try again';
-    body=`<div class="radio-intro">${picture('Sol Venn')}<p>${timed?
-      'The receiver ran out of charge. Sol has a spare at the Gardens. Retry returns you there on foot with a fresh 55 seconds.':
-      'That note closed the tower link. Try Low, High, then Middle. The lights will guide you.'}</p></div>
-      <p class="story-aside">Your cash and earlier objectives are safe.</p>`;
-    buttons=button('suspend','Free roam','subtle')+button('retry',timed?'Retry at Gardens':'Retry tuning');
-  } else if (screen==='ending') {
-    title=final.title;
-    eyebrow='Third Bell  /  Story complete';
-    body=`<p class="story-quote">${final.line}</p>`;
-    buttons=button('journal','Journal','subtle')+button('close','Free roam');
-    if (!memoryOnly) status = `${reward?'+$'+reward+' · ':''}${story.endings.length}/2 endings · Saved`;
-  } else if (screen==='chapter4-choice') {
-    title='The bell’s fate';
-    eyebrow='Low Water  /  Finale';
-    body=`<div class="radio-intro">${picture('Inez Mora')}<p>“Tower’s hot, court’s listening, and the buyer’s cheque is real. Ring her over the whole district and take our chances — or let her rest behind glass and fix the harbor with the money?”</p></div>
-      <p class="story-aside">Broadcast the rally and the patrol will come. You’ll need the safehouse. The museum pays $600, no questions asked.</p>`;
-    buttons=button('ch4-rally','Broadcast the rally')+button('ch4-museum','Sell to the museum','alternate');
-  } else if (screen==='chapter4-ending') {
-    const end = CHAPTER4_ENDINGS[chapter?.endings.at(-1)] || CHAPTER4_ENDINGS.rally;
-    title=end.title;
-    eyebrow='Low Water  /  Chapter complete';
-    body=`<p class="story-quote">${end.line}</p>`;
-    buttons=button('journal','Journal','subtle')+button('close','Free roam');
-    if (!memoryOnly) status = `${reward?'+$'+reward+' · ':''}${chapter.endings.length}/2 chapter endings · Saved`;
-  } else {
-    title=stop.speaker;
-    eyebrow=`${place(stop.id)}  /  ${stop.role}`;
-    body=`<div class="radio-intro">${picture(stop.speaker)}<p>“${stop.line}”</p></div>`;
-    if (stop.aside) body+=`<p class="story-aside">${stop.aside}</p>`;
-    if (stop.id==='spire') {
-      body+=`<ol class="radio-call" aria-label="Call sequence">${CALL.map((note,i) =>
+  if (screen === 'tune') {
+    title = 'Tune the tower link';
+    eyebrow = 'Sunspire Tower / Sol is listening';
+    body = `<div class="radio-intro">${picture('Sol Venn')}<p>
+      “Play Rosa’s bell call on the console: <b>Low, High, Middle</b>.
+      That opens Meridian’s radio channel so I can record them.”</p></div>
+      <ol class="radio-call" aria-label="Call sequence">${CALL.map((note,i) =>
         `<li class="${i<noteIndex?'lit':''}" ${i===noteIndex?'aria-current="step"':''}>${i<noteIndex?'✓ ':''}${NOTES[note]}</li>`).join('')}</ol>`;
-      buttons=NOTES.map((label,i)=>button('note-'+i,`<span>${i+1}</span> ${label}`,'pad')).join('');
-    } else if (stop.id==='northline') {
-      buttons=button('tape','Play the tape')+button('crowd','Go live','alternate');
+    buttons = NOTES.map((label,i) =>
+      button('note-'+i, `<span>${i+1}</span> ${label}`, 'pad')).join('');
+  } else if (screen === 'miss') {
+    title = 'Wrong note';
+    eyebrow = 'Sunspire Tower / Try again';
+    body = `<div class="radio-intro">${picture('Sol Venn')}<p>
+      “That note closed the channel. No harm done — play
+      <b>Low, High, Middle</b> and we’re back in.”</p></div>`;
+    buttons = button('suspend','Free roam','subtle') +
+              button('retry','Retry tuning');
+  } else if (screen === 'choice') {
+    title = 'Choose the bell’s fate';
+    eyebrow = 'Last Bell / Festival night';
+    body = `<div class="radio-intro">${picture('Inez Mora')}<p>
+      “The recording is ready and the bell is here, Jules. Ring her and
+      broadcast, and the patrol will come — you’ll have to reach the
+      safehouse. Sell her, and Crane’s $600 saves the harbor while the
+      ferry stays shut. Your call.”</p></div>
+      <p class="story-aside">Both endings are recorded. Replay Chapter 5
+      from the journal to hear the other.</p>`;
+    buttons = button('choose-broadcast','Ring it · broadcast the proof') +
+              button('choose-museum','Sell it · $600 to the museum','alternate');
+  } else if (screen === 'ending') {
+    const end = ENDINGS[ending] || ENDINGS.broadcast;
+    title = end.title;
+    eyebrow = CAMPAIGN_TITLE + ' / Story complete';
+    body = `<p class="story-quote">${end.line}</p>
+      <div class="ending-log">${Object.entries(ENDINGS).map(([id,e]) =>
+        `<span>${campaign.endings.includes(id)?'✓ '+e.caption:'○ Ending unheard'}</span>`).join('')}</div>`;
+    buttons = button('journal','Journal','subtle') + button('close','Free roam');
+    if (!memoryOnly) status = `${reward?'+$'+reward+' · ':''}` +
+      `${campaign.endings.length}/2 endings · Saved`;
+  } else {
+    title = CAMPAIGN_TITLE;
+    eyebrow = 'Story journal / ' + (done ? 'Complete'
+      : 'Chapter 0' + mission.chapter + ' of 05');
+    const recap = recapFor(campaign);
+    const soFar = recap.length
+      ? `<p class="story-aside"><b>Story so far.</b> ${recap.join(' ')}</p>`
+      : `<p class="story-aside"><b>The story.</b> Jules Vale has come home
+         broke to Sunline City. Developer Victor Crane shut down the
+         family ferry and took Rosa’s bell. Jules needs work — and a way
+         to fight back.</p>`;
+    const next = done
+      ? `<p class="story-aside"><b>Campaign complete.</b> Replay any
+         chapter below, or free-roam the island — side jobs, postcards
+         and the whole map are yours.</p>`
+      : `<p class="story-aside"><b>Next mission: ${mission.title}</b>
+         (Chapter ${mission.chapter} · ${CHAPTERS[mission.chapter-1].title}),
+         from ${mission.giver}. ${active && stepDef
+           ? 'Current objective: ' + stepDef.objective + '.'
+           : 'Start it and the opening cutscene explains the job.'}</p>`;
+    const unlocked = unlockedChapters(campaign);
+    const chapters = `<ol class="story-itinerary">${CHAPTERS.map(ch => {
+      const missions = chapterMissions(ch.n);
+      const finished = missions.every(m =>
+        MISSIONS.indexOf(m) < campaign.mission);
+      const current = mission && mission.chapter === ch.n;
+      const open = unlocked.includes(ch.n);
+      return `<li class="${finished?'visited':current?'next':''}">
+        <i>${finished?'✓':'0'+ch.n}</i><div><b>Chapter ${ch.n} · ${ch.title}</b>
+        <span>${open ? ch.summary : 'Finish the previous chapter to unlock.'}</span></div>
+        <small>${open ? `<button data-action="chapter-${ch.n}">${finished||current?'REPLAY':'PLAY'}</button>` : 'LOCKED'}</small></li>`;
+    }).join('')}</ol>`;
+    body = `<div class="radio-intro">${picture()}<p>${done
+        ? 'The harbor remembers what Jules did. Both endings are yours to revisit.'
+        : 'Five chapters, fourteen missions, one bell. Every cutscene says who, what and why — no riddles.'}</p></div>`
+      + soFar + next + chapters;
+    if (campaign.endings.length) body += `<div class="ending-log">${
+      Object.entries(ENDINGS).map(([id,e]) =>
+        `<span>${campaign.endings.includes(id)?'✓ '+e.caption:'○ Ending unheard'}</span>`).join('')}</div>`;
+    if (night) body += `<p class="story-aside">City standing · <b>${night.rank}</b> (${night.points} pts) · Lost postcards ${night.cards}/${night.total}</p>`;
+    if (active) {
+      buttons = button('suspend','Free roam','subtle') +
+                button('close','Keep going');
+    } else if (done) {
+      buttons = button('chapter-1','Replay from Chapter 1') +
+                button('close','Free roam','subtle');
     } else {
-      buttons=button('close','Later','subtle')+button('accept', stop.action);
+      const started = campaign.mission > 0 || campaign.step > 0;
+      buttons = button('start', started
+        ? 'Continue: ' + mission.title
+        : 'Start Chapter 1 · ' + mission.title) +
+        (campaign.step > 0
+          ? button('restart','Restart mission','subtle') : '');
     }
-    if (payout(story) && !memoryOnly) status = `Chapter reward  +$${payout(story)}`;
   }
-  panel.dataset.screen=screen;
-  panel.innerHTML=`<div class="story-sheet">
+  panel.dataset.screen = screen;
+  panel.innerHTML = `<div class="story-sheet">
     <header><div><div class="radio-eyebrow">${eyebrow}</div><h2 id="story-title">${title}</h2></div>
       <button data-action="close" aria-label="Close story" id="story-close">×</button></header>
     <div class="story-scroll">${body}</div>
     <footer><div class="story-status"><span role="status">${status}</span>
-      <button id="story-sound" aria-pressed="${!story.muted}" data-action="sound">Bells ${story.muted?'off':'on'}</button></div>
+      <button id="story-sound" aria-pressed="${!campaign.muted}" data-action="sound">Bells ${campaign.muted?'off':'on'}</button></div>
       <div class="story-buttons">${buttons}</div></footer></div>`;
   if (!panel.open) panel.showModal();
-  const focus = panel.querySelector('.story-primary,.story-pad') || panel.querySelector('#story-close');
+  const focus = panel.querySelector('.story-primary,.story-pad') ||
+    panel.querySelector('#story-close');
   focus.focus({preventScroll:true});
 }

@@ -1,8 +1,8 @@
 # Sunline City
 
-**Version 0.16 · Harbor Heat**
+**Version 0.17 · The Harbor Line**
 
-An original mobile-first open world built with JavaScript and Three.js. Follow the last ferry broadcast, drive the street circuit or explore the waterfront. All transactions use fictional game cash.
+An original mobile-first open world built with JavaScript and Three.js. Play Jules Vale in **The Harbor Line**, a five-chapter story campaign, or free-roam the island: drive, ride, boat and fly anywhere. All transactions use fictional game cash.
 
 ## Play
 
@@ -30,32 +30,21 @@ The actual drawing buffer depends on screen dimensions and pixel density. The co
 
 Switching away from active play clears held inputs and pauses the game. Tap **Resume** when you return. An open journal stays open. A lost WebGL context pauses the game until your browser restores the view. If the browser closes the tab, the rules under [Saves](#saves) apply.
 
-## Third Bell
+## The Harbor Line (story campaign)
 
-Tap **Start Exploring → Story → Start story**. Follow the coral arrows on the street and the line on the minimap. The arrow in the objective card turns with the camera. Park near a marker and finish each interaction on foot. Use **Journal** or **J** to review the route, pause, or return to free roam. The story can wait while you run another job.
+You are **Jules Vale**, home in Sunline City after six years away and broke. Developer Victor Crane shut down your family's ferry with a safety report and took your grandmother Rosa's bell. Take courier work to get by, find out who Crane really hired you to help, steal the bell back, and choose its fate on festival night.
 
-1. **Salt on the tape** — Meet ferry captain Inez Mora on Bayview Pier. Take a recording to Sol Venn at Palm Market for $100.
-2. **Open frequency** — Use the Sunspire Tower console. Play the three notes in the order shown to earn $125. The light sequence and numbered controls work with the bells muted. A missed note allows an immediate retry.
-3. **Last crossing** — Pick up the receiver at Skyline Gardens. You have 55 seconds of game time to reach Northline Park on foot. Sprint along the street grid or drive and get out at the court. If the signal drops, retry at the Gardens or continue later. Choose a broadcast for the crowd to earn $175.
+Tap **Start Exploring → Story → Start Chapter 1**. Five chapters, fourteen missions, every one opening and closing with a cutscene that says plainly who wants what and why. Missions teach the whole island: driving deliveries, a boat run to Eastport, a farm fight, tuning Sunspire Tower, casing the depot on a bike, flying Kit's plane, the depot heist, and a patrol escape. Follow the coral marker; the objective card always says the next step in one sentence. **Tap, click, Space or E** advances dialogue; **SKIP** ends a scene.
 
-The first complete run pays **$400** in all and counts as one completed job. You can replay the whole story and collect both endings. Replays keep your wallet and job count unchanged. Return to the court after the broadcast to see the crowd. After the broadcast, Inez stays on the pier and Sol returns to his market stall — talk to them again and they remember which ending you chose.
+The **journal** (Story button or **J**) shows the story so far, your next mission and who gave it, and a chapter list — replay any unlocked chapter, and replay Chapter 5 to hear the other ending. Missions pay once per save; the finale pays per ending heard. Pause a mission any time and free-roam; side jobs wait while a mission is active.
+
+Old saves keep everything. Endings from the previous story map onto the new ending log, and anyone who finished it gets all chapters unlocked for replay. The new campaign starts at Chapter 1 for everyone, because it is a new story. The full story bible lives in [docs/story-bible.md](docs/story-bible.md).
 
 ## Big Island
 
 The map is now a full island, roughly four times the original district. The coast highway runs east over the canal bridges to **Eastport** — a smaller grid town with Main Street shops, a marina dock, harbor fuel and Lighthouse Point. South is the **farm belt**: Larkspur Farm, crop fields, orchard rows and suburb houses along the farm road and south highway. West is the industrial shore and **Sunline Field**, a 180 m airstrip with hangar, tower and a flyable prop plane (see First Flight). A ring of highways connects everything; traffic drives the loop, pedestrians walk Eastport and the farm road, and taxi/delivery jobs can send you anywhere on the island.
 
 The minimap now follows you (about 340 m across) and pins far objectives to its edge. Six new Explore landmarks and four new postcards wait outside the old district. Your existing save, story progress and discoveries carry over unchanged.
-
-## Chapter 4 · Low Water
-
-Finish **Third Bell** (either ending) to unlock Chapter 4 in the journal. The ferry company is scrapping the boat and a museum buyer wants the bell melted down. Sol has a pirate-broadcast plan.
-
-1. **Low water** — The opening cutscene plays on Bayview Pier. Meet Sol at Palm Market.
-2. **The part** — Fetch a transmitter coil from the east depot and bring it back to Sol inside the 75-second tide window, on foot or by car. Miss it and the part returns to the depot for another run.
-3. **Spread the word** — Visit Palm Market, Skyline Gardens and Northline court in any order, then join the night gathering at the court.
-4. **The bell's fate** — Broadcast the rally live and escape the patrol to the safehouse, or sell the bell to the museum for $600. Both endings are recorded; replay the chapter to hear the other. Rewards and City Standing come with each beat, and Inez and Sol remember your choice afterwards.
-
-Cutscenes play with letterbox bars and subtitles while the city keeps moving behind them. **Tap, click, Space or E** advances a line; **SKIP** (or Escape) ends the scene. Camera moves soften if your device prefers reduced motion.
 
 ## Open Doors
 
@@ -106,9 +95,13 @@ The Sunline Field prop plane flies. Walk up on the apron and tap **Fly** (or pre
 
 A GTA-feel polish pass over the whole island. Cars now drive on a velocity-vector model: steering lock eases off with speed, the body rolls into corners, and holding **Space** / the **DRIFT** button breaks the rear loose into a proper handbrake drift with skid marks, tire smoke and skid noise. Hard crashes shake the camera, bend the car (engine smoke until the garage repairs it) and can hurt. **X** / **HORN** scatters pedestrians — they also dive away from fast traffic on their own — and blocked drivers honk back. **Q** / **RADIO** cycles Harbor Light FM, Sunset Drive, Night Shift Radio and off. The minimap rotates heading-up under a fixed arrow, the eight job buttons fold into a **JOBS** menu, wanted stars pulse with a distant siren, money changes pop beside the cash, damage flashes the screen edges, and speed widens the FOV and pulls the chase camera back in every vehicle. Interiors gained ceilings, the barn and hangar gained faces, and the streets carry more parked cars, traffic and pedestrians.
 
+## The Harbor Line (0.17)
+
+The story was rewritten from scratch. The old campaign never said who the player was or why the bell mattered; the new one gives you a name (Jules Vale), a debt, a villain with a plan (Victor Crane), a betrayal (Dana Cross hired you to deliver the forged report), a heist, and a final choice — all in plain dialogue with Jules speaking in every scene. See [docs/story-bible.md](docs/story-bible.md).
+
 ## Night Shift
 
-The district keeps working after the broadcast. Side jobs pause while a story beat or courier run is active.
+The district keeps working between missions. Side jobs pause while a story mission or courier run is active.
 
 - **Lost postcards** — Sixteen glowing cards are tucked around the pier, market, gardens, court, streets, Eastport, the farm and the airstrip. Walk into one to read a line from the night shift, earn $25 and add it to your count in the HUD and journal.
 - **Taxi fares** — Get in any car and tap **Taxi Fare** (or press **T**). Stop beside the yellow marker to pick up a passenger, then stop at their destination before the timer runs out. Pay scales with distance, with a tip for time to spare. Let the clock expire and the passenger walks — no other penalty.
@@ -118,7 +111,7 @@ The district keeps working after the broadcast. Side jobs pause while a story be
 
 ### Saves
 
-The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, story checkpoint, endings, bell setting, postcards, standing, delivery streak, Chapter 4 progress, cab radio, flight voucher, visited interiors, best bike jump, Harbor Run streak/best and Sky Tour streak/best time. Existing 0.5–0.14 saves load directly; standing is derived from their endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each handoff saves automatically. After a reload, start exploring at your usual spawn and select **Resume**. A live run resumes at the Gardens pickup. Reaching the court saves the broadcast choice as your next objective. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
+The same browser-local `sunline-v1` record holds your cash, job count, discoveries, snacks, home, spawn preference, paint, campaign progress, endings, bell setting, postcards, standing, delivery streak, cab radio, flight voucher, visited interiors, best bike jump, Harbor Run streak/best and Sky Tour streak/best time. Existing 0.5–0.16 saves load directly; old story endings map onto the new ending log (see The Harbor Line above) and standing is derived from endings, discoveries and job count. First-time discovery rewards stay separate from story progress. Each mission step saves automatically. After a reload, start exploring at your usual spawn and continue the mission from the journal; timed steps restart their clock. Exact positions, running timers and unfinished side jobs reset on reload. Saves belong to the browser and site where you played. Clearing site data removes them.
 
 ## Controls
 
@@ -157,7 +150,7 @@ For the courier job, meet the gold marker near the marina, deliver the package d
 - `airplane.js` holds the First Flight flight model, landing grades, Sky Tour rings and the primitive plane/ring/cloud art.
 - `polish.js` holds the Harbor Heat car drift physics, pedestrian flee, camera/FOV response and radio stations.
 - `night-shift.js` holds the postcards, standing ranks, fare/delivery pay math and street dialogue. `ambience.js` synthesizes the soundscape and `atmosphere.js` adds lamp glow and gulls.
-- `story.js` contains the Third Bell script, checkpoint rules and Web Audio bells. `chapter4.js` holds the Low Water state machine, writing and cutscene scripts; `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` builds the story characters, console and stage. `story-guide.js` routes through the road grid.
+- `campaign.js` holds The Harbor Line: story data, dialogue, cutscene construction, the mission state machine and old-save migration. `cutscenes.js` is the reusable letterbox/subtitle player. `story-ui.js` draws the journal and portraits. `story-world.js` stages the cast, tower console and festival stage. `story-guide.js` routes through the road grid. `docs/story-bible.md` is the story bible.
 - `coast.js`, `bayfront.js`, `frontages.js`, `city-materials.js`, `street-light.js` and `plants.js` build the streets, waterfront, sky and lighting.
 - `actors.js`, `vehicles.js` and `paint-kit.js` generate the people, vehicles and painted geometry. `render-batches.js` groups and culls scenery. `graphics.js` controls picture quality and display settings.
 - `sw.js` and `manifest.webmanifest` support browser installation and offline play.
@@ -188,7 +181,7 @@ python tests/context_smoke.py
 python tests/parity_smoke.py
 ```
 
-The story test drives both endings with actual player controls. It checks a 0.5 save, a bad note, the full timeout and retry, pausing, reloading, the first reward and an offline touch-only replay. Older tests cover the courier and offline reload, five circuit checkpoints, combat, discoveries, traffic, the economy and healing. They open disposable browser profiles and local loopback servers. Slow software rendering can make these runs take several minutes.
+The campaign tests play the full story graph in node: every mission's cutscenes and objectives, both endings, replay pay rules and old-save migration. Older tests cover the courier and offline reload, five circuit checkpoints, combat, discoveries, traffic, the economy and healing. They open disposable browser profiles and local loopback servers. Slow software rendering can make these runs take several minutes.
 
 Run `python tests/upgrade_smoke.py /path/to/previous/release` to verify the worker update on one disposable origin. The test checks all cache entries, reloads offline, opens a fresh offline tab and continues the saved story. The older source directory stays read-only.
 
@@ -211,7 +204,7 @@ Run `python tests/stamp_release.py` after changing the package version or adding
 
 ### 0.6 · Third Bell
 
-The [three-chapter campaign](#third-bell) introduced Inez Mora, Sol Venn, a journal, street arrows, a tuning puzzle, a timed relay and two broadcast endings. See [the original playthrough checks](VERIFICATION-0.6.md).
+The original three-chapter campaign introduced Inez Mora, Sol Venn, a journal, street arrows, a tuning puzzle, a timed relay and two broadcast endings. It was replaced in 0.17 by The Harbor Line after playtesting found the dialogue incoherent. See [the original playthrough checks](VERIFICATION-0.6.md).
 
 ### 0.5 · City economy
 - Track three businesses with purple waypoints. A $20 snack restores 35 health. Carry up to five. A $100 paint unlock allows free color changes. The $300 safehouse restores health and offers a choice of launch point.

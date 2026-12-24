@@ -6,8 +6,8 @@
 // free, like a parked car or bike. The canal bridge is arched: a jet
 // ski (rider ducking) fits under it, a motorboat does not.
 
-import {paintKit, pigment} from './paint-kit.js?v=0.16.0';
-import {LAND, DOCKS, landAt} from './island.js?v=0.16.0';
+import {paintKit, pigment} from './paint-kit.js?v=0.17.0';
+import {LAND, DOCKS, landAt} from './island.js?v=0.17.0';
 
 export const WATER_LEVEL = -0.47;
 // Soft open-sea boundary: past this the game warns and pushes you back
