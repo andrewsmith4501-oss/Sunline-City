@@ -50,7 +50,7 @@ function flush(){
   shops.finish();
   showDistrict=buildDistrict(scene,instances);
 }
-box(244,1,244,0,-.5,0,palette.asphalt);box(270,.3,12,0,-.15,-121,palette.sand);
+box(244,1,244,0,-.5,0,palette.asphalt);box(270,.3,12,0,-.12,-121,palette.sand);
 box(250,.4,5,0,.1,-116,palette.sidewalk);
 const railMat=mat(0xf6f2e7);railMat.userData.noShadow=true;for(let i=-116;i<=116;i+=4){if(i>=-32&&i<=-16)continue;ib('railposts',unit,railMat,i,.9,-118,.18,1.5,.18);ib('rail',unit,railMat,i,1.5,-118,4,.15,.17);ib('railmid',unit,railMat,i,.92,-118,4,.11,.13);}
 const buildingMaterials=[0xe5b7a0,0xc8bba7,0x74999d,0x9e9aaa,0xd9ccad,0xb2c9c6,0xcc8c78,0x738ba5].map(c=>mat(c));
