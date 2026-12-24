@@ -54,11 +54,25 @@ for (const x of [270, 306, 342]) for (const z of [-90, -54, -18, 18])
 const inRect = (x, z, [x0, z0, x1, z1], r = 0) =>
   x >= x0 + r && x <= x1 - r && z >= z0 + r && z <= z1 - r;
 
+// Raw union membership, no radius. North sand runs to the waterline at
+// z=-131; past the boardwalk (z<-127) only the docks carry you, and
+// only on foot / on a bike (r<0.7) — cars stay off the piers.
+function inUnion(x, z, r) {
+  if (z < -131) return r < 0.7 && DOCKS.some(d => inRect(x, z, d));
+  if (z < -127 && DOCKS.some(d => inRect(x, z, d))) return r < 0.7;
+  if (BRIDGES.some(b => inRect(x, z, b))) return true;
+  return LAND.some(rect => inRect(x, z, rect));
+}
 export function landAt(x, z, r = 0) {
-  // North shore: sand ends at z=-127 except on the docks.
-  if (z < -127 + r) return r < 0.7 && DOCKS.some(d => inRect(x, z, d, r));
-  if (BRIDGES.some(b => inRect(x, z, b, r))) return true;
-  return LAND.some(rect => inRect(x, z, rect, r));
+  if (!inUnion(x, z, r)) return false;
+  if (r <= 0) return true;
+  // Radius check against the union, not each rect: shrinking every rect
+  // by r left a 2r-wide invisible wall along every seam where districts
+  // touch (city/south belt at z=122, city/west shore at x=-122, ...).
+  // Sampling the circle's cardinal points against the union keeps the
+  // island edge solid while seams stay walkable.
+  return inUnion(x + r, z, r) && inUnion(x - r, z, r) &&
+    inUnion(x, z + r, r) && inUnion(x, z - r, r);
 }
 export function onBridge(x, z) { return BRIDGES.some(b => inRect(x, z, b)); }
 export function onRoad(x, z) {

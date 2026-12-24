@@ -1,6 +1,6 @@
-import * as T from './vendor/three.module.min.js?v=0.12.0';
-import {paintKit,pigment} from './paint-kit.js?v=0.12.0';
-import {pattern} from './city-materials.js?v=0.12.0';
+import * as T from './vendor/three.module.min.js?v=0.13.0';
+import {paintKit,pigment} from './paint-kit.js?v=0.13.0';
+import {pattern} from './city-materials.js?v=0.13.0';
 
 const tenants=[
   ['KELP & SALT','#1e6466','#ffffd9','#60ac9b'],
